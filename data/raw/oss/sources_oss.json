@@ -1,0 +1,677 @@
+{
+ "_note": "ÖSYM arşivinden ÖSS kitapçıkları (osym.gov.tr, 2026-12-21). Referer: https://osym.gov.tr/",
+ "files": [
+  {
+   "year": 2009,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_tur.pdf",
+   "label": "Türkçe Testi",
+   "file": "data/raw/oss_2009__turkce.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "edsos",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_edsos.pdf",
+   "label": "Edebiyat Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2009__edsos.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "sos1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_sos1.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss_2009__sosyal.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "sos2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_sos2.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2009__sos2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "mat1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_mat1.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss_2009__matematik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "mat2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_mat2.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss/oss_2009__mat2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "fen1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_fen1.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss_2009__fen.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "fen2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_fen2.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss/oss_2009__fen2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2009,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_cevap_anahtari.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2009__answer_key.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_tur.pdf",
+   "label": "Türkçe Testi",
+   "file": "data/raw/oss_2008__turkce.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "edsos",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_edsos.pdf",
+   "label": "Edebiyat Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2008__edsos.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "sos1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_sos1.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss_2008__sosyal.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "sos2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_sos2.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2008__sos2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "mat1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_mat1.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss_2008__matematik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "mat2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_mat2.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss/oss_2008__mat2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "fen1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_fen1.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss_2008__fen.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "fen2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_fen2.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss/oss_2008__fen2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2008,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_cevap_anahtari.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2008__answer_key.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_tur.pdf",
+   "label": "Türkçe Testi",
+   "file": "data/raw/oss_2007__turkce.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "edsos",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_edsos.pdf",
+   "label": "Edebiyat Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2007__edsos.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "sos1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_sos1.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss_2007__sosyal.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "sos2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_sos2.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2007__sos2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "mat1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_mat1.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss_2007__matematik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "mat2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_mat2.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss/oss_2007__mat2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "fen1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_fen1.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss_2007__fen.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "fen2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_fen2.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss/oss_2007__fen2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2007,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss2007cevapanahtari.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2007__answer_key.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_tur.pdf",
+   "label": "Türkçe Testi",
+   "file": "data/raw/oss_2006__turkce.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "edsos",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_edsos.pdf",
+   "label": "Edebiyat Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2006__edsos.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "sos1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_sos1.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss_2006__sosyal.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "sos2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_sos2.pdf",
+   "label": "Sosyal Bilimler Testi",
+   "file": "data/raw/oss/oss_2006__sos2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "mat1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_mat1.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss_2006__matematik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "mat2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_mat2.pdf",
+   "label": "Matematik Testi",
+   "file": "data/raw/oss/oss_2006__mat2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "fen1",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_fen1.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss_2006__fen.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "fen2",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_fen2.pdf",
+   "label": "Fen Bilimleri Testi",
+   "file": "data/raw/oss/oss_2006__fen2.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2006,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_cevap_anahtari3.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2006__answer_key.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/623.pdf",
+   "label": "Türkçe (Soru 1-45)",
+   "file": "data/raw/oss/oss_2005__turkce.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "tarih",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/624.pdf",
+   "label": "Tarih (Soru 46-64)",
+   "file": "data/raw/oss/oss_2005__tarih.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "cografya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/625.pdf",
+   "label": "Coğrafya (Soru 65-80)",
+   "file": "data/raw/oss/oss_2005__cografya.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "felsefe",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/626.pdf",
+   "label": "Felsefe (Soru 81-90)",
+   "file": "data/raw/oss/oss_2005__felsefe.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "matematik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/627.pdf",
+   "label": "Matematik (Soru 1-45)",
+   "file": "data/raw/oss/oss_2005__matematik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "fizik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/628.pdf",
+   "label": "Fizik (Soru 46-64)",
+   "file": "data/raw/oss/oss_2005__fizik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "kimya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/629.pdf",
+   "label": "Kimya (Soru 65-78)",
+   "file": "data/raw/oss/oss_2005__kimya.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "biyoloji",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/630.pdf",
+   "label": "Biyoloji (Soru 79-90)",
+   "file": "data/raw/oss/oss_2005__biyoloji.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2005,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/632.pdf",
+   "label": "cevapahtari",
+   "file": "data/raw/oss/oss_2005__answer_key.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2004,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/827.pdf",
+   "label": "Türkçe (Soru 1-45)",
+   "file": "data/raw/oss/oss_2004__turkce.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2004,
+   "key": "tarih",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/828.pdf",
+   "label": "Tarih (Soru 46-64)",
+   "file": "data/raw/oss/oss_2004__tarih.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2004,
+   "key": "cografya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/829.pdf",
+   "label": "Coğrafya (Soru 65-80)",
+   "file": "data/raw/oss/oss_2004__cografya.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2004,
+   "key": "felsefe",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/830.pdf",
+   "label": "Felsefe (Soru 81-90)",
+   "file": "data/raw/oss/oss_2004__felsefe.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2004,
+   "key": "matematik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/831.pdf",
+   "label": "Matematik (Soru 1-45)",
+   "file": "data/raw/oss/oss_2004__matematik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2004,
+   "key": "fizik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/832.pdf",
+   "label": "Fizik (Soru 46-64)",
+   "file": "data/raw/oss/oss_2004__fizik.pdf",
+   "downloaded": true
+  },
+  {
+   "year": 2004,
+   "key": "kimya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/833.pdf",
+   "label": "Kimya (Soru 65-78)",
+   "file": "data/raw/oss/oss_2004__kimya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2004,
+   "key": "biyoloji",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/834.pdf",
+   "label": "Biyoloji (Soru 79-90)",
+   "file": "data/raw/oss/oss_2004__biyoloji.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2004,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/836.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2004__answer_key.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1002.pdf",
+   "label": "Türkçe (Soru 1-45)",
+   "file": "data/raw/oss/oss_2003__turkce.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "tarih",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1003.pdf",
+   "label": "Tarih (Soru 46-64)",
+   "file": "data/raw/oss/oss_2003__tarih.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "cografya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1004.pdf",
+   "label": "Coğrafya (Soru 65-80)",
+   "file": "data/raw/oss/oss_2003__cografya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "felsefe",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1005.pdf",
+   "label": "Felsefe (Soru 81-90)",
+   "file": "data/raw/oss/oss_2003__felsefe.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "matematik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1006.pdf",
+   "label": "Matematik (Soru 1-45)",
+   "file": "data/raw/oss/oss_2003__matematik.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "fizik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1007.pdf",
+   "label": "Fizik (Soru 46-64)",
+   "file": "data/raw/oss/oss_2003__fizik.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "kimya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1008.pdf",
+   "label": "Kimya (Soru 65-78)",
+   "file": "data/raw/oss/oss_2003__kimya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "biyoloji",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1009.pdf",
+   "label": "Biyoloji (Soru 79-90)",
+   "file": "data/raw/oss/oss_2003__biyoloji.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2003,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1011.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2003__answer_key.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1204.pdf",
+   "label": "Türkçe (Soru 1-45)",
+   "file": "data/raw/oss/oss_2002__turkce.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "tarih",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1205.pdf",
+   "label": "Tarih (Soru 46-64)",
+   "file": "data/raw/oss/oss_2002__tarih.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "cografya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1206.pdf",
+   "label": "Coğrafya (Soru 65-80)",
+   "file": "data/raw/oss/oss_2002__cografya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "felsefe",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1207.pdf",
+   "label": "Felsefe (Soru 81-90)",
+   "file": "data/raw/oss/oss_2002__felsefe.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "matematik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1208.pdf",
+   "label": "Matematik (Soru 1-45)",
+   "file": "data/raw/oss/oss_2002__matematik.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "fizik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1209.pdf",
+   "label": "Fizik (Soru 46-64)",
+   "file": "data/raw/oss/oss_2002__fizik.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "kimya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1210.pdf",
+   "label": "Kimya (Soru 65-78)",
+   "file": "data/raw/oss/oss_2002__kimya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "biyoloji",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1211.pdf",
+   "label": "Biyoloji (Soru 79-90)",
+   "file": "data/raw/oss/oss_2002__biyoloji.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2002,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1213.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2002__answer_key.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "turkce",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1397.pdf",
+   "label": "Türkçe (Soru 1-45)",
+   "file": "data/raw/oss/oss_2001__turkce.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "tarih",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1398.pdf",
+   "label": "Tarih (Soru 45-64)",
+   "file": "data/raw/oss/oss_2001__tarih.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "cografya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1399.pdf",
+   "label": "Coğrafya (Soru 65-80)",
+   "file": "data/raw/oss/oss_2001__cografya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "felsefe",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1400.pdf",
+   "label": "Felsefe (Soru 81-90)",
+   "file": "data/raw/oss/oss_2001__felsefe.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "matematik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1401.pdf",
+   "label": "Matematik (Soru 1-45)",
+   "file": "data/raw/oss/oss_2001__matematik.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "fizik",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1402.pdf",
+   "label": "Fizik (Soru 46-64)",
+   "file": "data/raw/oss/oss_2001__fizik.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "kimya",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1403.pdf",
+   "label": "Kimya (Soru 65-78)",
+   "file": "data/raw/oss/oss_2001__kimya.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "biyoloji",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1404.pdf",
+   "label": "Biyoloji (Soru 79-90)",
+   "file": "data/raw/oss/oss_2001__biyoloji.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2001,
+   "key": "answer_key",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1406.pdf",
+   "label": "Cevap Anahtarı",
+   "file": "data/raw/oss/oss_2001__answer_key.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 2000,
+   "key": "tamami",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1530.pdf",
+   "label": "2000 ÖSS tamamı",
+   "file": "data/raw/oss/oss_2000__tamami.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 1999,
+   "key": "tamami_2mayis",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1537.pdf",
+   "label": "1999 ÖSS 2 Mayıs tamamı",
+   "file": "data/raw/oss/oss_1999__tamami_2mayis.pdf",
+   "downloaded": false
+  },
+  {
+   "year": 1999,
+   "key": "tamami_6haziran",
+   "url": "https://dokuman.osym.gov.tr/web/eskidosyalar/1538.pdf",
+   "label": "1999 ÖSS 6 Haziran tamamı",
+   "file": "data/raw/oss/oss_1999__tamami_6haziran.pdf",
+   "downloaded": false
+  }
+ ]
+}

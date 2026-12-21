@@ -1,0 +1,4 @@
+# Veri hazırlama (CPU yeterli)
+requests>=2.31
+pymupdf>=1.24
+pillow>=10

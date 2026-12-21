@@ -1,0 +1,83 @@
+{
+  "train": {
+    "toplam": 2367,
+    "yil": {
+      "2006": 120,
+      "2007": 120,
+      "2008": 120,
+      "2009": 120,
+      "2010": 159,
+      "2011": 160,
+      "2012": 160,
+      "2013": 165,
+      "2014": 165,
+      "2016": 165,
+      "2017": 289,
+      "2018": 125,
+      "2019": 124,
+      "2020": 125,
+      "2021": 125,
+      "2022": 125
+    },
+    "test": {
+      "turkce": 640,
+      "sosyal": 569,
+      "matematik": 638,
+      "fen": 520
+    },
+    "alt_ders": {
+      "Türkçe": 640,
+      "Tarih": 193,
+      "Coğrafya": 159,
+      "Felsefe": 117,
+      "Temel Matematik": 638,
+      "Fizik": 189,
+      "Kimya": 170,
+      "Biyoloji": 161,
+      "Din Kültürü ve Ahlak Bilgisi": 50,
+      "Felsefe (Din Kültürü yerine seçmeli)": 50
+    },
+    "grup": {
+      "convertible": 408,
+      "text_only": 1425,
+      "image_required": 534
+    },
+    "uyarili": 2
+  },
+  "test": {
+    "toplam": 500,
+    "yil": {
+      "2023": 125,
+      "2024": 125,
+      "2025": 125,
+      "2026": 125
+    },
+    "test": {
+      "turkce": 160,
+      "sosyal": 100,
+      "matematik": 160,
+      "fen": 80
+    },
+    "alt_ders": {
+      "Türkçe": 160,
+      "Tarih": 20,
+      "Coğrafya": 20,
+      "Felsefe": 20,
+      "Din Kültürü ve Ahlak Bilgisi": 20,
+      "Felsefe (Din Kültürü yerine seçmeli)": 20,
+      "Temel Matematik": 160,
+      "Fizik": 28,
+      "Kimya": 28,
+      "Biyoloji": 24
+    },
+    "grup": {
+      "text_only": 303,
+      "convertible": 66,
+      "image_required": 131
+    },
+    "uyarili": 0
+  },
+  "train_atilan": {
+    "eksik_cevap_veya_sik": 168
+  }
+}

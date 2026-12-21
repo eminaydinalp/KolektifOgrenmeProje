@@ -158,3 +158,19 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+.cursorignore
+.cursorindexingignore
+# Kırpılmış soru görselleri (~250 MB) — extract_questions.py ile yeniden üretilir
+data/images/
+.venv/
+.venv-eval/
+
+# Eğitim verisi üretimi ham çıktıları (çok büyük, GitHub 100 MB sınırı)
+results/gen_*/predictions.jsonl
+results/gen_*/run.log
+
+# LoRA adaptörleri ve birleştirilmiş modeller (büyük, HF'ye yüklenecek)
+checkpoints/
+
+# Uzun çalıştırma logları
+logs/

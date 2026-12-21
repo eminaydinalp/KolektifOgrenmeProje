@@ -1,0 +1,225 @@
+{
+  "_note": "ÖSYM resmi kitapçık bağlantıları (osym.gov.tr 'Sınav Soru ve Cevapları' sayfalarından toplandı, 2026-12-11). split=test olanlar EĞİTİMDE ASLA KULLANILMAZ. ÖSS 2006-2009: yalnızca 1. bölüm (Türkçe, Sosyal-1, Matematik-1, Fen-1). Diğer ÖSS dosyaları data/raw/oss/ altında.",
+  "referer": "https://osym.gov.tr/",
+  "exams": [
+    {
+      "id": "tyt_2026",
+      "exam": "TYT",
+      "year": 2026,
+      "split": "test",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2026/YKS/TSK/yks_tyt_2026_kitapcik_d350.pdf"
+      }
+    },
+    {
+      "id": "tyt_2025",
+      "exam": "TYT",
+      "year": 2025,
+      "split": "test",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2025/YKS/TSK/yks_tyt_2025_kitapcik_d250.pdf"
+      }
+    },
+    {
+      "id": "tyt_2024",
+      "exam": "TYT",
+      "year": 2024,
+      "split": "test",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2024/YKS/TSK/yks_tyt_2024_kitapcik_T24kt.pdf"
+      }
+    },
+    {
+      "id": "tyt_2023",
+      "exam": "TYT",
+      "year": 2023,
+      "split": "test",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2023/YKS/TSK/yks_tyt_2023_kitapcik_T23ky.pdf"
+      }
+    },
+    {
+      "id": "tyt_2022",
+      "exam": "TYT",
+      "year": 2022,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2022/YKS/TSK/yks_2022_tyt.pdf"
+      }
+    },
+    {
+      "id": "tyt_2021",
+      "exam": "TYT",
+      "year": 2021,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2021/YKS/TSK/tyt_yks_2021.pdf"
+      }
+    },
+    {
+      "id": "tyt_2020",
+      "exam": "TYT",
+      "year": 2020,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2020/YKS/TSK/tyt_yks_2020.pdf"
+      }
+    },
+    {
+      "id": "tyt_2019",
+      "exam": "TYT",
+      "year": 2019,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2019/YKS/TSK/tyt_yks_2019_web.pdf"
+      }
+    },
+    {
+      "id": "tyt_2018",
+      "exam": "TYT",
+      "year": 2018,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2018/YKS/TYT_01072018.pdf"
+      }
+    },
+    {
+      "id": "tyt_2018_ornek",
+      "exam": "TYT",
+      "year": 2017,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2017/OSYS/YKS/TYTOrnekSoruKitapcigi03122017.pdf"
+      }
+    },
+    {
+      "id": "ygs_2017",
+      "exam": "YGS",
+      "year": 2017,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2017/OSYS/YGS/YGSkitapcigi12032017.pdf"
+      }
+    },
+    {
+      "id": "ygs_2016",
+      "exam": "YGS",
+      "year": 2016,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2016/YGS/YGS14032016.pdf"
+      }
+    },
+    {
+      "id": "ygs_2015_partial",
+      "exam": "YGS",
+      "year": 2015,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2015/YGS/YGS-2015-INTERNET-KITAPCIGI19032015.pdf"
+      }
+    },
+    {
+      "id": "ygs_2014",
+      "exam": "YGS",
+      "year": 2014,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2014/YGS/InternetKitapcigi29032018.pdf"
+      }
+    },
+    {
+      "id": "ygs_2013",
+      "exam": "YGS",
+      "year": 2013,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2013/OSYS/24.03.2013%20YGS.pdf"
+      }
+    },
+    {
+      "id": "ygs_2012",
+      "exam": "YGS",
+      "year": 2012,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/pdfdokuman/2012/OSYS/2012YGSSorular.pdf"
+      }
+    },
+    {
+      "id": "ygs_2011",
+      "exam": "YGS",
+      "year": 2011,
+      "split": "train",
+      "files": {
+        "booklet": "https://dokuman.osym.gov.tr/web/eskidosyalar/209.pdf",
+        "answer_key": "https://dokuman.osym.gov.tr/web/eskidosyalar/210.pdf"
+      }
+    },
+    {
+      "id": "ygs_2010",
+      "exam": "YGS",
+      "year": 2010,
+      "split": "train",
+      "files": {
+        "turkce": "https://dokuman.osym.gov.tr/web/eskidosyalar/273.pdf",
+        "sosyal": "https://dokuman.osym.gov.tr/web/eskidosyalar/274.pdf",
+        "matematik": "https://dokuman.osym.gov.tr/web/eskidosyalar/275.pdf",
+        "fen": "https://dokuman.osym.gov.tr/web/eskidosyalar/276.pdf",
+        "answer_key": "https://dokuman.osym.gov.tr/web/eskidosyalar/278.pdf"
+      }
+    },
+    {
+      "id": "oss_2009",
+      "exam": "ÖSS",
+      "year": 2009,
+      "split": "train",
+      "files": {
+        "turkce": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_tur.pdf",
+        "sosyal": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_sos1.pdf",
+        "matematik": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_mat1.pdf",
+        "fen": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_fen1.pdf",
+        "answer_key": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2009/2009OSS/2009oss_cevap_anahtari.pdf"
+      }
+    },
+    {
+      "id": "oss_2008",
+      "exam": "ÖSS",
+      "year": 2008,
+      "split": "train",
+      "files": {
+        "turkce": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_tur.pdf",
+        "sosyal": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_sos1.pdf",
+        "matematik": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_mat1.pdf",
+        "fen": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_fen1.pdf",
+        "answer_key": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2008/2008OSS/oss_cevap_anahtari.pdf"
+      }
+    },
+    {
+      "id": "oss_2007",
+      "exam": "ÖSS",
+      "year": 2007,
+      "split": "train",
+      "files": {
+        "turkce": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_tur.pdf",
+        "sosyal": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_sos1.pdf",
+        "matematik": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_mat1.pdf",
+        "fen": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss_fen1.pdf",
+        "answer_key": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2007OSS/oss2007cevapanahtari.pdf"
+      }
+    },
+    {
+      "id": "oss_2006",
+      "exam": "ÖSS",
+      "year": 2006,
+      "split": "train",
+      "files": {
+        "turkce": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_tur.pdf",
+        "sosyal": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_sos1.pdf",
+        "matematik": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_mat1.pdf",
+        "fen": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_fen1.pdf",
+        "answer_key": "https://dokuman.osym.gov.tr/pdfdokuman/arsiv/2006OSS/oss_cevap_anahtari3.pdf"
+      }
+    }
+  ]
+}
