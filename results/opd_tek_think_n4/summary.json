@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "run": "opd_tek_think_n4",
+    "data": "test",
+    "model": "checkpoints/opd_tek/merged",
+    "mode": "think",
+    "greedy": false,
+    "n": 4,
+    "quantization": null,
+    "image": true,
+    "text": true,
+    "max_tokens": 32768,
+    "questions": 500,
+    "seconds": 11698,
+    "truncated": 39
+  },
+  "genel": {
+    "n": 500,
+    "dogru": 427,
+    "dogruluk": 0.854,
+    "bos/cozumsuz": 2,
+    "net": 409.25
+  },
+  "resmi_sorular": {
+    "n": 480,
+    "dogru": 408,
+    "dogruluk": 0.85,
+    "bos/cozumsuz": 2,
+    "net": 390.5
+  },
+  "year": {
+    "2023": {
+      "n": 125,
+      "dogru": 108,
+      "dogruluk": 0.864,
+      "bos/cozumsuz": 1,
+      "net": 104.0
+    },
+    "2024": {
+      "n": 125,
+      "dogru": 106,
+      "dogruluk": 0.848,
+      "bos/cozumsuz": 0,
+      "net": 101.25
+    },
+    "2025": {
+      "n": 125,
+      "dogru": 107,
+      "dogruluk": 0.856,
+      "bos/cozumsuz": 1,
+      "net": 102.75
+    },
+    "2026": {
+      "n": 125,
+      "dogru": 106,
+      "dogruluk": 0.848,
+      "bos/cozumsuz": 0,
+      "net": 101.25
+    }
+  },
+  "test": {
+    "fen": {
+      "n": 80,
+      "dogru": 76,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 75.0
+    },
+    "matematik": {
+      "n": 160,
+      "dogru": 142,
+      "dogruluk": 0.8875,
+      "bos/cozumsuz": 2,
+      "net": 138.0
+    },
+    "sosyal": {
+      "n": 100,
+      "dogru": 88,
+      "dogruluk": 0.88,
+      "bos/cozumsuz": 0,
+      "net": 85.0
+    },
+    "turkce": {
+      "n": 160,
+      "dogru": 121,
+      "dogruluk": 0.7562,
+      "bos/cozumsuz": 0,
+      "net": 111.25
+    }
+  },
+  "subject": {
+    "Biyoloji": {
+      "n": 24,
+      "dogru": 24,
+      "dogruluk": 1.0,
+      "bos/cozumsuz": 0,
+      "net": 24.0
+    },
+    "Coğrafya": {
+      "n": 20,
+      "dogru": 12,
+      "dogruluk": 0.6,
+      "bos/cozumsuz": 0,
+      "net": 10.0
+    },
+    "Din Kültürü ve Ahlak Bilgisi": {
+      "n": 20,
+      "dogru": 19,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "Felsefe": {
+      "n": 20,
+      "dogru": 19,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "Felsefe (Din Kültürü yerine seçmeli)": {
+      "n": 20,
+      "dogru": 19,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "Fizik": {
+      "n": 28,
+      "dogru": 24,
+      "dogruluk": 0.8571,
+      "bos/cozumsuz": 0,
+      "net": 23.0
+    },
+    "Kimya": {
+      "n": 28,
+      "dogru": 28,
+      "dogruluk": 1.0,
+      "bos/cozumsuz": 0,
+      "net": 28.0
+    },
+    "Tarih": {
+      "n": 20,
+      "dogru": 19,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "Temel Matematik": {
+      "n": 160,
+      "dogru": 142,
+      "dogruluk": 0.8875,
+      "bos/cozumsuz": 2,
+      "net": 138.0
+    },
+    "Türkçe": {
+      "n": 160,
+      "dogru": 121,
+      "dogruluk": 0.7562,
+      "bos/cozumsuz": 0,
+      "net": 111.25
+    }
+  },
+  "group": {
+    "convertible": {
+      "n": 66,
+      "dogru": 54,
+      "dogruluk": 0.8182,
+      "bos/cozumsuz": 0,
+      "net": 51.0
+    },
+    "image_required": {
+      "n": 131,
+      "dogru": 104,
+      "dogruluk": 0.7939,
+      "bos/cozumsuz": 2,
+      "net": 97.75
+    },
+    "text_only": {
+      "n": 303,
+      "dogru": 269,
+      "dogruluk": 0.8878,
+      "bos/cozumsuz": 0,
+      "net": 260.5
+    }
+  },
+  "yil_test_net": {
+    "2023/fen": {
+      "n": 20,
+      "dogru": 19,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "2023/matematik": {
+      "n": 40,
+      "dogru": 35,
+      "dogruluk": 0.875,
+      "bos/cozumsuz": 1,
+      "net": 34.0
+    },
+    "2023/sosyal": {
+      "n": 20,
+      "dogru": 17,
+      "dogruluk": 0.85,
+      "bos/cozumsuz": 0,
+      "net": 16.25
+    },
+    "2023/turkce": {
+      "n": 40,
+      "dogru": 32,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 30.0
+    },
+    "2024/fen": {
+      "n": 20,
+      "dogru": 19,
+      "dogruluk": 0.95,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "2024/matematik": {
+      "n": 40,
+      "dogru": 36,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 35.0
+    },
+    "2024/sosyal": {
+      "n": 20,
+      "dogru": 16,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 15.0
+    },
+    "2024/turkce": {
+      "n": 40,
+      "dogru": 31,
+      "dogruluk": 0.775,
+      "bos/cozumsuz": 0,
+      "net": 28.75
+    },
+    "2025/fen": {
+      "n": 20,
+      "dogru": 20,
+      "dogruluk": 1.0,
+      "bos/cozumsuz": 0,
+      "net": 20.0
+    },
+    "2025/matematik": {
+      "n": 40,
+      "dogru": 34,
+      "dogruluk": 0.85,
+      "bos/cozumsuz": 1,
+      "net": 32.75
+    },
+    "2025/sosyal": {
+      "n": 20,
+      "dogru": 18,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 17.5
+    },
+    "2025/turkce": {
+      "n": 40,
+      "dogru": 30,
+      "dogruluk": 0.75,
+      "bos/cozumsuz": 0,
+      "net": 27.5
+    },
+    "2026/fen": {
+      "n": 20,
+      "dogru": 18,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 17.5
+    },
+    "2026/matematik": {
+      "n": 40,
+      "dogru": 37,
+      "dogruluk": 0.925,
+      "bos/cozumsuz": 0,
+      "net": 36.25
+    },
+    "2026/sosyal": {
+      "n": 20,
+      "dogru": 18,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 17.5
+    },
+    "2026/turkce": {
+      "n": 40,
+      "dogru": 28,
+      "dogruluk": 0.7,
+      "bos/cozumsuz": 0,
+      "net": 25.0
+    }
+  }
+}

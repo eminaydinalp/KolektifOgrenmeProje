@@ -1,0 +1,18 @@
+{
+ "run": "sft_zor_sosyal",
+ "epochs": 2,
+ "lr": 0.0001,
+ "rank": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "accum": 16,
+ "warmup": 10,
+ "eval_every": 30,
+ "limit": null,
+ "max_steps": null,
+ "seed": 0,
+ "data_dir": "data/sft_zor/expert_sosyal",
+ "train": 879,
+ "val": 28,
+ "steps": 110
+}

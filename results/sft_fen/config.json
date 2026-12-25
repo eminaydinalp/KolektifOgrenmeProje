@@ -1,0 +1,18 @@
+{
+ "run": "sft_fen",
+ "epochs": 2,
+ "lr": 0.0001,
+ "rank": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "accum": 16,
+ "warmup": 10,
+ "eval_every": 30,
+ "limit": null,
+ "max_steps": null,
+ "seed": 0,
+ "data_dir": "data/sft/expert_fen",
+ "train": 521,
+ "val": 25,
+ "steps": 66
+}

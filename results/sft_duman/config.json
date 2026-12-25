@@ -1,0 +1,17 @@
+{
+ "run": "sft_duman",
+ "epochs": 2,
+ "lr": 0.0001,
+ "rank": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "accum": 8,
+ "warmup": 10,
+ "eval_every": 2,
+ "limit": 32,
+ "max_steps": 4,
+ "seed": 0,
+ "train": 32,
+ "val": 8,
+ "steps": 4
+}

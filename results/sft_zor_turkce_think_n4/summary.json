@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "run": "sft_zor_turkce_think_n4",
+    "data": "test",
+    "model": "checkpoints/sft_zor_turkce/merged",
+    "mode": "think",
+    "greedy": false,
+    "n": 4,
+    "quantization": null,
+    "image": true,
+    "text": true,
+    "max_tokens": 32768,
+    "questions": 160,
+    "seconds": 2380,
+    "truncated": 3
+  },
+  "genel": {
+    "n": 160,
+    "dogru": 120,
+    "dogruluk": 0.75,
+    "bos/cozumsuz": 0,
+    "net": 110.0
+  },
+  "resmi_sorular": {
+    "n": 160,
+    "dogru": 120,
+    "dogruluk": 0.75,
+    "bos/cozumsuz": 0,
+    "net": 110.0
+  },
+  "year": {
+    "2023": {
+      "n": 40,
+      "dogru": 29,
+      "dogruluk": 0.725,
+      "bos/cozumsuz": 0,
+      "net": 26.25
+    },
+    "2024": {
+      "n": 40,
+      "dogru": 28,
+      "dogruluk": 0.7,
+      "bos/cozumsuz": 0,
+      "net": 25.0
+    },
+    "2025": {
+      "n": 40,
+      "dogru": 31,
+      "dogruluk": 0.775,
+      "bos/cozumsuz": 0,
+      "net": 28.75
+    },
+    "2026": {
+      "n": 40,
+      "dogru": 32,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 30.0
+    }
+  },
+  "test": {
+    "turkce": {
+      "n": 160,
+      "dogru": 120,
+      "dogruluk": 0.75,
+      "bos/cozumsuz": 0,
+      "net": 110.0
+    }
+  },
+  "subject": {
+    "Türkçe": {
+      "n": 160,
+      "dogru": 120,
+      "dogruluk": 0.75,
+      "bos/cozumsuz": 0,
+      "net": 110.0
+    }
+  },
+  "group": {
+    "convertible": {
+      "n": 17,
+      "dogru": 8,
+      "dogruluk": 0.4706,
+      "bos/cozumsuz": 0,
+      "net": 5.75
+    },
+    "text_only": {
+      "n": 143,
+      "dogru": 112,
+      "dogruluk": 0.7832,
+      "bos/cozumsuz": 0,
+      "net": 104.25
+    }
+  },
+  "yil_test_net": {
+    "2023/turkce": {
+      "n": 40,
+      "dogru": 29,
+      "dogruluk": 0.725,
+      "bos/cozumsuz": 0,
+      "net": 26.25
+    },
+    "2024/turkce": {
+      "n": 40,
+      "dogru": 28,
+      "dogruluk": 0.7,
+      "bos/cozumsuz": 0,
+      "net": 25.0
+    },
+    "2025/turkce": {
+      "n": 40,
+      "dogru": 31,
+      "dogruluk": 0.775,
+      "bos/cozumsuz": 0,
+      "net": 28.75
+    },
+    "2026/turkce": {
+      "n": 40,
+      "dogru": 32,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 30.0
+    }
+  }
+}

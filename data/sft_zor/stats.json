@@ -1,0 +1,21 @@
+{
+  "sft_train": 3440,
+  "sft_train_soru": 2153,
+  "sft_val": 120,
+  "kategori": {
+    "4B 0/4": 221,
+    "4B 1/4": 332,
+    "4B 2/4": 478,
+    "4B 3/4": 875,
+    "4B 4/4": 1019,
+    "4B yok": 515
+  },
+  "konu": {
+    "turkce": 1037,
+    "sosyal": 879,
+    "matematik": 837,
+    "fen": 687
+  },
+  "token_milyon": 12.81,
+  "max_tokens": 24576
+}

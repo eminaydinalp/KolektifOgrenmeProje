@@ -1,0 +1,28 @@
+{"round": 0, "val_kl": 0.0346, "val_kl_turkce": 0.04825, "val_kl_sosyal": 0.04162, "val_kl_matematik": 0.02446, "val_kl_fen": 0.02189, "val_top1": 0.9361, "val_dogru": "12/16", "val_kesilen": 1, "val_tok": 5101, "min": 0.7}
+{"round": 0, "step": 1, "total": 24, "train_kl": 0.0439, "grad_norm": 0.1939, "lr": 3.3333333333333335e-05, "tok": 17781, "mem_gb": 14.7, "min": 0.9}
+{"round": 0, "step": 2, "total": 24, "train_kl": 0.02421, "grad_norm": 0.1079, "lr": 6.638149537912702e-05, "tok": 50245, "mem_gb": 19.4, "min": 1.5}
+{"round": 0, "step": 3, "total": 24, "train_kl": 0.03981, "grad_norm": 0.1431, "lr": 9.829629131445342e-05, "tok": 17287, "mem_gb": 19.4, "min": 1.8}
+{"round": 0, "step": 4, "total": 24, "train_kl": 0.02421, "grad_norm": 0.2309, "lr": 9.619397662556435e-05, "tok": 77806, "mem_gb": 19.5, "min": 2.7}
+{"round": 0, "step": 5, "total": 24, "train_kl": 0.02035, "grad_norm": 0.128, "lr": 9.330127018922194e-05, "tok": 29081, "mem_gb": 19.5, "min": 3.1}
+{"round": 0, "step": 6, "total": 24, "train_kl": 0.01709, "grad_norm": 0.0894, "lr": 8.966766701456177e-05, "tok": 48385, "mem_gb": 19.5, "min": 3.6}
+{"round": 0, "step": 7, "total": 24, "train_kl": 0.02096, "grad_norm": 0.0975, "lr": 8.535533905932738e-05, "tok": 55511, "mem_gb": 19.5, "min": 4.3}
+{"round": 0, "step": 8, "total": 24, "train_kl": 0.02279, "grad_norm": 0.1205, "lr": 8.043807145043604e-05, "tok": 24256, "mem_gb": 19.5, "min": 4.6}
+{"round": 1, "val_kl": 0.01634, "val_kl_turkce": 0.02743, "val_kl_sosyal": 0.01778, "val_kl_matematik": 0.01197, "val_kl_fen": 0.01086, "val_top1": 0.9543, "val_dogru": "12/16", "val_kesilen": 0, "val_tok": 4649, "min": 0.7}
+{"round": 1, "step": 9, "total": 24, "train_kl": 0.0147, "grad_norm": 0.0601, "lr": 7.500000000000001e-05, "tok": 55338, "mem_gb": 19.3, "min": 1.3}
+{"round": 1, "step": 10, "total": 24, "train_kl": 0.01209, "grad_norm": 0.0635, "lr": 6.91341716182545e-05, "tok": 52358, "mem_gb": 19.4, "min": 1.9}
+{"round": 1, "step": 11, "total": 24, "train_kl": 0.01328, "grad_norm": 0.0596, "lr": 6.294095225512603e-05, "tok": 24739, "mem_gb": 19.4, "min": 2.3}
+{"round": 1, "step": 12, "total": 24, "train_kl": 0.01497, "grad_norm": 0.0737, "lr": 5.6526309611002594e-05, "tok": 27617, "mem_gb": 19.4, "min": 2.6}
+{"round": 1, "step": 13, "total": 24, "train_kl": 0.01063, "grad_norm": 0.059, "lr": 5e-05, "tok": 38032, "mem_gb": 19.4, "min": 3.1}
+{"round": 1, "step": 14, "total": 24, "train_kl": 0.00883, "grad_norm": 0.0517, "lr": 4.3473690388997424e-05, "tok": 46498, "mem_gb": 19.5, "min": 3.6}
+{"round": 1, "step": 15, "total": 24, "train_kl": 0.00849, "grad_norm": 0.0413, "lr": 3.705904774487397e-05, "tok": 55246, "mem_gb": 19.5, "min": 4.3}
+{"round": 1, "step": 16, "total": 24, "train_kl": 0.01053, "grad_norm": 0.0506, "lr": 3.086582838174553e-05, "tok": 42434, "mem_gb": 19.5, "min": 4.8}
+{"round": 2, "val_kl": 0.01058, "val_kl_turkce": 0.01855, "val_kl_sosyal": 0.01454, "val_kl_matematik": 0.00704, "val_kl_fen": 0.00543, "val_top1": 0.9638, "val_dogru": "13/16", "val_kesilen": 1, "val_tok": 4104, "min": 0.6}
+{"round": 2, "step": 17, "total": 24, "train_kl": 0.00864, "grad_norm": 0.0431, "lr": 2.500000000000001e-05, "tok": 43298, "mem_gb": 18.1, "min": 1.2}
+{"round": 2, "step": 18, "total": 24, "train_kl": 0.00968, "grad_norm": 0.0449, "lr": 1.9561928549563968e-05, "tok": 43804, "mem_gb": 19.0, "min": 1.7}
+{"round": 2, "step": 19, "total": 24, "train_kl": 0.01216, "grad_norm": 0.0597, "lr": 1.4644660940672627e-05, "tok": 32457, "mem_gb": 19.0, "min": 2.1}
+{"round": 2, "step": 20, "total": 24, "train_kl": 0.01207, "grad_norm": 0.0546, "lr": 1.0332332985438248e-05, "tok": 18980, "mem_gb": 19.0, "min": 2.3}
+{"round": 2, "step": 21, "total": 24, "train_kl": 0.00964, "grad_norm": 0.0406, "lr": 6.698729810778065e-06, "tok": 44883, "mem_gb": 19.0, "min": 2.9}
+{"round": 2, "step": 22, "total": 24, "train_kl": 0.00938, "grad_norm": 0.0403, "lr": 3.8060233744356633e-06, "tok": 33311, "mem_gb": 19.3, "min": 3.3}
+{"round": 2, "step": 23, "total": 24, "train_kl": 0.01278, "grad_norm": 0.0505, "lr": 1.70370868554659e-06, "tok": 44610, "mem_gb": 19.3, "min": 3.8}
+{"round": 2, "step": 24, "total": 24, "train_kl": 0.01673, "grad_norm": 0.1868, "lr": 4.277569313094809e-07, "tok": 23329, "mem_gb": 19.3, "min": 4.1}
+{"round": 3, "val_kl": 0.01035, "val_kl_turkce": 0.01863, "val_kl_sosyal": 0.01388, "val_kl_matematik": 0.00678, "val_kl_fen": 0.00554, "val_top1": 0.965, "val_dogru": "13/16", "val_kesilen": 0, "val_tok": 4447, "min": 0.6}

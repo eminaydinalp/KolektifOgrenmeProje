@@ -174,3 +174,11 @@ checkpoints/
 
 # Uzun çalıştırma logları
 logs/
+
+# Ham model cevapları (büyük, sadece GPU'lu bilgisayarda). Küçük kopyaları: results/*/answers.jsonl
+results/*/predictions.jsonl
+results/*/rollout_*.jsonl
+
+# SFT/DPO verisi (~165 MB), build_sft_data.py ve build_sft_hard.py ile üretilir
+data/sft/**/*.jsonl
+data/sft_zor/**/*.jsonl

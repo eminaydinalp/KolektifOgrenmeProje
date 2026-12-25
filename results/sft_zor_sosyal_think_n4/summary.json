@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "run": "sft_zor_sosyal_think_n4",
+    "data": "test",
+    "model": "checkpoints/sft_zor_sosyal/merged",
+    "mode": "think",
+    "greedy": false,
+    "n": 4,
+    "quantization": null,
+    "image": true,
+    "text": true,
+    "max_tokens": 32768,
+    "questions": 100,
+    "seconds": 750,
+    "truncated": 0
+  },
+  "genel": {
+    "n": 100,
+    "dogru": 87,
+    "dogruluk": 0.87,
+    "bos/cozumsuz": 0,
+    "net": 83.75
+  },
+  "resmi_sorular": {
+    "n": 80,
+    "dogru": 69,
+    "dogruluk": 0.8625,
+    "bos/cozumsuz": 0,
+    "net": 66.25
+  },
+  "year": {
+    "2023": {
+      "n": 25,
+      "dogru": 21,
+      "dogruluk": 0.84,
+      "bos/cozumsuz": 0,
+      "net": 20.0
+    },
+    "2024": {
+      "n": 25,
+      "dogru": 20,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 18.75
+    },
+    "2025": {
+      "n": 25,
+      "dogru": 21,
+      "dogruluk": 0.84,
+      "bos/cozumsuz": 0,
+      "net": 20.0
+    },
+    "2026": {
+      "n": 25,
+      "dogru": 25,
+      "dogruluk": 1.0,
+      "bos/cozumsuz": 0,
+      "net": 25.0
+    }
+  },
+  "test": {
+    "sosyal": {
+      "n": 100,
+      "dogru": 87,
+      "dogruluk": 0.87,
+      "bos/cozumsuz": 0,
+      "net": 83.75
+    }
+  },
+  "subject": {
+    "Coğrafya": {
+      "n": 20,
+      "dogru": 13,
+      "dogruluk": 0.65,
+      "bos/cozumsuz": 0,
+      "net": 11.25
+    },
+    "Din Kültürü ve Ahlak Bilgisi": {
+      "n": 20,
+      "dogru": 18,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 17.5
+    },
+    "Felsefe": {
+      "n": 20,
+      "dogru": 20,
+      "dogruluk": 1.0,
+      "bos/cozumsuz": 0,
+      "net": 20.0
+    },
+    "Felsefe (Din Kültürü yerine seçmeli)": {
+      "n": 20,
+      "dogru": 18,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 17.5
+    },
+    "Tarih": {
+      "n": 20,
+      "dogru": 18,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 17.5
+    }
+  },
+  "group": {
+    "convertible": {
+      "n": 3,
+      "dogru": 2,
+      "dogruluk": 0.6667,
+      "bos/cozumsuz": 0,
+      "net": 1.75
+    },
+    "image_required": {
+      "n": 10,
+      "dogru": 5,
+      "dogruluk": 0.5,
+      "bos/cozumsuz": 0,
+      "net": 3.75
+    },
+    "text_only": {
+      "n": 87,
+      "dogru": 80,
+      "dogruluk": 0.9195,
+      "bos/cozumsuz": 0,
+      "net": 78.25
+    }
+  },
+  "yil_test_net": {
+    "2023/sosyal": {
+      "n": 20,
+      "dogru": 16,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 15.0
+    },
+    "2024/sosyal": {
+      "n": 20,
+      "dogru": 16,
+      "dogruluk": 0.8,
+      "bos/cozumsuz": 0,
+      "net": 15.0
+    },
+    "2025/sosyal": {
+      "n": 20,
+      "dogru": 17,
+      "dogruluk": 0.85,
+      "bos/cozumsuz": 0,
+      "net": 16.25
+    },
+    "2026/sosyal": {
+      "n": 20,
+      "dogru": 20,
+      "dogruluk": 1.0,
+      "bos/cozumsuz": 0,
+      "net": 20.0
+    }
+  }
+}

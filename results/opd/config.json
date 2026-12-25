@@ -1,0 +1,20 @@
+{
+ "cmd": "run",
+ "run": "opd",
+ "teachers": "sft_zor",
+ "data": "data/sft_zor",
+ "round_size": 272,
+ "accum": 16,
+ "lr": 0.0001,
+ "warmup": 10,
+ "rank": 16,
+ "alpha": 32,
+ "max_tokens": 16384,
+ "val_n": 40,
+ "limit": null,
+ "seed": 0,
+ "round": 0,
+ "rounds": 8,
+ "train": 2153,
+ "val": 40
+}

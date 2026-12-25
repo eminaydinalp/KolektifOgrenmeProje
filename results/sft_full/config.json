@@ -1,0 +1,17 @@
+{
+ "run": "sft_full",
+ "epochs": 2,
+ "lr": 0.0001,
+ "rank": 16,
+ "alpha": 32,
+ "dropout": 0.05,
+ "accum": 16,
+ "warmup": 10,
+ "eval_every": 30,
+ "limit": null,
+ "max_steps": null,
+ "seed": 0,
+ "train": 2495,
+ "val": 120,
+ "steps": 312
+}

@@ -1,0 +1,17 @@
+{
+  "soru_train": 2249,
+  "gecerli_cozumu_olmayan_train": 96,
+  "soru_val": 118,
+  "gecerli_cozumu_olmayan_val": 10,
+  "sft_train": 2495,
+  "sft_train_soru": 2153,
+  "sft_val": 120,
+  "sft_val_soru": 108,
+  "dpo_train": 571,
+  "dpo_train_soru": 389,
+  "dpo_val": 26,
+  "dpo_val_soru": 17,
+  "max_tokens": 24576,
+  "val_frac": 0.05,
+  "seed": 0
+}

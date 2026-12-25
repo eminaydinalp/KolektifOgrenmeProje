@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "run": "sft_zor_matematik_think_n4",
+    "data": "test",
+    "model": "checkpoints/sft_zor_matematik/merged",
+    "mode": "think",
+    "greedy": false,
+    "n": 4,
+    "quantization": null,
+    "image": true,
+    "text": true,
+    "max_tokens": 32768,
+    "questions": 160,
+    "seconds": 7347,
+    "truncated": 41
+  },
+  "genel": {
+    "n": 160,
+    "dogru": 140,
+    "dogruluk": 0.875,
+    "bos/cozumsuz": 0,
+    "net": 135.0
+  },
+  "resmi_sorular": {
+    "n": 160,
+    "dogru": 140,
+    "dogruluk": 0.875,
+    "bos/cozumsuz": 0,
+    "net": 135.0
+  },
+  "year": {
+    "2023": {
+      "n": 40,
+      "dogru": 36,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 35.0
+    },
+    "2024": {
+      "n": 40,
+      "dogru": 36,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 35.0
+    },
+    "2025": {
+      "n": 40,
+      "dogru": 33,
+      "dogruluk": 0.825,
+      "bos/cozumsuz": 0,
+      "net": 31.25
+    },
+    "2026": {
+      "n": 40,
+      "dogru": 35,
+      "dogruluk": 0.875,
+      "bos/cozumsuz": 0,
+      "net": 33.75
+    }
+  },
+  "test": {
+    "matematik": {
+      "n": 160,
+      "dogru": 140,
+      "dogruluk": 0.875,
+      "bos/cozumsuz": 0,
+      "net": 135.0
+    }
+  },
+  "subject": {
+    "Temel Matematik": {
+      "n": 160,
+      "dogru": 140,
+      "dogruluk": 0.875,
+      "bos/cozumsuz": 0,
+      "net": 135.0
+    }
+  },
+  "group": {
+    "convertible": {
+      "n": 37,
+      "dogru": 35,
+      "dogruluk": 0.9459,
+      "bos/cozumsuz": 0,
+      "net": 34.5
+    },
+    "image_required": {
+      "n": 89,
+      "dogru": 72,
+      "dogruluk": 0.809,
+      "bos/cozumsuz": 0,
+      "net": 67.75
+    },
+    "text_only": {
+      "n": 34,
+      "dogru": 33,
+      "dogruluk": 0.9706,
+      "bos/cozumsuz": 0,
+      "net": 32.75
+    }
+  },
+  "yil_test_net": {
+    "2023/matematik": {
+      "n": 40,
+      "dogru": 36,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 35.0
+    },
+    "2024/matematik": {
+      "n": 40,
+      "dogru": 36,
+      "dogruluk": 0.9,
+      "bos/cozumsuz": 0,
+      "net": 35.0
+    },
+    "2025/matematik": {
+      "n": 40,
+      "dogru": 33,
+      "dogruluk": 0.825,
+      "bos/cozumsuz": 0,
+      "net": 31.25
+    },
+    "2026/matematik": {
+      "n": 40,
+      "dogru": 35,
+      "dogruluk": 0.875,
+      "bos/cozumsuz": 0,
+      "net": 33.75
+    }
+  }
+}
