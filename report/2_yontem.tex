@@ -1,0 +1,92 @@
+Şekil~\ref{fig:pipeline} çalışmanın akışını özetler. Aynı SFT verisinden önce bir \emph{tam model} ve dört
+\emph{uzman} eğitilir. Ardından uzmanlar OPD ile tek bir öğrencide birleştirilir.
+
+\begin{figure*}[t]
+\centering
+\input{pipeline}
+\caption{Deney düzeni. Bütün modeller aynı temel modelden (Qwen3.5-4B) başlar ve aynı 2153 soruyu kullanır.
+İki OPD eğitimi arasındaki tek fark öğretmendir.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Veri kümesi}
+Soruları ÖSYM'nin yayımladığı kitapçıklardan otomatik çıkardık. Her soru için sorunun görüntüsü kırpıldı, metni
+PDF'ten alındı ve doğru şık cevap anahtarından eşlendi. Eğitim soruları 2006--2009 ÖSS, 2010--2017 YGS
+(cevap anahtarı yayımlanmayan 2015 hariç), 2018 TYT örnek kitapçığı ve 2018--2022 TYT'den gelir. Test kümesi
+2023--2026 TYT'nin 500 sorusudur. Test sorularını eğitimde kullanmadık ve eğitim sorularını metin benzerliğiyle
+teste karşı tarayarak ortak soru bulunmadığını doğruladık. Eğitim sorularının \%5'ini (118 soru) doğrulama
+kümesi olarak ayırdık. Tablo~\ref{tab:data} dağılımı, Şekil~\ref{fig:soru} örnek bir soruyu verir.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\columnwidth]{ornek_soru}
+\caption{Eğitim kümesinden bir soru (TYT 2022, Matematik). Grafik yalnızca görüntüde bulunur, bu yüzden modele
+metnin yanında görüntü de verilir.}
+\label{fig:soru}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Konulara göre soru sayıları ve SFT örnekleri}
+\label{tab:data}
+\input{tables/data}
+\end{table}
+
+\subsection{SFT verisi}\label{sec:sftdata}
+ÖSYM çözüm yayımlamadığı için çözümleri daha büyük bir modele, Qwen3.5-9B'ye ürettirdik. Model her soruyu dört
+kez çözdü. Hiç doğru çözülemeyen 154 soruyu daha yüksek bir uzunluk sınırıyla yeniden çözdürdük. Doğru şıkka ulaşan, cevabı istenen biçimde yazan ve yabancı alfabeden harf içermeyen çözümleri aldık. Ekran kartı
+belleğine sığmayan en uzun birkaç çözümü (24576 token üstü) dışarıda bıraktık. Token, modelin ürettiği kelime
+parçasıdır.
+Eğitim sorularının 2153'ünde en az bir uygun çözüm bulundu.
+
+Bu soruların önemli bir kısmını temel model zaten çözebiliyordu. Bu yüzden zor sorulara ağırlık verdik. Temel
+modelin dört denemede de doğru çözdüğü sorulardan yalnızca en kısa çözümü, diğerlerinden uygun çözümlerin hepsini
+(en fazla dört) aldık. Temel modelle denenmemiş olan ÖSS sorularında bu ayrımı 9B modelin başarısına göre yaptık
+ve en fazla iki çözüm aldık. Sonuçta 3440 örnek oluştu.
+
+\subsection{Tam model ve uzmanlar}
+Tam model 3440 örneğin tamamıyla, her uzman ise yalnızca kendi konusunun örnekleriyle eğitildi. Eğitimde,
+modelin tüm ağırlıkları yerine katmanlara eklenen küçük matrisleri güncelleyen düşük ranklı uyarlama (low-rank
+adaptation, LoRA)~\cite{lora} kullanıldı. Ayarlar beş eğitimde de aynıdır: rank 16, $\alpha=32$, öğrenme hızı
+$10^{-4}$, her 16 örnekte bir güncelleme ve veri üzerinden iki geçiş. Her zaman eğitimin son kaydını kullandık.
+Uzmanları test ederken her soruyu kendi konusunun uzmanına yönlendirdik.
+
+\subsection{Uzmanların OPD ile birleştirilmesi}
+Öğrenci, uzmanlar gibi temel modelden başlar. Eğitim turlar halinde ilerler. Her turda:
+\begin{enumerate}
+\item Öğrenci yaklaşık 272 soruya kendi cevabını üretir.
+\item Sorunun konusuna ait uzman, bu cevabın her token'ı için olasılık
+dağılımını hesaplar.
+\item Öğrenci, uzmanın dağılımına yaklaşacak biçimde güncellenir.
+\end{enumerate}
+İki dağılım arasındaki uzaklığı ters Kullback-Leibler (KL) ıraksaması ile ölçeriz:
+\begin{equation}
+\mathcal{L}=\frac{1}{N}\sum_{x}\sum_{t=1}^{|y_x|}
+\mathrm{KL}\big(p_\theta(\cdot\,|\,x,y_{<t})\,\big\|\,p_{k(x)}(\cdot\,|\,x,y_{<t})\big)
+\label{eq:opd}
+\end{equation}
+Burada $x$ soru, $y_x$ öğrencinin kendi ürettiği cevap, $p_\theta$ öğrenci, $p_{k(x)}$ sorunun konusuna ait
+uzman, $N$ ise gruptaki toplam token sayısıdır. KL her konumda bütün kelime dağarcığı üzerinden hesaplanır. Kayıpta
+doğru şık bilgisi yoktur. Öğrenci yalnızca uzmanı taklit eder.
+
+Öğrenci 2153 sorunun her birini bir kez görür. Bu, sekiz tur ve 135 güncelleme eder. LoRA rankı, $\alpha$, öğrenme
+hızı ve grup büyüklüğü SFT ile aynıdır. Üretilen cevaplar en fazla 16384 token uzunluğundadır.
+
+\subsection{Kontrol deneyi: tek öğretmenli OPD}
+OPD modeli tam modelden iki bakımdan ayrılır: konu uzmanlarından öğrenir ve OPD ile eğitilir. Bu iki etkiyi
+ayırmak için aynı eğitimi, dört konuda da öğretmen olarak tam modeli kullanarak tekrarladık. Sorular, sıraları ve
+bütün ayarlar aynı kaldı.
+
+\subsection{Değerlendirme}\label{sec:eval}
+Modele her soruda görüntü ve metin birlikte verilir. Model önce düşünür, sonra şıkkını belirli bir biçimde yazar.
+Üretim vLLM~\cite{vllm} ile, model kartının önerdiği ayarlarla (sıcaklık 1,0, top-p 0,95, top-k 20) ve en fazla
+32768 token ile yapıldı. Bu sınırda biten ya da şık belirtmeyen çıktılar yanlış sayılır.
+
+Örnekleme rastgele olduğu için tek cevap gürültülü bir ölçüm verir. Bu yüzden her soruya dört cevap aldık. Ana
+ölçütümüz \emph{doğruluk}, yani 2000 cevabın doğru olanlarının oranıdır. Bu ölçüt, modelin tek denemedeki beklenen
+başarısını gösterir ve cevapları birleştirmez. Ek olarak dört cevabın çoğunluk oyunu ve bu oyla hesaplanan
+ÖSYM netini (doğru $-$ yanlış/4, seçmeli sorular hariç 480 soru) veriyoruz.
+
+Modelleri soru bazında eşleştirerek karşılaştırdık. Farkların ortalamasını, \%95 güven aralığını ve normal
+yaklaşımla $p$ değerini hesapladık. OPD için ana ölçütü ve karşılaştırılacak modeli, sonuçları görmeden belirledik.
+Bütün deneyler 24~GB bellekli tek bir RTX 4090 üzerinde yapıldı.

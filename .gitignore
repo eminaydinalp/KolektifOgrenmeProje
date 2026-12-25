@@ -182,3 +182,10 @@ results/*/rollout_*.jsonl
 # SFT/DPO verisi (~165 MB), build_sft_data.py ve build_sft_hard.py ile üretilir
 data/sft/**/*.jsonl
 data/sft_zor/**/*.jsonl
+
+# LaTeX ara dosyaları
+report/*.aux
+report/*.out
+report/*.nav
+report/*.snm
+report/*.toc

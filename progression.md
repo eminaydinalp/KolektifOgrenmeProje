@@ -214,11 +214,11 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 - [ ] Gerekirse iyileştir: öğrenme oranı, örnekleme sayısı, sıcaklık, adım sayısı
 
 ## Faz 7 — Analiz ve Ek Deneyler
-- [ ] Ana sonuç tablosu: Base / Tam model / Uzmanlar (oracle) / OPD öğrencisi
-- [ ] Konu bazlı karşılaştırma tablosu ve grafikleri
+- [x] Ana sonuç tablosu: Base / Tam model / Uzmanlar (oracle) / OPD öğrencisi
+- [x] Konu bazlı karşılaştırma tablosu ve grafikleri
 - [ ] Uzmanlaşma matrisi ısı haritası (uzman × konu)
-- [ ] Eğitim eğrileri (loss, KL)
-- [ ] Hesaplama maliyeti karşılaştırması (GPU saati, eğitim süresi)
+- [x] Eğitim eğrileri (loss, KL)
+- [x] Hesaplama maliyeti karşılaştırması (GPU saati, eğitim süresi)
 - [ ] (Opsiyonel) Ablasyonlar: konu sayısı, OPD öğrenci başlangıcı, veri miktarı
 - [ ] (Opsiyonel) Ek baseline: uzmanların ağırlık ortalaması / model merging (TIES vb.) ile OPD'yi karşılaştır
 - [ ] Sonuçların istatistiksel güvenilirliği: birden fazla seed veya güven aralığı
@@ -231,11 +231,11 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 - [ ] Repoyu herkese açık yap ve linki rapora ekle
 
 ## Faz 9 — Rapor (IEEE Konferans Formatı)
-- [ ] IEEE LaTeX/Word şablonunu indir (Overleaf önerilir)
-- [ ] Bölümler:
-  - [ ] Abstract
-  - [ ] Introduction
-  - [ ] Related Work (SFT, model ensembles, knowledge distillation, on-policy distillation, mixture of experts / model merging)
+- [x] IEEE LaTeX/Word şablonunu indir (Overleaf önerilir)
+- [x] Bölümler:
+  - [x] Abstract
+  - [x] Introduction
+  - [x] Related Work (SFT, model ensembles, knowledge distillation, on-policy distillation, mixture of experts / model merging)
     - MOPD (Ma vd., arXiv:2606.30406): RL uzmanları + konuya göre yönlendirme + ters KL. Qwen3-30B-A3B'de normalize skor MOPD 0.937, tüm alanlarda ortak RL (Mix-RL) 0.882.
     - Uni-MOPD (Chang vd., arXiv:2611.34397): görsel-dil modeli, 5 alan. Uzmanların ağırlık ortalamasından başlatmak base'den başlatmaktan iyi (50 adım sonra 69.8 ve 66.5). Tek model SFT 65.9. Kayıp bizimkiyle aynı (tüm kelime dağarcığı, ters KL).
     - Open-MOPD (Gao vd., arXiv:2608.19098): 3B model. Uzun cevaplı alanlar token ortalamasında baskın çıkıyor, kısa cevaplı alan az öğreniyor. Dengeleyince geri kazanım %35.6 → %83.4. Düz MOPD (28.05) ortak RL'in (28.96) altında.
@@ -244,17 +244,17 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
     - **VISTA (Liu ve Zhang, arXiv:2612.07534): bizim kontrol deneyimizin karşılığını yapmış.** Tüm veriyle SFT edilmiş tek öğretmenli OPD, konu uzmanlı OPD'nin gerisinde (3 model ailesi, 3 tohum, LoRA r16). Farkı: orada uzmanlar kendi alanında tek öğretmenden iyiydi, bizde eşitler. Öğrenci de base'den değil SFT modelinden başlıyor.
     - Xie vd. (Apple, arXiv:2610.04272, sadece özet ve giriş okundu): iyi ayarlanmış SFT ile MOPD neredeyse aynı doğrulukta, MOPD 15–23 kat pahalı.
     - Düzeltme (YZ hatası): Claude kısa aramadan sonra "uzman mı, tek öğretmen mi" karşılaştırmasını yapan çalışma çıkmadığını söylemişti. Tam metinler okununca VISTA'nın bunu, MOPD ve Uni-MOPD'nin de "uzman + OPD ile tek model" karşılaştırmasını yaptığı görüldü.
-  - [ ] Method (veri bölme, uzman eğitimi, OPD formülasyonu)
-  - [ ] Experimental Setup (model, veri, hiperparametreler, donanım)
-  - [ ] Results & Discussion
-  - [ ] Conclusion
-  - [ ] References
-- [ ] GitHub linkini ekle
-- [ ] PDF olarak dışa aktar
+  - [x] Method (veri bölme, uzman eğitimi, OPD formülasyonu)
+  - [x] Experimental Setup (model, veri, hiperparametreler, donanım)
+  - [x] Results & Discussion
+  - [x] Conclusion
+  - [x] References
+- [x] GitHub linkini ekle
+- [x] PDF olarak dışa aktar: `report/main.pdf`. Sayılar, tablolar ve şekiller `scripts/make_report_assets.py` ile sonuç dosyalarından üretilir
 
 ## Faz 10 — Sunum
-- [ ] Sunum slaytlarını hazırla (problem, yöntem, sonuçlar, çıkarımlar)
-- [ ] PDF olarak dışa aktar
+- [x] Sunum slaytlarını hazırla (problem, yöntem, sonuçlar, çıkarımlar)
+- [x] PDF olarak dışa aktar: `report/slides.pdf` (10 slayt + 1 yedek)
 - [ ] Prova yap (süre kontrolü)
 
 ## Faz 11 — YZ Kullanım Raporları
@@ -298,3 +298,4 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 | 2026-12-24 | Zor odaklı konu uzmanları kendi konularında ölçüldü (n=4). Yönlendirme 79.2, tam model 79.5, base 76.0. Uzmanlar base'i geçiyor, tam modeli geçmiyor. Bu test sonucu OPD tasarım kararlarında kullanılmayacak. OPD için öğretmen ya da ayar seçimi gerekirse val (118 soru) kullanılacak |
 | 2026-12-24 | OPD test sonucu: 81.2. Tam model 79.5, uzmanlar 79.2, base 76.0. OPD tam modeli +1.75 puanla geçti (p=0.044, sınırda). Claude'un "OPD'nin tam modeli geçmesi zor" beklentisi tutmadı, kullanıcı bu beklentiyi sorgulamıştı (YZ analizi için) |
 | 2026-12-25 | Kontrol deneyi: tek öğretmenli OPD 81.3, dört uzmanlı OPD 81.2 (fark −0.10 ±1.74). Kazanç uzmanlara değil OPD adımına bağlı görünüyor. Raporda OPD'nin tam modeli geçmesi uzmanların faydası olarak sunulmayacak. |
+| 2026-12-25 | Rapor (IEEE, LaTeX, Türkçe) ve sunum yazıldı. Ek bulgu: OPD ile tam modelin cevapsız sayısı aynı (56), kazanç yanlış cevapların azalmasından geliyor. Test sonucunun veri değişikliğini tetiklediği raporda sınırlılık olarak açıkça yazıldı. |

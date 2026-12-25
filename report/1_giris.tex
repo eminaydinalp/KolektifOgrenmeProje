@@ -1,0 +1,41 @@
+Büyük dil modelleri birçok alanda soru çözebiliyor, ancak en iyi sonuçları veren modeller tek bir ekran
+kartına sığmayacak kadar büyüktür. Küçük modelleri belirli bir göreve uyarlamak bu yüzden pratik açıdan
+önemlidir. Bunun yaygın yolu, modeli örnek çözümlerle eğitmektir. Bu işleme denetimli ince ayar (supervised
+fine-tuning, SFT) denir.
+
+Eğitim verisi birden çok konu içeriyorsa iki seçenek vardır. Birincisi, tüm veriyle tek bir model
+eğitmektir. İkincisi, veriyi konulara bölüp her konu için ayrı bir uzman model eğitmektir. Uzmanlar kendi
+konularına odaklanır, ancak kullanım sırasında birden çok modeli saklamak ve her soruyu doğru uzmana
+yönlendirmek gerekir. Uzmanların bilgisi tek bir modelde toplanabilirse bu yük ortadan kalkar.
+
+Bu çalışmada birleştirme için on-policy distillation (OPD) yöntemini kullanıyoruz. Bilgi damıtma (knowledge
+distillation), bir öğrenci modelin bir öğretmen modelin çıktı olasılıklarını taklit etmesidir~\cite{hinton}.
+OPD'de öğrenci, hazır metinler yerine kendi ürettiği cevaplar üzerinde eğitilir. Öğretmen bu cevapların her
+adımında kendi olasılıklarını verir, öğrenci de bu olasılıklara yaklaşır~\cite{gkd,minillm,tml}. Böylece
+öğrenci, kullanım sırasında gerçekten karşılaşacağı durumlarda düzeltilmiş olur.
+
+\textbf{İlgili çalışmalar.} Birden çok uzmanı OPD ile birleştirme fikri 2026'da yoğun biçimde çalışıldı.
+MOPD~\cite{mopd}, pekiştirmeli öğrenmeyle eğitilen uzmanları tek modelde birleştirdi ve tüm alanlarda birlikte
+eğitilen modeli geçti (normalize skor 0,937 ve 0,882). Uni-MOPD~\cite{unimopd} benzer bir sonucu görsel-dil
+modellerinde gösterdi. Open-MOPD~\cite{openmopd}, uzun cevaplı alanların eğitimde baskın çıkabildiğini
+buldu. VISTA~\cite{vista}, tüm veriyle eğitilmiş tek öğretmenin konu uzmanlarından daha az fayda sağladığını
+bildirdi. Bazı sonuçlar ise ters yöndedir. He vd.~\cite{mtsdpo} 4 milyar parametreli bir modelde konuya göre
+yönlendirmenin tek modelin gerisinde kaldığını, Xie vd.~\cite{xie} ise iyi ayarlanmış SFT'nin çok
+öğretmenli OPD ile neredeyse aynı doğruluğa çok daha ucuza ulaştığını gösterdi. Yani uzmanlara bölmenin ne
+zaman işe yaradığı açık bir sorudur.
+
+\textbf{Problem.} Bu soruyu Türkçe bir sınavda inceliyoruz. Üniversiteye girişin ilk aşaması olan Temel
+Yeterlilik Testi (TYT) Türkçe, Sosyal Bilimler, Matematik ve Fen Bilimleri testlerinden oluşur. Bu yapı,
+veriyi konulara bölmek için doğal bir ölçüt verir. Sorular küçük modeller için zordur, çünkü dil Türkçedir ve
+birçok soru grafik, şekil ya da tablo içerir. Bu alanda Türkçe lise müfredatı~\cite{turkishmmlu} ve
+üniversite sınavı~\cite{yksbench} için ölçüt kümeleri de hazırlanmıştır. Bunlardan YKSBench'te en başarılı model bile
+soruların yalnızca \%39'unu doğru yanıtlamıştır.
+
+\textbf{Bu çalışmada} Qwen3.5-4B~\cite{qwen35} modelini \mbox{2006--2022} arasındaki sınav sorularıyla eğittik ve
+2023--2026 TYT'nin 500 sorusunda ölçtük. Şu iki soruya yanıt aradık:
+\begin{enumerate}
+\item Konu uzmanlarının OPD ile birleştirilmesi, aynı verinin tamamıyla eğitilen tek modelden daha başarılı
+mıdır?
+\item Bir kazanç varsa kaynağı uzmanlar mıdır, yoksa OPD adımının kendisi midir?
+\end{enumerate}
+İkinci soru için bir kontrol deneyi yaptık. Aynı OPD eğitimini, dört uzman yerine tek öğretmenle tekrarladık.

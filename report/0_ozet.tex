@@ -1,0 +1,9 @@
+Birden çok konudan oluşan bir veri kümesiyle tek model mi eğitilmeli, yoksa her konu için ayrı bir uzman eğitip
+uzmanlar mı birleştirilmeli? Bu soruyu Qwen3.5-4B modeli ve üniversite giriş sınavı soruları üzerinde inceledik.
+Geçmiş yılların 2153 sorusundan oluşan aynı veriyle bir tam model ve dört konu uzmanı (Türkçe, Sosyal, Matematik,
+Fen) eğittik. Uzmanları, öğrencinin kendi cevapları üzerinde öğretmenini taklit ettiği on-policy distillation (OPD)
+yöntemiyle tek modelde birleştirdik. 2023--2026 TYT'nin 500 sorusunda temel model \%\accBase{}, uzmanlar
+\%\accUzman{}, tam model \%\accTam{}, birleştirilmiş model ise \%\accOpd{} doğruluk elde etti. OPD'nin tam modele
+üstünlüğü \dOpdVsTam{} puandır ve sınırda anlamlıdır ($p=\pOpdVsTam$). Uzmanlar yerine yalnızca tam modeli
+öğretmen olarak kullanan kontrol deneyi de \%\accTek{} verdi. Sonuçlar, kazancın konulara bölmekten çok OPD
+adımından geldiğine işaret ediyor.

@@ -1,0 +1,82 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\AtBeginDocument{\shorthandoff{=}}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\graphicspath{{figures/}{img/}}
+\input{numbers}
+
+\begin{document}
+\title{Konu Uzmanlarını On-Policy Distillation ile\\Birleştirmek: TYT Sorularında SFT Ensemble}
+\author{\IEEEauthorblockN{Muhammet Emin Aydınalp}
+\IEEEauthorblockA{Yıldız Teknik Üniversitesi, İstanbul\\
+Kolektif Öğrenme Dersi Projesi, Aralık 2026}}
+\maketitle
+
+\begin{abstract}
+\input{0_ozet}
+\end{abstract}
+\begin{IEEEkeywords}
+büyük dil modelleri, denetimli ince ayar, on-policy distillation, uzman modeller, LoRA, TYT
+\end{IEEEkeywords}
+
+\section{Giriş}
+\input{1_giris}
+\section{Yöntem}
+\input{2_yontem}
+\section{Bulgular}
+\input{3_bulgular}
+\section{Tartışma}
+\input{4_tartisma}
+\section{Sonuç}
+\input{5_sonuc}
+
+\section*{Kod ve Yapay Zekâ Kullanımı}
+Kod ve sonuçlar: \url{https://github.com/eminaydinalp/KolektifOgrenmeProje}.
+Kodlama, deneylerin yürütülmesi ve metnin hazırlanmasında Claude Code kullanıldı. Ayrıntılar yapay zekâ
+kullanım raporundadır.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{-0.5pt}
+\bibitem{hinton} G. Hinton, O. Vinyals, and J. Dean, ``Distilling the knowledge in a neural network,''
+\emph{arXiv:1503.02531}, 2015.
+\bibitem{gkd} R. Agarwal \emph{et al.}, ``On-policy distillation of language models: Learning from self-generated
+mistakes,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{minillm} Y. Gu, L. Dong, F. Wei, and M. Huang, ``MiniLLM: Knowledge distillation of large language models,''
+in \emph{Proc. ICLR}, 2024.
+\bibitem{tml} K. Lu and Thinking Machines Lab, ``On-policy distillation,'' 2025. [Çevrimiçi].
+\url{https://thinkingmachines.ai/blog/on-policy-distillation/}
+\bibitem{mopd} W. Ma \emph{et al.}, ``MOPD: Multi-teacher on-policy distillation for capability integration in LLM
+post-training,'' \emph{arXiv:2606.30406}, 2026.
+\bibitem{unimopd} W. Chang \emph{et al.}, ``Strong starts, simple recipes: Unified multi-teacher on-policy distillation
+from multimodal specialists,'' \emph{arXiv:2611.34397}, 2026.
+\bibitem{openmopd} H. Gao \emph{et al.}, ``Open-MOPD: Diagnosing and fixing capability imbalance in multi-teacher
+on-policy distillation,'' \emph{arXiv:2608.19098}, 2026.
+\bibitem{vista} L. Liu and M. Zhang, ``VISTA: Efficient multi-teacher on-policy distillation for large language models
+via routing-preserving importance sampling,'' \emph{arXiv:2612.07534}, 2026.
+\bibitem{mtsdpo} X. He \emph{et al.}, ``Learn from whoever is right: Answer-verified multi-teacher distillation for
+multi-domain LLMs,'' \emph{arXiv:2609.02548}, 2026.
+\bibitem{xie} R. Xie \emph{et al.}, ``Rethinking self-distillation for multi-teacher capability merging,''
+\emph{arXiv:2610.04272}, 2026.
+\bibitem{turkishmmlu} A. Yüksel, A. Köksal, L. K. Şenel, A. Korhonen, and H. Schütze, ``TurkishMMLU: Measuring massive
+multitask language understanding in Turkish,'' in \emph{Findings of EMNLP}, 2024, pp. 7035--7055.
+\bibitem{yksbench} ``YKSBench: Stress-testing multimodal models with exam-style questions,'' NeurIPS, 2025. [Çevrimiçi].
+\url{https://neurips.cc/virtual/2025/122351}
+\bibitem{qwen35} Qwen Team, ``Qwen3.5-4B,'' Hugging Face model kartı, 2026. [Çevrimiçi].
+\url{https://huggingface.co/Qwen/Qwen3.5-4B}
+\bibitem{lora} E. J. Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
+\bibitem{vllm} W. Kwon \emph{et al.}, ``Efficient memory management for large language model serving with PagedAttention,''
+in \emph{Proc. SOSP}, 2023.
+\bibitem{mimo} LLM-Core Xiaomi, ``MiMo-V2-Flash technical report,'' \emph{arXiv:2601.02780}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,158 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[turkish]{babel}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\AtBeginDocument{\shorthandoff{=}}
+\graphicspath{{figures/}{img/}}
+\input{numbers}
+\definecolor{ink}{HTML}{191919}\definecolor{ink2}{HTML}{666666}
+\definecolor{cBase}{HTML}{8A8A8A}\definecolor{cTam}{HTML}{257DE0}\definecolor{cUz}{HTML}{F47230}
+\definecolor{cOpd}{HTML}{00A383}\definecolor{cTek}{HTML}{D99500}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{6pt}\insertframetitle\par\vspace{2pt}{\color{cOpd}\rule{1.2cm}{2pt}}}
+\setbeamertemplate{footline}{\hfill{\color{ink2}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{10pt}\vspace{6pt}}
+\setbeamertemplate{itemize item}{\color{cOpd}\small$\bullet$}
+\newcommand{\bignum}[4][4.3cm]{\begin{minipage}[t]{#1}\centering
+  {\fontsize{30}{34}\selectfont\bfseries\boldmath\color{#4}#2}\\[4pt]{\small\color{ink2}#3}\end{minipage}}
+\newcommand{\mesaj}[1]{\par\vspace{8pt}{\centering\large #1\par}}
+\tikzset{b/.style={draw=#1,line width=1pt,rounded corners=2pt,align=center,inner sep=5pt,minimum height=10mm},
+  a/.style={->,draw=black!60,line width=0.9pt}}
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\color{cOpd}\rule{1.5cm}{3pt}}\\[10pt]
+{\huge\bfseries SFT Ensembles}\\[6pt]
+{\Large\color{ink2} Konu uzmanlarını On-Policy Distillation ile birleştirmek}\\[28pt]
+{\large Muhammet Emin Aydınalp}\\[4pt]
+{\small\color{ink2} Kolektif Öğrenme · Aralık 2026}
+\vfill
+\end{frame}
+
+\begin{frame}{Tek model mi, birleştirilmiş uzmanlar mı?}
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
+\node[b=cBase] (q) at (0,0) {Aynı\\SFT verisi};
+\node[b=cTam,minimum width=36mm] (f) at (5,1.7) {\textbf{Tam model}\\tüm konular};
+\foreach \n/\y in {Türkçe/0.1,Sosyal/-0.65,Matematik/-1.4,Fen/-2.15}
+  \node[draw=cUz,line width=1pt,rounded corners=2pt,minimum width=36mm,minimum height=6mm] (e\n) at (5,\y) {\n{} uzmanı};
+\node[b=cOpd,minimum width=36mm] (o) at (10.4,-1.02) {\textbf{OPD modeli}\\tek birleşik model};
+\node[align=center] (c) at (10.4,1.7) {\textbf{Hangisi daha başarılı?}};
+\draw[a] (q.east) -- (f.west);
+\foreach \n in {Türkçe,Sosyal,Matematik,Fen}{\draw[a] (q.east) -- (e\n.west);\draw[a] (e\n.east) -- (o.west);}
+\draw[dashed,draw=black!60,line width=0.8pt] (f.east) -- (c.west);
+\draw[dashed,draw=black!60,line width=0.8pt] (o.north) -- (c.south);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Veri: üniversite giriş sınavı soruları}
+\begin{columns}[c]
+\column{0.38\textwidth}\centering
+\includegraphics[width=\linewidth]{ornek_soru}\\[2pt]
+{\scriptsize\color{ink2} TYT 2022, Matematik. Modele görüntü + metin verilir.}
+\column{0.58\textwidth}\centering
+\bignum[3.5cm]{2153}{eğitim sorusu\\2006--2022}{cTam}\hfill
+\bignum[3.5cm]{500}{test sorusu\\TYT 2023--2026}{cUz}\\[14pt]
+{\small\input{tables/data}}\\[4pt]
+{\scriptsize\color{ink2} Eğitim sorularının 2153'ünde 9B modelin uygun bir çözümü var}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Deney düzeni}
+\centering
+\resizebox{0.98\textwidth}{!}{\input{pipeline}}
+\mesaj{Temel model: \textbf{Qwen3.5-4B}, LoRA ile eğitim, tek RTX 4090}
+\end{frame}
+
+\begin{frame}{OPD: öğrenci kendi cevabı üzerinde düzeltilir}
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.4mm]},every node/.append style={minimum height=6mm}]
+\node[b=cOpd] (s) at (0,0) {\textbf{1. Öğrenci}\\soruyu kendi çözer};
+\node[b=cUz] (t) at (4.9,0) {\textbf{2. Konunun uzmanı}\\her token'a olasılık verir};
+\node[b=cTam] (l) at (9.8,0) {\textbf{3. Güncelleme}\\uzmana yaklaşır};
+\draw[a] (s) -- (t);\draw[a] (t) -- (l);
+\draw[a,rounded corners=6pt] (l.south) -- ++(0,-0.9) -| node[pos=0.25,below]{8 tur, her soru bir kez} (s.south);
+\end{tikzpicture}\\[18pt]
+{\large$\mathrm{KL}\big(\,\text{öğrenci}\ \|\ \text{uzman}\,\big)$}\\[4pt]
+{\small\color{ink2} Kayıpta doğru şık bilgisi yok, yalnızca öğretmeni taklit var}
+\end{frame}
+
+\begin{frame}{Sonuç: OPD modeli tam modeli az farkla geçti}
+\begin{columns}[c]
+\column{0.66\textwidth}\centering
+\includegraphics[width=\textwidth]{main_slide}
+\column{0.32\textwidth}\centering
+\bignum[4cm]{\dOpdVsBase}{puan, temel modele göre\\$p\pOpdVsBase$}{cOpd}\\[22pt]
+\bignum[4cm]{\dOpdVsTam}{puan, tam modele göre\\$p=\pOpdVsTam$ (sınırda)}{cOpd}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Farklar anlamlı mı?}
+\centering
+\includegraphics[width=0.8\textwidth]{diffs_slide}\\
+{\small\color{ink2} Mavi: güven aralığı sıfırı içermiyor. Gri: içeriyor. Soru bazında eşleştirilmiş, 500 soru.}
+\end{frame}
+
+\begin{frame}{Kontrol deneyi: kazanç uzmanlardan mı geliyor?}
+\centering
+{\color{ink2} Aynı OPD eğitimi, yalnızca öğretmen farklı}\\[20pt]
+\bignum[4.4cm]{\%\accOpd}{\textbf{4 uzman öğretmen}}{cOpd}\hfill
+\bignum[4.4cm]{\%\accTek}{\textbf{tek öğretmen}\\(tam model)}{cTek}\hfill
+\bignum[4.4cm]{\dOpdVsTek}{\textbf{fark (puan)}\\$\pm$\dciOpdVsTek, $p=\pOpdVsTek$}{ink}\\[26pt]
+{\large Uzmanların ek katkısı görülmedi. Kazanç \textbf{OPD adımından} geliyor gibi görünüyor.}
+\end{frame}
+
+\begin{frame}{Konulara göre}
+\centering
+\includegraphics[width=0.86\textwidth]{topics_slide}\\[4pt]
+{\normalsize Uzmanlar hiçbir konuda tam modeli anlamlı geçmedi. Fen'de geride kaldı ($p=\pUzmanVsTamFen$).}
+\end{frame}
+
+\begin{frame}{Çıkarımlar}
+\begin{columns}[t]
+\column{0.54\textwidth}
+{\bfseries\color{cOpd} Ne öğrendik?}\\[6pt]
+\begin{itemize}\setlength{\itemsep}{9pt}
+\item SFT işe yaradı: \%\accBase{} $\rightarrow$ \%\accTam
+\item OPD en yüksek sonucu verdi: \%\accOpd{} ve \%\accTek
+\item Uzmanlar tam modelden iyi değilse bölmek kazandırmıyor
+\end{itemize}
+\column{0.42\textwidth}
+{\bfseries\color{cUz} Sınırlar}\\[6pt]
+\begin{itemize}\setlength{\itemsep}{9pt}
+\item Her model bir kez eğitildi
+\item OPD ile tam model farkı sınırda
+\item OPD toplam eğitim süresini yaklaşık iki katına çıkarıyor
+\end{itemize}
+\end{columns}
+\vfill
+{\centering\small\color{ink2} github.com/eminaydinalp/KolektifOgrenmeProje\par}
+\end{frame}
+
+\begin{frame}{Yedek: öğrenci öğretmenine yaklaştı mı?}
+\begin{columns}[c]
+\column{0.6\textwidth}\centering
+\includegraphics[width=\textwidth]{kl_slide}
+\column{0.37\textwidth}\centering
+{\small
+\begin{tabular}{lr}
+\toprule
+Eğitim adımı & Saat\\
+\midrule
+Tam model & \hTam\\
+4 uzman toplam & \hUzman\\
+OPD (4 uzman) & \hOpd\\
+OPD (tek öğretmen) & \hTek\\
+\bottomrule
+\end{tabular}}\\[8pt]
+{\scriptsize\color{ink2} KL: 40 doğrulama sorusu, düşük = daha yakın}
+\end{columns}
+\end{frame}
+\end{document}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]},
+  b/.style={draw=#1,line width=0.9pt,rounded corners=2pt,align=center,inner sep=4pt,minimum height=9mm},
+  a/.style={->,draw=black!60,line width=0.7pt}]
+\definecolor{cB}{HTML}{8A8A8A}\definecolor{cF}{HTML}{257DE0}\definecolor{cE}{HTML}{F47230}
+\definecolor{cO}{HTML}{00B894}\definecolor{cT}{HTML}{F2A600}
+\node[b=cB] (q) at (0,0) {2153 soru\\9B modelin çözümleri\\\textbf{3440 SFT örneği}};
+\node[b=cF,minimum width=34mm] (f) at (5.2,1.15) {\textbf{Tam model}\\tüm veriyle SFT};
+\node[b=cE,minimum width=34mm] (e) at (5.2,-1.15) {\textbf{4 uzman}\\Türkçe, Sosyal,\\Matematik, Fen};
+\node[b=cT,minimum width=40mm] (t) at (11.2,1.15) {\textbf{OPD (tek öğretmen)}\\kontrol deneyi};
+\node[b=cO,minimum width=40mm] (o) at (11.2,-1.15) {\textbf{OPD (4 uzman)}\\birleştirilmiş model};
+\draw[a] (q.east) -- node[above,sloped]{hepsi} (f.west);
+\draw[a] (q.east) -- node[below,sloped]{konuya göre} (e.west);
+\draw[a] (f.east) -- node[above]{öğretmen} (t.west);
+\draw[a] (e.east) -- node[above]{öğretmen} node[below]{(soruya göre)} (o.west);
+\draw[<->,dashed,draw=black!60] (t.south) -- node[right]{uzmanların katkısı?} (o.north);
+\end{tikzpicture}
