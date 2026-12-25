@@ -278,6 +278,12 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 - **2026-12-22 (kullanıcı önerisi, YZ reddi):** Kullanıcı eksik soruları Claude'un çözmesini önerdi. Claude kullanım şartları (Claude çıktısıyla model eğitimi kısıtı), öğretmen tutarlılığı ve cevabı bilerek gerekçe uydurma riski nedeniyle önermedi.
 - **2026-12-22 (YZ hatası):** SFT seçim kuralı tartışılırken Claude "ara yol" diye bir seçenek önerdi, ama bu Ödev 3 kuralının aynısıydı. Bir sonraki mesajda kendisi fark edip düzeltti.
 - **2026-12-22 (YZ hatası):** İlk bellek denemesi en uzun örnekten başlıyordu. Taşma sonrası bellek boşalmadığı için 1.9K tokenlik örnek de taşmış göründü. Claude sonucun güvenilmez olduğunu fark edip testi kısadan uzuna yeniden kurdu.
+- **2026-12-23 (kullanıcı müdahalesi):** İlk SFT testte artış vermeyince Claude base modelin 4 cevaplı ölçümünü önerdi. Kullanıcı önce başarıyı artırmak gerektiğini söyledi. Claude DPO önerdi, kullanıcı "hoca SFT istiyor, DPO istemiyor" diyerek düzeltti. Bunun üzerine zor soru odaklı SFT verisine geçildi.
+- **2026-12-24 (kullanıcı doğrulaması):** Ödevdeki OPD'nin On-Policy Distillation anlamına geldiğini kullanıcı hocaya sorup teyit ettirdi.
+- **2026-12-24 (yanlış çıkan YZ beklentisi):** Claude, uzmanlar tam modelden iyi olmadığı için OPD'nin tam modeli zor geçeceğini söyledi. Kullanıcı bu beklentiyi sorguladı. OPD tam modeli +1,75 puanla geçti (p=0,044, sınırda).
+- **2026-12-24 (YZ kararı, kullanıcı sorgusu):** Claude OPD için 16384 token sınırını ölçmeden seçmişti. Kullanıcı nedenini sorunca bellek ölçüldü: 20.3K token sığıyor, 22.3K taşıyor. Sınırı büyütmek cevapların sadece %3.4'ünü kurtaracağı için sınır aynı kaldı.
+- **2026-12-24/25 (YZ hatası):** Kullanıcı çalışmada yenilik olup olmadığını sordu. Claude kısa bir aramayla benzer karşılaştırma yapan çalışma çıkmadığını söyledi. Kullanıcının isteğiyle makaleler okununca VISTA, MOPD ve Uni-MOPD'nin benzer karşılaştırmalar yaptığı görüldü, Claude sözünü düzeltti.
+- **2026-12-25 (YZ hatası):** Konuşma kaydını dışa aktaran script, arka plan bildirimlerini ve otomatik özetleri "Kullanıcı" mesajı olarak etiketliyordu. Claude PDF'i üretmeden önce mesajların kaynağını kontrol edip fark etti ve etiketleri düzeltti.
 
 ## Faz 12 — Teslim
 - [ ] Rapor PDF
