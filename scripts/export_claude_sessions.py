@@ -55,6 +55,20 @@ def render_content(content, max_tool=1500):
     return "\n\n".join(p for p in parts if p.strip())
 
 
+def role_of(r):
+    """Mesajı kimin yazdığı. Arka plan bildirimleri, otomatik özetler ve beceri metinleri "user" türünde
+    kaydedilir ama kullanıcı yazmamıştır, bu yüzden ayrı etiketlenir."""
+    if r["type"] == "assistant":
+        return "Claude"
+    c = r["message"].get("content")
+    if isinstance(c, list) and c and all(b.get("type") == "tool_result" for b in c):
+        return "Araç sonucu"
+    kind = (r.get("origin") or {}).get("kind")
+    if r.get("isMeta") or r.get("isCompactSummary") or kind not in (None, "human"):
+        return "Sistem (otomatik)"
+    return "Kullanıcı"
+
+
 def export(path, source):
     rows = []
     for line in path.open(encoding="utf-8"):
@@ -65,6 +79,7 @@ def export(path, source):
     msgs = [r for r in rows if r.get("type") in ("user", "assistant") and r.get("message")]
     if not msgs:
         return None
+    msgs.sort(key=lambda r: r.get("timestamp") or "")
     first = next((ts(r["timestamp"]) for r in msgs if r.get("timestamp")), None)
     last = next((ts(r["timestamp"]) for r in reversed(msgs) if r.get("timestamp")), None)
     day = (first or datetime.now(TZ)).strftime("%Y-%m-%d")
@@ -77,13 +92,10 @@ def export(path, source):
              f"- Bitiş: {last:%Y-%m-%d %H:%M:%S %Z}" if last else "- Bitiş: ?", "", "---", ""]
     for r in msgs:
         m = r["message"]
-        role = "Kullanıcı" if r["type"] == "user" else "Claude"
+        role = role_of(r)
         body = render_content(m.get("content"))
         if not body.strip():
             continue
-        if r["type"] == "user" and isinstance(m.get("content"), list) and \
-                all(b.get("type") == "tool_result" for b in m["content"]):
-            role = "Araç sonucu"
         t = ts(r.get("timestamp", "")) if r.get("timestamp") else None
         lines.append(f"### [{t:%Y-%m-%d %H:%M:%S}] {role}" if t else f"### {role}")
         lines.append("")
