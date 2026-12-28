@@ -191,19 +191,99 @@ ax.tick_params(axis="y", length=0)
 save(fig, "main_slide")
 
 # ---- Şekil: konular (sunum) ----
-fig, ax = plt.subplots(figsize=(7.4, 2.9))
-w = 0.16
-for j, (m, n, c) in enumerate(MODELS):
-    for x, (t, _) in enumerate(TOPICS):
-        a = acc(M[m], BY[t])[0]
-        ax.bar(x + (j - 2) * w, a, width=w - 0.02, color=c, label=n if x == 0 else None)
-        ax.text(x + (j - 2) * w, a + 1, f"{a:.0f}", ha="center", fontsize=7.5, color=INK)
-ax.set_xticks(range(4), [f"{n} ({len(BY[t])})" for t, n in TOPICS], fontsize=10, color=INK)
-ax.set_ylim(0, 100)
-ax.set_ylabel("Doğruluk (%)", fontsize=10)
+for name, ms, size in (("topics_slide", MODELS, (7.4, 2.9)),):
+    fig, ax = plt.subplots(figsize=size)
+    w = 0.8 / len(ms)
+    for j, (m, n, c) in enumerate(ms):
+        for x, (t, _) in enumerate(TOPICS):
+            a, xx = acc(M[m], BY[t])[0], x + (j - (len(ms) - 1) / 2) * w
+            ax.bar(xx, a, width=w - 0.02, color=c, label=n if x == 0 else None)
+            ax.text(xx, a + 1, f"{a:.0f}", ha="center", fontsize=7.5 if len(ms) > 3 else 10, color=INK)
+    ax.set_xticks(range(4), [f"{n} ({len(BY[t])})" for t, n in TOPICS], fontsize=10, color=INK)
+    ax.set_ylim(0, 100)
+    ax.set_ylabel("Doğruluk (%)", fontsize=10)
+    ax.grid(axis="x", visible=False)
+    ax.legend(ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.18), fontsize=8.5, handlelength=1, columnspacing=1.2)
+    save(fig, name)
+
+# ---- Sunum: denemelerin sırası (ilk SFT verisi, teşhis, doğrulama ölçümü) ----
+def hbar(name, items, xlabel, size):
+    fig, ax = plt.subplots(figsize=size)
+    for y, (_, a, c) in enumerate(items):
+        ax.barh(y, a, color=c, height=0.6)
+        ax.text(a + 0.8, y, tr(a), va="center", fontsize=12, fontweight="bold", color=INK)
+    ax.set_yticks(range(len(items)), [n for n, _, _ in items], fontsize=11, color=INK)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel(xlabel, fontsize=10)
+    ax.grid(axis="y", visible=False)
+    ax.tick_params(axis="y", length=0)
+    save(fig, name)
+
+
+ILK = {"base": load("base_think"), "tam": load("sft_full_think"), "uzman": {}}
+for t, _ in TOPICS:  # her soru kendi konusunun ilk uzmanından
+    ILK["uzman"].update({i: r for i, r in load(f"sft_{t}_think").items() if r["test"] == t})
+ilk = {}
+for m, D in ILK.items():
+    assert set(D) == set(IDS) and all(len(r["samples"]) == 1 for r in D.values())
+    ilk[m] = 100 * sum(r["samples"][0] == r["gold"] for r in D.values()) / len(IDS)
+    num[f"ilk{CAP[m]}"] = tex(ilk[m])
+hbar("ilk_slide", [("Temel model", ilk["base"], "#9c9c9c"), ("İlk tam model", ilk["tam"], "#257de0"), ("İlk uzmanlar", ilk["uzman"], "#f47230")],
+     "Test doğruluğu (%), 500 soru × 1 cevap", (6.0, 2.1))
+
+hbar("yeni_slide", [(NAME[m], acc(M[m], IDS)[0], c) for m, _, c in MODELS[:3]],
+     "Test doğruluğu (%), 500 soru × 4 cevap", (6.0, 2.4))
+
+# Yıllara göre soru sayısı (Ödev 3 sunumundaki şeklin karşılığı)
+yil = Counter((s == "test", r["year"] + (0.5 if "ornek" in r["source_pdf"] else 0), r["exam"]) for s in rows for r in rows[s])
+fig, ax = plt.subplots(figsize=(8.6, 2.1))
+for x, (test, y, e) in enumerate(sorted(yil)):
+    v = yil[test, y, e]
+    ax.bar(x, v, color="#f47230" if test else "#257de0", width=0.7, label={0: "Eğitim", len(yil) - 1: "Test"}.get(x))
+    ax.text(x, v + 3, str(v), ha="center", fontsize=7.5, color=INK)
+ax.set_xticks(range(len(yil)), ["TYT\nörnek" if y % 1 else f"{e}\n{y}" for _, y, e in sorted(yil)], fontsize=6.5)
+ax.set_ylabel("Soru sayısı", fontsize=9)
+ax.set_ylim(0, 195)
 ax.grid(axis="x", visible=False)
-ax.legend(ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.16), fontsize=8.5, handlelength=1, columnspacing=1.2)
-save(fig, "topics_slide")
+ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.22), fontsize=9)
+save(fig, "yil_slide")
+
+V1 = load("val_sft_full_n4")
+num["valIlk"] = tex(acc(V1, VI)[0])
+for c, D in (("Base", V["base"]), ("Ilk", V1), ("Tam", V["tam"])):
+    num[f"valNone{c}"] = str(sum(s is None for r in D.values() for s in r["samples"]))
+hbar("val_slide", [("Temel model", acc(V["base"], VI)[0], "#9c9c9c"), ("İlk veri", acc(V1, VI)[0], "#8fbdf0"), ("Yeni veri", acc(V["tam"], VI)[0], "#257de0")],
+     "Doğrulama doğruluğu (%), 118 soru × 4 cevap", (5.4, 2.1))
+m, ci, p, *_x = diff(V["tam"], V1, VI)
+num |= {"dValYeniVsIlk": tex(m, 1, True), "dciValYeniVsIlk": tex(ci)}
+
+# İlk verinin dağılımı ve 1700 soru, Ödev 3'teki 4B üretiminden sayıldı (o dosya bu depoda yok)
+sft1 = json.loads((ROOT / "data/sft/stats.json").read_text(encoding="utf-8"))
+kat = sft["kategori"]
+YENI = (kat["4B 4/4"], kat["4B yok"], sum(kat[f"4B {j}/4"] for j in range(4)))
+ESKI = (1067, 515, 913)
+assert sum(ESKI) == sft1["sft_train"] and sum(YENI) == sft["sft_train"]
+num |= {"nEski": str(sum(ESKI)), "nYeni": str(sum(YENI)), "nZorEski": str(ESKI[2]), "nZorYeni": str(YENI[2]),
+        "nKolay": str(kat["4B 4/4"]), "nBilinen": "1700", "pKolay": tex(100 * kat["4B 4/4"] / 1700, 0)}
+fig, ax = plt.subplots(figsize=(7.4, 1.9))
+for y, parts in enumerate((ESKI, YENI)):
+    x = 0
+    for v, c, ink, n in zip(parts, ("#cfcfcf", "#a3a3a3", "#257de0"), (INK, INK, "white"),
+                            ("4B zaten biliyor (4/4)", "ÖSS (4B ile denenmedi)", "4B en az bir kez yanılıyor")):
+        ax.barh(y, v, left=x, color=c, height=0.6, edgecolor="white", linewidth=1.5, label=n if y == 0 else None)
+        ax.text(x + v / 2, y, str(v), ha="center", va="center", fontsize=11, fontweight="bold", color=ink)
+        x += v
+    ax.text(x + 40, y, str(x), va="center", fontsize=12, fontweight="bold", color=INK)
+ax.set_yticks((0, 1), ("İlk veri", "Yeni veri"), fontsize=11, color=INK)
+ax.invert_yaxis()
+ax.set_xlim(0, 3800)
+ax.set_xticks([])
+ax.spines["bottom"].set_visible(False)
+ax.grid(visible=False)
+ax.tick_params(axis="y", length=0)
+ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.28), fontsize=9.5, handlelength=1, columnspacing=1.4)
+save(fig, "veri_slide")
 
 # ---- Şekil: OPD eğrisi ----
 kl = {r: [x["val_kl"] for x in log(f)if "val_kl" in x] for r, f in (("opd", "opd"), ("tek", "opd_tek"))}

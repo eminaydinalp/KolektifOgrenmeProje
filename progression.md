@@ -255,6 +255,7 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 ## Faz 10 — Sunum
 - [x] Sunum slaytlarını hazırla (problem, yöntem, sonuçlar, çıkarımlar)
 - [x] PDF olarak dışa aktar: `report/slides.pdf` (10 slayt + 1 yedek)
+- [x] 2026-12-28 kullanıcı geri bildirimi: sunum yapılanları sırayla göstermeli (denedik, olmadı, şunu değiştirdik). Ardından Ödev 3 sunumunun sırasına uyarlandı (veri kümesi, soru nasıl soruluyor, eğitim kümesi, SFT örneği, yöntem, sonra deneme sırasıyla sonuçlar): 16 slayt + 3 yedek. Açıklama şeritleri kullanıcı isteğiyle kaldırıldı. İlk SFT'nin testte artış vermemesi ve veri değişikliği ayrı slaytlarda. Yeni verinin ilk veriden iyi olduğu iddia edilmiyor (val farkı +0,4 ±3,4)
 - [ ] Prova yap (süre kontrolü)
 
 ## Faz 11 — YZ Kullanım Raporları
@@ -305,3 +306,4 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 | 2026-12-24 | OPD test sonucu: 81.2. Tam model 79.5, uzmanlar 79.2, base 76.0. OPD tam modeli +1.75 puanla geçti (p=0.044, sınırda). Claude'un "OPD'nin tam modeli geçmesi zor" beklentisi tutmadı, kullanıcı bu beklentiyi sorgulamıştı (YZ analizi için) |
 | 2026-12-25 | Kontrol deneyi: tek öğretmenli OPD 81.3, dört uzmanlı OPD 81.2 (fark −0.10 ±1.74). Kazanç uzmanlara değil OPD adımına bağlı görünüyor. Raporda OPD'nin tam modeli geçmesi uzmanların faydası olarak sunulmayacak. |
 | 2026-12-25 | Rapor (IEEE, LaTeX, Türkçe) ve sunum yazıldı. Ek bulgu: OPD ile tam modelin cevapsız sayısı aynı (56), kazanç yanlış cevapların azalmasından geliyor. Test sonucunun veri değişikliğini tetiklediği raporda sınırlılık olarak açıkça yazıldı. |
+| 2026-12-28 | Sunum, kullanıcının isteğiyle deneme sırasına göre yeniden düzenlendi. Başarısız ilk SFT ve veri kümesi değişikliği açıkça gösteriliyor |

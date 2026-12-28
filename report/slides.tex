@@ -23,7 +23,14 @@
   {\fontsize{30}{34}\selectfont\bfseries\boldmath\color{#4}#2}\\[4pt]{\small\color{ink2}#3}\end{minipage}}
 \newcommand{\mesaj}[1]{\par\vspace{8pt}{\centering\large #1\par}}
 \tikzset{b/.style={draw=#1,line width=1pt,rounded corners=2pt,align=center,inner sep=5pt,minimum height=10mm},
-  a/.style={->,draw=black!60,line width=0.9pt}}
+  a/.style={->,draw=black!60,line width=0.9pt},
+  k/.style={draw=#1,line width=1pt,rounded corners=2pt,align=center,text width=28mm,minimum height=19mm,inner sep=3pt}}
+\definecolor{boxbg}{HTML}{F5F5F7}
+\newcommand{\msgbox}[3]{\par\noindent{\color{#2}\footnotesize\bfseries #1}\par\vspace{1pt}\noindent
+  \fcolorbox{#2}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\scriptsize #3}}}
+\tikzset{kutu/.style={draw=#1,line width=1pt,rounded corners=4pt,align=center,text width=30mm,minimum height=13mm},
+  yazi/.style={font=\scriptsize,color=ink2,align=center}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
 \begin{document}
 
 \begin{frame}[plain]
@@ -52,26 +59,87 @@
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Veri: üniversite giriş sınavı soruları}
+\begin{frame}{Veri kümesi}
+\centering
+\includegraphics[width=0.86\textwidth]{yil_slide}\\[4pt]
+\hfill\bignum[6cm]{2367}{eğitim sorusu\\ÖSS, YGS ve TYT, 2006--2022}{cTam}\hfill
+\bignum[6cm]{500}{test sorusu\\TYT 2023--2026}{cUz}\hfill\null
+\end{frame}
+
+\begin{frame}{Modele soru nasıl soruluyor?}
 \begin{columns}[c]
-\column{0.38\textwidth}\centering
-\includegraphics[width=\linewidth]{ornek_soru}\\[2pt]
-{\scriptsize\color{ink2} TYT 2022, Matematik. Modele görüntü + metin verilir.}
-\column{0.58\textwidth}\centering
-\bignum[3.5cm]{2153}{eğitim sorusu\\2006--2022}{cTam}\hfill
-\bignum[3.5cm]{500}{test sorusu\\TYT 2023--2026}{cUz}\\[14pt]
-{\small\input{tables/data}}\\[4pt]
-{\scriptsize\color{ink2} Eğitim sorularının 2153'ünde 9B modelin uygun bir çözümü var}
+\column{0.33\textwidth}\centering
+\includegraphics[width=\linewidth]{ornek_soru}\\
+{\scriptsize\color{ink2} TYT 2022, Matematik testi 23. soru}
+\column{0.64\textwidth}
+\msgbox{Sistem mesajı}{ink2}{Sen Türkiye'deki üniversite giriş sınavı (YKS-TYT) sorularını çözen bir öğrencisin. Sana sorunun görseli ve aynı sorudan otomatik çıkarılmış metin verilir. [\ldots] Görseller sorunun tam halidir. Metinde, özellikle formül, tablo ve şekillerde, eksik veya bozuk yerler olabilir. Böyle durumlarda görseli esas al. Soruyu dikkatlice oku ve doğru seçeneği bul.}\par\vspace{3pt}
+\msgbox{Kullanıcı mesajı: görsel + metin}{cTam}{[soru görseli]\\[2pt]
+Soru: Aynı evde oturan ve okulları birbirine zıt yönlerde olan Burcu ile Esra aynı anda evden çıkıp okullarına doğru sabit hızlarla hareket etmişlerdir. Aşağıdaki grafik, [\ldots] aralarındaki mesafenin zamana göre değişimini göstermektedir. Esra'nın okulu eve daha uzak olduğuna göre, Burcu'nun okulunun eve olan uzaklığı kaç metredir?\\
+A) 450 \quad B) 500 \quad C) 600 \quad D) 750 \quad E) 800\\[2pt]
+Yukarıdaki soruyu çöz. Yanıtının en sonuna seçtiğin şıkkı şu biçimde yaz: \texttt{"answer": "X"} (X yerine A, B, C, D veya E harfi).}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Deney düzeni}
+\begin{frame}{Eğitim kümesinin oluşturulması}
 \centering
-\resizebox{0.98\textwidth}{!}{\input{pipeline}}
-\mesaj{Temel model: \textbf{Qwen3.5-4B}, LoRA ile eğitim, tek RTX 4090}
+\resizebox{0.95\textwidth}{!}{\begin{tikzpicture}[>={Stealth[length=2.4mm]}]
+\node[kutu=black!25] (q) at (0,0) {\textbf{2367}\\eğitim sorusu};
+\node[kutu=black!25] (g) at (4.3,0) {\textbf{Qwen3.5-9B}\\her soruyu\\4 kez çözdü};
+\node[kutu=black!25] (d) at (8.6,0) {Doğru çözümler\\seçildi};
+\node[kutu=black!25,text=ink2] (v) at (4.3,-1.9) {\textbf{118} doğrulama\\sorusu};
+\node[kutu=cTam,line width=2pt,text width=38mm] (t) at (13.6,1.0) {\textbf{2495 SFT örneği}\\tam model için};
+\node[kutu=cUz,line width=2pt,text width=38mm] (u) at (13.6,-1.0) {\textbf{4 konu alt kümesi}\\uzmanlar için};
+\draw[a] (q) -- (g);\draw[a] (g) -- (d);\draw[a] (q.south) |- (v.west);
+\draw[a] (d.east) -- (t.west);\draw[a] (d.east) -- (u.west);
+\node[yazi,below=1mm] at (u.south) {Türkçe 713 · Sosyal 623\\Matematik 638 · Fen 521};
+\end{tikzpicture}}\\[14pt]
+\begin{columns}[t]
+\column{0.46\textwidth}
+{\small {\color{cTam}\textbf{Seçim:}} 4/4 doğru çözülen sorudan en kısa çözüm, diğerlerinden en fazla 2 çözüm}
+\column{0.46\textwidth}
+{\small {\color{cUz}\textbf{Neden 9B?}} 50 soruluk denemede doğru çözüm oranı 4B'de \%69, 9B'de \%82}
+\end{columns}
+\vspace{8pt}
+{\scriptsize\color{ink2} 24576 tokendan uzun, yabancı harf içeren veya cevabı istenen biçimde yazılmamış çözümler kullanılmadı.}
 \end{frame}
 
-\begin{frame}{OPD: öğrenci kendi cevabı üzerinde düzeltilir}
+\begin{frame}{SFT örneği}
+\parbox{\textwidth}{\small Girdi: önceki slayttaki soru. Hedef: 9B modelin bu soruya yazdığı \textbf{doğru çözümlerden biri}.}
+
+\vspace{8pt}
+\msgbox{Hedef çıktı (4545 token, kısaltılmış)}{cUz}{{\color{ink2}[\ldots] Grafikte eğim değişmiş yani toplam hız değişmiş demektir. [\ldots]\\
+Burcu varmış, yerinde durmuş. Sadece Esra yürümeye devam etmiş. [\ldots]\\
+$v_B + v_E = 1400 / 4 = 350$ m/dk \quad [\ldots] \quad $v_E = 150$ m/dk \quad [\ldots] \quad $v_B = 200$ m/dk\\
+$d_B = v_B \cdot 4 = 200 \cdot 4 = 800$ m. [\ldots]\\
+Cevap E seçeneği olan 800'tir. [\ldots] \texttt{</think>}}\\[3pt]
+Bu soruyu adım adım çözelim: [\ldots] Burcu 4 dakika boyunca 200 m/dk hızla yürümüştür.\\
+Uzaklık $= 200 \cdot 4 = 800$ metre.\\
+\texttt{\textbf{answer": "E"}}}\par\vspace{8pt}
+{\scriptsize\color{ink2} Gri: düşünme bölümü. Model, girdi verildiğinde bu çıktının tamamını üretmeyi öğrenir. Kayıp yalnızca çıktı kısmında hesaplanır.}
+\end{frame}
+
+\begin{frame}{Yöntem: karşılaştırılan modeller}
+\centering
+\resizebox{0.9\textwidth}{!}{\begin{tikzpicture}[>={Stealth[length=2.4mm]}]
+\node[kutu=cBase] (b) at (0,0) {\textbf{Temel model}\\Qwen3.5-4B};
+\node[kutu=cTam,text width=40mm] (t) at (5.6,1.3) {\textbf{Tam model}\\bütün konularla SFT};
+\node[kutu=cUz,text width=40mm] (u) at (5.6,-1.3) {\textbf{4 uzman}\\her konu için ayrı SFT};
+\node[kutu=cTek,text width=42mm] (k) at (11.6,1.3) {\textbf{OPD (tek öğretmen)}\\kontrol deneyi};
+\node[kutu=cOpd,line width=2pt,text width=42mm] (o) at (11.6,-1.3) {\textbf{OPD (4 uzman)}\\birleştirilmiş model};
+\draw[a] (b.east) -- node[yazi,above,sloped]{LoRA} (t.west);
+\draw[a] (b.east) -- node[yazi,below,sloped]{LoRA} (u.west);
+\draw[a] (t) -- node[yazi,above]{öğretmen} (k);\draw[a] (u) -- node[yazi,above]{öğretmen} (o);
+\end{tikzpicture}}\\[16pt]
+{\small
+\begin{tabular}{ll}
+\textbf{Tam model} & bütün SFT verisiyle eğitilen tek model\\
+\textbf{Uzmanlar} & her soru kendi konusunun uzmanına sorulur\\
+\textbf{OPD} & temel modelden başlar, öğretmenini taklit ederek öğrenir\\
+\end{tabular}}\\[10pt]
+{\scriptsize\color{ink2} Bütün modeller düşünme modunda değerlendirildi · LoRA rank 16 · tek RTX 4090}
+\end{frame}
+
+\begin{frame}{OPD nasıl çalışıyor?}
 \centering
 \begin{tikzpicture}[font=\small,>={Stealth[length=2.4mm]},every node/.append style={minimum height=6mm}]
 \node[b=cOpd] (s) at (0,0) {\textbf{1. Öğrenci}\\soruyu kendi çözer};
@@ -84,35 +152,71 @@
 {\small\color{ink2} Kayıpta doğru şık bilgisi yok, yalnızca öğretmeni taklit var}
 \end{frame}
 
-\begin{frame}{Sonuç: OPD modeli tam modeli az farkla geçti}
+\begin{frame}{İlk sonuç: SFT başarıyı artırmadı}
+\centering\vspace{10pt}
+\includegraphics[width=0.88\textwidth]{ilk_slide}
+\end{frame}
+
+\begin{frame}{Bunun üzerine veri kümesini değiştirdik}
+\centering
+{\normalsize Soruların çoğunu temel model zaten çözebiliyordu, \textbf{zor sorulara ağırlık verdik}}\\[10pt]
+\includegraphics[width=0.88\textwidth]{veri_slide}\\[12pt]
+\begin{columns}[t]
+\column{0.46\textwidth}
+{\small {\color{ink2}\textbf{Modelin bildiği soru:}} 1 çözüm}
+\column{0.46\textwidth}
+{\small {\color{cTam}\textbf{Modelin yanıldığı soru:}} doğru çözümlerin hepsi, en fazla 4}
+\end{columns}
+\vspace{10pt}
+{\scriptsize\color{ink2} Sayılar SFT örneği. Sorular aynı, soru başına alınan çözüm sayısı değişti.}
+\end{frame}
+
+\begin{frame}{Ölçümü de değiştirdik: soru başına 4 cevap}
 \begin{columns}[c]
-\column{0.66\textwidth}\centering
-\includegraphics[width=\textwidth]{main_slide}
-\column{0.32\textwidth}\centering
-\bignum[4cm]{\dOpdVsBase}{puan, temel modele göre\\$p\pOpdVsBase$}{cOpd}\\[22pt]
-\bignum[4cm]{\dOpdVsTam}{puan, tam modele göre\\$p=\pOpdVsTam$ (sınırda)}{cOpd}
+\column{0.62\textwidth}\centering
+\includegraphics[width=\textwidth]{val_slide}
+\column{0.36\textwidth}\centering
+{\small\color{ink2} Cevapsız kalan (472 cevapta)}\\[8pt]
+{\small\begin{tabular}{lr}
+\toprule
+Temel model & \valNoneBase\\
+İlk veri & \valNoneIlk\\
+\textbf{Yeni veri} & \textbf{\valNoneTam}\\
+\bottomrule
+\end{tabular}}\\[14pt]
+{\normalsize \textbf{Yeni veriyle} devam ettik}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Farklar anlamlı mı?}
-\centering
-\includegraphics[width=0.8\textwidth]{diffs_slide}\\
-{\small\color{ink2} Mavi: güven aralığı sıfırı içermiyor. Gri: içeriyor. Soru bazında eşleştirilmiş, 500 soru.}
+\begin{frame}{Yeni veriyle sonuç: SFT başarıyı artırdı}
+\begin{columns}[c]
+\column{0.62\textwidth}\centering
+\includegraphics[width=\textwidth]{yeni_slide}
+\column{0.36\textwidth}\centering
+\bignum[4.4cm]{\dTamVsBase}{puan, \textbf{tam model}\\$p\pTamVsBase$}{cTam}\\[20pt]
+\bignum[4.4cm]{\dUzmanVsBase}{puan, \textbf{uzmanlar}\\$p=\pUzmanVsBase$}{cUz}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Uzmanları OPD ile birleştirdik}
+\centering\vspace{14pt}
+\bignum[4.4cm]{\%\accOpd}{\textbf{OPD modeli}\\4 uzman öğretmen}{cOpd}\hfill
+\bignum[4.4cm]{\dOpdVsBase}{\textbf{temel modele göre}\\$p\pOpdVsBase$}{ink}\hfill
+\bignum[4.4cm]{\dOpdVsTam}{\textbf{tam modele göre}\\$p=\pOpdVsTam$}{ink}
 \end{frame}
 
 \begin{frame}{Kontrol deneyi: kazanç uzmanlardan mı geliyor?}
 \centering
-{\color{ink2} Aynı OPD eğitimi, yalnızca öğretmen farklı}\\[20pt]
+{\color{ink2} Aynı OPD eğitimi, yalnızca öğretmen farklı}\\[22pt]
 \bignum[4.4cm]{\%\accOpd}{\textbf{4 uzman öğretmen}}{cOpd}\hfill
 \bignum[4.4cm]{\%\accTek}{\textbf{tek öğretmen}\\(tam model)}{cTek}\hfill
 \bignum[4.4cm]{\dOpdVsTek}{\textbf{fark (puan)}\\$\pm$\dciOpdVsTek, $p=\pOpdVsTek$}{ink}\\[26pt]
-{\large Uzmanların ek katkısı görülmedi. Kazanç \textbf{OPD adımından} geliyor gibi görünüyor.}
+{\large Uzmanların ek katkısı görülmedi}
 \end{frame}
 
-\begin{frame}{Konulara göre}
+\begin{frame}{Bütün modeller bir arada}
 \centering
-\includegraphics[width=0.86\textwidth]{topics_slide}\\[4pt]
-{\normalsize Uzmanlar hiçbir konuda tam modeli anlamlı geçmedi. Fen'de geride kaldı ($p=\pUzmanVsTamFen$).}
+\includegraphics[width=0.84\textwidth]{main_slide}
 \end{frame}
 
 \begin{frame}{Çıkarımlar}
@@ -120,7 +224,7 @@
 \column{0.54\textwidth}
 {\bfseries\color{cOpd} Ne öğrendik?}\\[6pt]
 \begin{itemize}\setlength{\itemsep}{9pt}
-\item SFT işe yaradı: \%\accBase{} $\rightarrow$ \%\accTam
+\item İlk deneme sonuç vermedi. Veri ve ölçüm değişince SFT'nin artışı görüldü: \%\accBase{} $\rightarrow$ \%\accTam
 \item OPD en yüksek sonucu verdi: \%\accOpd{} ve \%\accTek
 \item Uzmanlar tam modelden iyi değilse bölmek kazandırmıyor
 \end{itemize}
@@ -128,12 +232,24 @@
 {\bfseries\color{cUz} Sınırlar}\\[6pt]
 \begin{itemize}\setlength{\itemsep}{9pt}
 \item Her model bir kez eğitildi
+\item Artışın ne kadarı yeni veriden, ne kadarı 4 cevaplı ölçümden, ayırmadık
 \item OPD ile tam model farkı sınırda
 \item OPD toplam eğitim süresini yaklaşık iki katına çıkarıyor
 \end{itemize}
 \end{columns}
 \vfill
 {\centering\small\color{ink2} github.com/eminaydinalp/KolektifOgrenmeProje\par}
+\end{frame}
+
+\begin{frame}{Yedek: farklar anlamlı mı?}
+\centering
+\includegraphics[width=0.8\textwidth]{diffs_slide}\\
+{\small\color{ink2} Mavi: güven aralığı sıfırı içermiyor. Gri: içeriyor. Soru bazında eşleştirilmiş, 500 soru.}
+\end{frame}
+
+\begin{frame}{Yedek: konulara göre bütün modeller}
+\centering
+\includegraphics[width=0.9\textwidth]{topics_slide}
 \end{frame}
 
 \begin{frame}{Yedek: öğrenci öğretmenine yaklaştı mı?}
