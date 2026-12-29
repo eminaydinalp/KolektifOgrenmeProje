@@ -287,10 +287,10 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 - **2026-12-25 (YZ hatası):** Konuşma kaydını dışa aktaran script, arka plan bildirimlerini ve otomatik özetleri "Kullanıcı" mesajı olarak etiketliyordu. Claude PDF'i üretmeden önce mesajların kaynağını kontrol edip fark etti ve etiketleri düzeltti.
 
 ## Faz 12 — Teslim
-- [ ] Rapor PDF
-- [ ] Sunum PDF
-- [ ] YZ kullanım raporu PDF
-- [ ] YZ kullanım analizi PDF
+- [x] Rapor PDF
+- [x] Sunum PDF
+- [x] YZ kullanım raporu PDF
+- [x] YZ kullanım analizi PDF
 - [ ] online.yildiz.edu.tr'ye yükle (final tarih ve saatinden önce)
 - [ ] Sunumu sınıfta yap
 
@@ -313,3 +313,4 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 | 2026-12-29 | Kullanıcı kararı: raporda ve sunumda "konu" yerine "ders" kullanılıyor. Raporun alt başlıkları azaltıldı (Yöntem 3, Bulgular 2), koyu puntolu paragraf başlıkları kaldırıldı, sınırlılıklar paragraf halinde yazıldı, özetteki parantezler çıkarıldı |
 | 2026-12-29 | Kullanıcı geri bildirimi: rapor edilgen akademik dile çevrildi, kısa ve kopuk cümleler birleştirildi. Özet soruyla başlamıyor. İlk başarısız deneme özet ve sonuçtan çıkarıldı, Bulgular bölümünde duruyor |
 | 2026-12-29 | Kullanıcı isteğiyle "OPD nasıl çalışıyor?" ve "Çıkarımlar" slaytları sunumdan çıkarıldı (15 slayt) |
+| 2026-12-29 | Teslim hazırlığı: raporun ve sunumun başlığı aynı yapıldı, GitHub linki özetin sonuna alındı, "Kod ve Yapay Zekâ Kullanımı" bölümü kaldırıldı. YZ kullanım analizi PDF'e çevrildi. YZ kullanım raporu Ubuntu (21-25 Aralık) ve Mac (29 Aralık) konuşmalarını tek PDF'te birleştiriyor |

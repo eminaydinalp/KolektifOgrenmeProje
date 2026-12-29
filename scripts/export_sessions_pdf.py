@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--projects-dir", default=str(Path.home() / ".claude" / "projects"))
     ap.add_argument("--out", default=str(OUT / "yz_kullanim_raporu.pdf"))
     ap.add_argument("--chrome", default="google-chrome")
+    ap.add_argument("--arac", default="Claude Code (VS Code eklentisi)", help="PDF başındaki araç adı")
     args = ap.parse_args()
     key = re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
     files = sorted(f for d in Path(args.projects_dir).expanduser().iterdir()
@@ -98,7 +99,7 @@ def main():
         parts.append(f'<div class="m {CLS[role]}"><div class="h">{role}<span>{ts(r["timestamp"]):%d.%m.%Y %H:%M:%S}</span></div>'
                      f'<div class="body">{b}</div></div>')
     info = [("Proje", "SFT Ensembles, Kolektif Öğrenme 2026/1"), ("Hazırlayan", "Muhammet Emin Aydınalp"),
-            ("Araç", "Claude Code (VS Code eklentisi)"), ("Oturum sayısı", len(files)),
+            ("Araç", args.arac), ("Oturum sayısı", len(files)),
             ("Tarih aralığı", f'{ts(msgs[0]["timestamp"]):%d.%m.%Y %H:%M} – {ts(msgs[-1]["timestamp"]):%d.%m.%Y %H:%M} (Türkiye saati)'),
             ("Kullanıcı mesajı", n["Kullanıcı"]), ("Claude kaydı", f'{n["Claude"]} (yanıtlar ve araç çağrıları)')]
     doc = (f'<!doctype html><html lang="tr"><meta charset="utf-8"><title>YZ Kullanım Raporu</title><style>{CSS}</style>'
