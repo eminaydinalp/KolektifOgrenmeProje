@@ -46,7 +46,9 @@
 \begin{frame}{Tek model mi, birleştirilmiş uzmanlar mı?}
 \centering
 \begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
-\node[b=cBase] (q) at (0,0) {Aynı\\SFT verisi};
+\node[b=cBase] (q) at (0,-1.02) {Aynı\\SFT verisi};
+\node[b=cBase] (h) at (0,1.7) {\textbf{Öğretmen model}\\Qwen3.5-9B};
+\draw[a] (h.south) -- node[left,font=\scriptsize,color=ink2,align=right]{çözümleri\\yazdı} (q.north);
 \node[b=cTam,minimum width=36mm] (f) at (5,1.7) {\textbf{Tam model}\\tüm konular};
 \foreach \n/\y in {Türkçe/0.1,Sosyal/-0.65,Matematik/-1.4,Fen/-2.15}
   \node[draw=cUz,line width=1pt,rounded corners=2pt,minimum width=36mm,minimum height=6mm] (e\n) at (5,\y) {\n{} uzmanı};
