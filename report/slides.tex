@@ -29,7 +29,8 @@
 \newcommand{\msgbox}[3]{\par\noindent{\color{#2}\footnotesize\bfseries #1}\par\vspace{1pt}\noindent
   \fcolorbox{#2}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\scriptsize #3}}}
 \tikzset{kutu/.style={draw=#1,line width=1pt,rounded corners=4pt,align=center,text width=30mm,minimum height=13mm},
-  yazi/.style={font=\scriptsize,color=ink2,align=center}}
+  yazi/.style={font=\scriptsize,color=ink2,align=center},
+  kart/.style={draw=#1,line width=1.2pt,rounded corners=4pt,align=center,text width=56mm,minimum height=49mm,inner sep=6pt}}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 \begin{document}
 
@@ -79,7 +80,7 @@ Yukarıdaki soruyu çöz. Yanıtının en sonuna seçtiğin şıkkı şu biçimd
 \end{columns}
 \end{frame}
 
-\begin{frame}{Eğitim kümesinin oluşturulması}
+\begin{frame}{İlk eğitim kümesinin oluşturulması}
 \centering
 \resizebox{0.95\textwidth}{!}{\begin{tikzpicture}[>={Stealth[length=2.4mm]}]
 \node[kutu=black!25] (q) at (0,0) {\textbf{2367}\\eğitim sorusu};
@@ -94,7 +95,7 @@ Yukarıdaki soruyu çöz. Yanıtının en sonuna seçtiğin şıkkı şu biçimd
 \end{tikzpicture}}\\[14pt]
 \begin{columns}[t]
 \column{0.46\textwidth}
-{\small {\color{cTam}\textbf{Seçim:}} 4/4 doğru çözülen sorudan en kısa çözüm, diğerlerinden en fazla 2 çözüm}
+{\small {\color{cTam}\textbf{Kaç çözüm aldık?}} 9B soruyu 4/4 doğru çözdüyse 1, yanıldıysa en fazla 2 çözüm}
 \column{0.46\textwidth}
 {\small {\color{cUz}\textbf{Neden 9B?}} 50 soruluk denemede doğru çözüm oranı 4B'de \%69, 9B'de \%82}
 \end{columns}
@@ -152,12 +153,18 @@ Uzaklık $= 200 \cdot 4 = 800$ metre.\\
 
 \begin{frame}{Bunun üzerine veri kümesini değiştirdik}
 \centering
-{\large Temel modelin \textbf{zorlandığı sorulardan} doğru çözümlerin \textbf{hepsini} aldık}\\[34pt]
 \begin{tikzpicture}[>={Stealth[length=3mm]}]
-\node[anchor=base] (a) at (0,0) {\bignum{\nEski}{SFT örneği\\ilk veri}{cBase}};
-\node[anchor=base] (b) at (7,0) {\bignum{\nYeni}{SFT örneği\\yeni veri}{cTam}};
-\draw[->,draw=black!60,line width=1.4pt] (2.5,-0.36) -- (4.5,-0.36);
-\end{tikzpicture}
+\node[kart=cBase] (a) at (0,0) {{\color{ink2}\bfseries Önce}\\[5pt]
+  {\normalsize \textbf{9B} modelin başarısına baktık}\\[7pt]
+  {\small 9B 4/4 doğru: \textbf{1 çözüm}\\[2pt] 9B yanıldı: \textbf{en fazla 2 çözüm}}\\[9pt]
+  {\fontsize{26}{30}\selectfont\bfseries\boldmath\color{cBase}\nEski}\\[1pt]{\small\color{ink2}SFT örneği}};
+\node[kart=cTam] (b) at (7.6,0) {{\color{cTam}\bfseries\vphantom{Ö}Sonra}\\[5pt]
+  {\normalsize \textbf{4B} modelin başarısına baktık}\\[7pt]
+  {\small 4B 4/4 doğru: \textbf{1 çözüm}\\[2pt] 4B yanıldı: \textbf{tüm doğru çözümler}}\\[9pt]
+  {\fontsize{26}{30}\selectfont\bfseries\boldmath\color{cTam}\nYeni}\\[1pt]{\small\color{ink2}SFT örneği}};
+\draw[->,draw=black!60,line width=1.4pt] ([xshift=2mm]a.east) -- ([xshift=-2mm]b.west);
+\end{tikzpicture}\\[9pt]
+{\small\color{ink2} 9B çözümleri yazan model, 4B eğittiğimiz model}
 \end{frame}
 
 \begin{frame}{Ölçümü de değiştirdik: soru başına 4 cevap}
