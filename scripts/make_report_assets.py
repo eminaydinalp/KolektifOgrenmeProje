@@ -234,6 +234,8 @@ hbar("ilk_slide", [("Temel model", ilk["base"], "#9c9c9c"), ("İlk tam model", i
 
 hbar("yeni_slide", [(NAME[m], acc(M[m], IDS)[0], c) for m, _, c in MODELS[:3]],
      "Test doğruluğu (%), 500 soru × 4 cevap", (6.0, 2.4))
+for name, n, h in (("opd_slide", 4, 2.9), ("hepsi_slide", 5, 3.4)):  # aynı grafiğe OPD, sonra kontrol deneyi eklenir
+    hbar(name, [(NAME[m], acc(M[m], IDS)[0], c) for m, _, c in MODELS[:n]], "Test doğruluğu (%), 500 soru × 4 cevap", (6.0, h))
 
 # Yıllara göre soru sayısı (Ödev 3 sunumundaki şeklin karşılığı)
 yil = Counter((s == "test", r["year"] + (0.5 if "ornek" in r["source_pdf"] else 0), r["exam"]) for s in rows for r in rows[s])
