@@ -101,7 +101,7 @@ cn = {s: Counter(r["test"] for r in rows[s]) for s in rows}
 cv = Counter(r["test"] for r in rows["train"] if r["id"] in val)
 ilk_n = {t: json.loads((RES / f"sft_{t}/config.json").read_text(encoding="utf-8"))["train"] for t, _ in TOPICS}
 lines = [r"\begin{tabular}{lrrrrr}", r"\toprule", r" & \multicolumn{3}{c}{Soru} & \multicolumn{2}{c}{SFT örneği} \\",
-         r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}", r"Konu & Eğitim & Doğrulama & Test & İlk veri & Yeni veri \\", r"\midrule"]
+         r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}", r"Ders & Eğitim & Doğrulama & Test & İlk veri & Yeni veri \\", r"\midrule"]
 for t, n in TOPICS:
     lines.append(f"{n} & {cn['train'][t] - cv[t]} & {cv[t]} & {cn['test'][t]} & {ilk_n[t]} & {sft['konu'][t]} \\\\")
 lines += [r"\midrule", f"Toplam & {len(rows['train']) - len(val)} & {len(val)} & {len(rows['test'])} & {sum(ilk_n.values())} & {sft['sft_train']} \\\\",

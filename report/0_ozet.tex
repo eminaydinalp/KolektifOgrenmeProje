@@ -1,10 +1,10 @@
-Birden çok konu içeren bir veri kümesiyle tek bir model mi eğitilmeli, yoksa her konu için ayrı bir uzman model
-eğitilip bu uzmanlar mı birleştirilmeli? Bu soruyu Qwen3.5-4B modeli ve üniversite giriş sınavı soruları üzerinde
-inceledik. Eğitim verisini, daha büyük bir model olan Qwen3.5-9B'nin yazdığı doğru çözümlerden oluşturduk. Aynı
-veriyle bir tam model ve dört konu uzmanı (Türkçe, Sosyal, Matematik, Fen) eğittik. İlk denemede eğitim, test
+Birden çok dersin sorularını içeren bir veri kümesiyle tek bir model mi eğitilmeli, yoksa her ders için ayrı bir uzman
+model eğitilip bu uzmanlar mı birleştirilmeli? Bu soruyu Qwen3.5-4B modeli ve üniversite giriş sınavı soruları üzerinde
+inceledik. Eğitim verisini, daha büyük bir model olan Qwen3.5-9B'nin yazdığı doğru çözümlerden oluşturduk. Aynı veriyle
+bir tam model ile Türkçe, Sosyal, Matematik ve Fen dersleri için birer uzman eğittik. İlk denemede eğitim, test
 başarısını artırmadı. Bunun üzerine eğitim verisinde temel modelin zorlandığı sorulara ağırlık verdik ve testte her
 soruya dört cevap almaya başladık. Bu düzenle 2023--2026 TYT'nin 500 sorusunda temel model \%\accBase{}, tam model
-\%\accTam{}, uzmanlar ise \%\accUzman{} doğruluk elde etti. Uzmanları on-policy distillation (OPD) ile tek modelde
-birleştirdiğimizde doğruluk \%\accOpd{} oldu. Tam modele göre \uOpdVsTam{} puanlık bu fark istatistiksel olarak
-sınırda anlamlıdır ($p=\pOpdVsTam$). Öğretmen olarak yalnızca tam modeli kullandığımız kontrol deneyi de \%\accTek{}
-doğruluk verdi. Bu sonuç, kazancın konulara bölmekten çok OPD adımından geldiğine işaret etmektedir.
+\%\accTam{}, uzmanlar ise \%\accUzman{} doğruluk elde etti. Uzmanları on-policy distillation yöntemiyle tek modelde
+birleştirdiğimizde doğruluk \%\accOpd{} oldu. Bu sonuç tam modelden \uOpdVsTam{} puan yüksektir ve fark istatistiksel
+olarak anlamlılık sınırındadır. Öğretmen olarak yalnızca tam modeli kullandığımız kontrol deneyi de \%\accTek{}
+doğruluk verdi. Buna göre kazanç, derslere bölmekten çok on-policy distillation adımından geliyor görünmektedir.
