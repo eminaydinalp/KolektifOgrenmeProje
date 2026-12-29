@@ -152,16 +152,12 @@ Uzaklık $= 200 \cdot 4 = 800$ metre.\\
 
 \begin{frame}{Bunun üzerine veri kümesini değiştirdik}
 \centering
-{\normalsize Soruların çoğunu temel model zaten çözebiliyordu, \textbf{zor sorulara ağırlık verdik}}\\[10pt]
-\includegraphics[width=0.88\textwidth]{veri_slide}\\[12pt]
-\begin{columns}[t]
-\column{0.38\textwidth}
-{\small {\color{ink2}\textbf{Modelin bildiği soru:}} 1 çözüm}
-\column{0.54\textwidth}
-{\small {\color{cTam}\textbf{Modelin yanıldığı soru:}} doğru çözümlerin hepsi}
-\end{columns}
-\vspace{10pt}
-{\scriptsize\color{ink2} Sayılar SFT örneği. Sorular aynı, soru başına alınan çözüm sayısı değişti.}
+{\large Temel modelin \textbf{zorlandığı sorulardan} doğru çözümlerin \textbf{hepsini} aldık}\\[34pt]
+\begin{tikzpicture}[>={Stealth[length=3mm]}]
+\node[anchor=base] (a) at (0,0) {\bignum{\nEski}{SFT örneği\\ilk veri}{cBase}};
+\node[anchor=base] (b) at (7,0) {\bignum{\nYeni}{SFT örneği\\yeni veri}{cTam}};
+\draw[->,draw=black!60,line width=1.4pt] (2.5,-0.36) -- (4.5,-0.36);
+\end{tikzpicture}
 \end{frame}
 
 \begin{frame}{Ölçümü de değiştirdik: soru başına 4 cevap}
