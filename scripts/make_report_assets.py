@@ -99,39 +99,36 @@ sft = json.loads((ROOT / "data/sft_zor/stats.json").read_text(encoding="utf-8"))
 val = set(json.loads((ROOT / "data/sft/val_ids.json").read_text(encoding="utf-8")))
 cn = {s: Counter(r["test"] for r in rows[s]) for s in rows}
 cv = Counter(r["test"] for r in rows["train"] if r["id"] in val)
-lines = [r"\begin{tabular}{lrrrr}", r"\toprule", r"Konu & Eğitim & Doğrulama & SFT örneği & Test \\", r"\midrule"]
+ilk_n = {t: json.loads((RES / f"sft_{t}/config.json").read_text(encoding="utf-8"))["train"] for t, _ in TOPICS}
+lines = [r"\begin{tabular}{lrrrrr}", r"\toprule", r" & \multicolumn{3}{c}{Soru} & \multicolumn{2}{c}{SFT örneği} \\",
+         r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}", r"Konu & Eğitim & Doğrulama & Test & İlk veri & Yeni veri \\", r"\midrule"]
 for t, n in TOPICS:
-    lines.append(f"{n} & {cn['train'][t] - cv[t]} & {cv[t]} & {sft['konu'][t]} & {cn['test'][t]} \\\\")
-lines += [r"\midrule", f"Toplam & {len(rows['train']) - len(val)} & {len(val)} & {sft['sft_train']} & {len(rows['test'])} \\\\",
+    lines.append(f"{n} & {cn['train'][t] - cv[t]} & {cv[t]} & {cn['test'][t]} & {ilk_n[t]} & {sft['konu'][t]} \\\\")
+lines += [r"\midrule", f"Toplam & {len(rows['train']) - len(val)} & {len(val)} & {len(rows['test'])} & {sum(ilk_n.values())} & {sft['sft_train']} \\\\",
           r"\bottomrule", r"\end{tabular}"]
 (TAB / "data.tex").write_text("\n".join(lines), encoding="utf-8")
 
-# ---- Tablo: ana sonuçlar ----
-lines = [r"\begin{tabular}{lcccrr}", r"\toprule",
-         r"Model & Doğruluk & İlk cevap & Çoğunluk & Net & Cevapsız \\", r"\midrule"]
+# ---- Ana sonuçların sayıları ----
 for m, n, _ in MODELS:
     D = M[m]
     a, ci, _p = acc(D, IDS)
-    first = 100 * sum(D[i]["samples"][0] == D[i]["gold"] for i in IDS) / len(IDS)
     maj = 100 * sum(D[i]["correct"] for i in IDS) / len(IDS)
     off = [D[i] for i in IDS if not D[i]["optional"]]
     net = sum(r["correct"] for r in off) - sum(r["pred"] is not None and not r["correct"] for r in off) / 4
     none = sum(s is None for i in IDS for s in D[i]["samples"])
     wrong = 100 * sum(s is not None and s != D[i]["gold"] for i in IDS for s in D[i]["samples"]) / 2000
-    lines.append(f"{n} & {tex(a)} $\\pm$ {tex(ci)} & {tex(first)} & {tex(maj)} & {tex(net, 2)} & {none} \\\\")
     c = CAP[m]
     num |= {f"acc{c}": tex(a), f"ci{c}": tex(ci), f"maj{c}": tex(maj), f"net{c}": tex(net, 2), f"none{c}": str(none),
             f"wrong{c}": tex(wrong), f"zero{c}": str(sum(k(r) == 0 for r in D.values())), f"four{c}": str(sum(k(r) == 4 for r in D.values()))}
-lines += [r"\bottomrule", r"\end{tabular}"]
-(TAB / "main.tex").write_text("\n".join(lines), encoding="utf-8")
-
 # ---- Tablo: konular ----
-lines = [r"\begin{tabular}{lcccc}", r"\toprule", "Model & " + " & ".join(f"{n} ({len(BY[t])})" for t, n in TOPICS) + r" \\", r"\midrule"]
-best = {t: max(acc(M[m], BY[t])[0] for m in M) for t, _ in TOPICS}
+GRUP = [(t, n, BY[t]) for t, n in TOPICS] + [("hepsi", "Tümü", IDS)]
+lines = [r"\begin{tabular}{lccccc}", r"\toprule", "Model & " + " & ".join(n for _, n, _ in GRUP) + r" \\",
+         " & " + " & ".join(f"({len(ids)})" for _, _, ids in GRUP) + r" \\", r"\midrule"]
+best = {t: max(acc(M[m], ids)[0] for m in M) for t, _, ids in GRUP}
 for m, n, _ in MODELS:
     cells = []
-    for t, tn in TOPICS:
-        a = acc(M[m], BY[t])[0]
+    for t, tn, ids in GRUP:
+        a = acc(M[m], ids)[0]
         cells.append(f"\\textbf{{{tr(a)}}}" if a == best[t] else tr(a))
         num[f"top{CAP[m]}{t.capitalize()}"] = tex(a)
     lines.append(f"{n} & " + " & ".join(cells) + r" \\")
@@ -145,7 +142,7 @@ PAIRS = [("tam", "base", "Tam model − Temel"), ("uzman", "base", "Uzmanlar −
 res = {(a, b): diff(M[a], M[b], IDS) for a, b in [(x, y) for x, y, _ in PAIRS] + [("opd", "base"), ("tek", "base"), ("opd", "uzman"), ("tek", "uzman")]}
 for (a, b), (m, ci, p, w, l) in res.items():
     c = CAP[a] + "Vs" + CAP[b]
-    num |= {f"d{c}": tex(m, 2, True), f"dci{c}": tex(ci, 2), f"p{c}": ptex(p), f"w{c}": str(w), f"l{c}": str(l)}
+    num |= {f"d{c}": tex(m, 2, True), f"u{c}": tex(abs(m), 2), f"dci{c}": tex(ci, 2), f"p{c}": ptex(p), f"w{c}": str(w), f"l{c}": str(l)}
 for t, _ in TOPICS:
     for a, b in (("opd", "tek"), ("uzman", "tam"), ("tam", "base")):
         m, ci, p, *_x = diff(M[a], M[b], BY[t])
@@ -175,6 +172,17 @@ for name, size, fs in (("diffs", (3.45, 2.05), 7), ("diffs_slide", (6.2, 3.0), 1
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Doğruluk farkı (puan) ve %95 güven aralığı", fontsize=fs)
     save(fig, name)
+
+# ---- Tablo: eşli farklar (rapor) ----
+lines = [r"\begin{tabular}{lccc}", r"\toprule", r"Karşılaştırma & Fark (puan) & $p$ & Daha iyi / daha kötü \\", r"\midrule"]
+for i, (a, b) in enumerate((("tam", "base"), ("uzman", "base"), ("opd", "base"), ("tek", "base"),
+                            ("uzman", "tam"), ("opd", "tam"), ("tek", "tam"), ("opd", "tek"))):
+    m, ci, p, w, l = res[a, b]
+    if i in (4, 7):
+        lines.append(r"\midrule")
+    lines.append(f"{NAME[a]} $-$ {NAME[b]} & {tex(m, 2, True)} $\\pm$ {tex(ci, 2)} & {ptex(p)} & {w} / {l} \\\\")
+lines += [r"\bottomrule", r"\end{tabular}"]
+(TAB / "farklar.tex").write_text("\n".join(lines), encoding="utf-8")
 
 # ---- Şekil: ana doğruluk (sunum) ----
 fig, ax = plt.subplots(figsize=(6.0, 2.9))
@@ -207,15 +215,15 @@ for name, ms, size in (("topics_slide", MODELS, (7.4, 2.9)),):
     save(fig, name)
 
 # ---- Sunum: denemelerin sırası (ilk SFT verisi, teşhis, doğrulama ölçümü) ----
-def hbar(name, items, xlabel, size):
+def hbar(name, items, xlabel, size, fs=(12, 11, 10)):
     fig, ax = plt.subplots(figsize=size)
     for y, (_, a, c) in enumerate(items):
         ax.barh(y, a, color=c, height=0.6)
-        ax.text(a + 0.8, y, tr(a), va="center", fontsize=12, fontweight="bold", color=INK)
-    ax.set_yticks(range(len(items)), [n for n, _, _ in items], fontsize=11, color=INK)
+        ax.text(a + 0.8, y, tr(a), va="center", fontsize=fs[0], fontweight="bold", color=INK)
+    ax.set_yticks(range(len(items)), [n for n, _, _ in items], fontsize=fs[1], color=INK)
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
-    ax.set_xlabel(xlabel, fontsize=10)
+    ax.set_xlabel(xlabel, fontsize=fs[2])
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", length=0)
     save(fig, name)
@@ -236,20 +244,24 @@ hbar("yeni_slide", [(NAME[m], acc(M[m], IDS)[0], c) for m, _, c in MODELS[:3]],
      "Test doğruluğu (%), 500 soru × 4 cevap", (6.0, 2.4))
 for name, n, h in (("opd_slide", 4, 2.9), ("hepsi_slide", 5, 3.4)):  # aynı grafiğe OPD, sonra kontrol deneyi eklenir
     hbar(name, [(NAME[m], acc(M[m], IDS)[0], c) for m, _, c in MODELS[:n]], "Test doğruluğu (%), 500 soru × 4 cevap", (6.0, h))
+hbar("hepsi", [(NAME[m], acc(M[m], IDS)[0], c) for m, _, c in MODELS], "Test doğruluğu (%), 500 soru × 4 cevap", (3.45, 1.65), (7.5, 7.5, 7))
 
 # Yıllara göre soru sayısı (Ödev 3 sunumundaki şeklin karşılığı)
 yil = Counter((s == "test", r["year"] + (0.5 if "ornek" in r["source_pdf"] else 0), r["exam"]) for s in rows for r in rows[s])
-fig, ax = plt.subplots(figsize=(8.6, 2.1))
-for x, (test, y, e) in enumerate(sorted(yil)):
-    v = yil[test, y, e]
-    ax.bar(x, v, color="#f47230" if test else "#257de0", width=0.7, label={0: "Eğitim", len(yil) - 1: "Test"}.get(x))
-    ax.text(x, v + 3, str(v), ha="center", fontsize=7.5, color=INK)
-ax.set_xticks(range(len(yil)), ["TYT\nörnek" if y % 1 else f"{e}\n{y}" for _, y, e in sorted(yil)], fontsize=6.5)
-ax.set_ylabel("Soru sayısı", fontsize=9)
-ax.set_ylim(0, 195)
-ax.grid(axis="x", visible=False)
-ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.22), fontsize=9)
-save(fig, "yil_slide")
+for name, size, fs in (("yil_slide", (8.6, 2.1), (6.5, 7.5, 9)), ("yil", (7.1, 1.25), (5.5, 6, 7))):
+    fig, ax = plt.subplots(figsize=size)
+    for x, (test, y, e) in enumerate(sorted(yil)):
+        v = yil[test, y, e]
+        ax.bar(x, v, color="#f47230" if test else "#257de0", width=0.7, label={0: "Eğitim", len(yil) - 1: "Test"}.get(x))
+        ax.text(x, v + 3, str(v), ha="center", fontsize=fs[1], color=INK)
+    ax.set_xticks(range(len(yil)), ["TYT\nörnek" if y % 1 else f"{e}\n{y}" for _, y, e in sorted(yil)], fontsize=fs[0])
+    ax.set_ylabel("Soru sayısı", fontsize=fs[2])
+    ax.set_ylim(0, 195)
+    ax.set_xlim(-0.6, len(yil) - 0.4)
+    ax.tick_params(axis="y", labelsize=fs[1] + 1)
+    ax.grid(axis="x", visible=False)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.22), fontsize=fs[2])
+    save(fig, name)
 
 V1 = load("val_sft_full_n4")
 num["valIlk"] = tex(acc(V1, VI)[0])
@@ -259,6 +271,19 @@ hbar("val_slide", [("Temel model", acc(V["base"], VI)[0], "#9c9c9c"), ("İlk ver
      "Doğrulama doğruluğu (%), 118 soru × 4 cevap", (5.4, 2.1))
 m, ci, p, *_x = diff(V["tam"], V1, VI)
 num |= {"dValYeniVsIlk": tex(m, 1, True), "dciValYeniVsIlk": tex(ci)}
+for c, A in (("Ilk", V1), ("Tam", V["tam"])):
+    m, ci, p, *_x = diff(A, V["base"], VI)
+    num |= {f"dVal{c}VsBase": tex(m, 1, True), f"dciVal{c}VsBase": tex(ci), f"pVal{c}VsBase": ptex(p)}
+
+# ---- Tablo: ilk ve yeni verinin karşılaştırılması (rapor) ----
+lines = [r"\begin{tabular}{lccc}", r"\toprule", r" & Test & \multicolumn{2}{c}{Doğrulama} \\", r"\cmidrule(lr){2-2}\cmidrule(lr){3-4}",
+         r" & 500 soru $\times$ 1 & 118 soru $\times$ 4 & Cevapsız \\", r"\midrule"]
+for n, a, D in (("Temel model", ilk["base"], V["base"]), ("Tam model, ilk veri", ilk["tam"], V1),
+                ("Uzmanlar, ilk veri", ilk["uzman"], None), ("Tam model, yeni veri", None, V["tam"])):
+    v = (tex(acc(D, VI)[0]), str(sum(s is None for r in D.values() for s in r["samples"]))) if D else ("--", "--")
+    lines.append(f"{n} & {tex(a) if a else '--'} & {v[0]} & {v[1]} \\\\")
+lines += [r"\bottomrule", r"\end{tabular}"]
+(TAB / "deneme.tex").write_text("\n".join(lines), encoding="utf-8")
 
 # İlk verinin dağılımı ve 1700 soru, Ödev 3'teki 4B üretiminden sayıldı (o dosya bu depoda yok)
 sft1 = json.loads((ROOT / "data/sft/stats.json").read_text(encoding="utf-8"))
@@ -318,24 +343,28 @@ def sure(m):
     return f"{round(m) // 60} sa {round(m) % 60} dk"
 
 
-fig, ax = plt.subplots(figsize=(8.0, 2.9))
 SURE = [("tam", sftmin[""], 0), ("uzman", um, 0), ("opd", um, OPDMIN["opd"]), ("tek", sftmin[""], OPDMIN["opd_tek"])]
-for y, (m, sft_dk, opd_dk) in enumerate(SURE):
-    ax.barh(y, sft_dk, color="#257de0", height=0.6, edgecolor="white", label="SFT" if y == 0 else None)
-    if opd_dk:
-        ax.text(sft_dk / 2, y, sure(sft_dk), ha="center", va="center", fontsize=10.5, color="white")
-        ax.barh(y, opd_dk, left=sft_dk, color="#00856c", height=0.6, edgecolor="white", label="OPD" if m == "opd" else None)
-        ax.text(sft_dk + opd_dk / 2, y, sure(opd_dk), ha="center", va="center", fontsize=10.5, color="white")
-    ax.text(sft_dk + opd_dk + 8, y, sure(round(sft_dk) + opd_dk), va="center", fontsize=12, fontweight="bold", color=INK)
-ax.set_yticks(range(4), ["4 uzman (toplam)" if m == "uzman" else NAME[m] for m, _, _ in SURE], fontsize=11, color=INK)
-ax.invert_yaxis()
-ax.set_xlim(0, 610)
-ax.set_xticks([])
-ax.spines["bottom"].set_visible(False)
-ax.grid(visible=False)
-ax.tick_params(axis="y", length=0)
-ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.45, 1.16), fontsize=10.5, handlelength=1)
-save(fig, "sure_slide")
+num |= {"sTam": f"\\text{{{sure(sftmin[''])}}}", "sUzman": f"\\text{{{sure(um)}}}"}
+for c, m, o in (("Opd", um, OPDMIN["opd"]), ("Tek", sftmin[""], OPDMIN["opd_tek"])):
+    num |= {f"s{c}": f"\\text{{{sure(o)}}}", f"s{c}Sum": f"\\text{{{sure(round(m) + o)}}}"}
+for name, size, fi, fo in (("sure_slide", (8.0, 2.9), 10.5, 12), ("sure", (3.45, 1.45), 6, 7)):
+    fig, ax = plt.subplots(figsize=size)
+    for y, (m, sft_dk, opd_dk) in enumerate(SURE):
+        ax.barh(y, sft_dk, color="#257de0", height=0.6, edgecolor="white", label="SFT" if y == 0 else None)
+        if opd_dk:
+            ax.text(sft_dk / 2, y, sure(sft_dk), ha="center", va="center", fontsize=fi, color="white")
+            ax.barh(y, opd_dk, left=sft_dk, color="#00856c", height=0.6, edgecolor="white", label="OPD" if m == "opd" else None)
+            ax.text(sft_dk + opd_dk / 2, y, sure(opd_dk), ha="center", va="center", fontsize=fi, color="white")
+        ax.text(sft_dk + opd_dk + 8, y, sure(round(sft_dk) + opd_dk), va="center", fontsize=fo, fontweight="bold", color=INK)
+    ax.set_yticks(range(4), ["4 uzman (toplam)" if m == "uzman" else NAME[m] for m, _, _ in SURE], fontsize=fo if name == "sure" else 11, color=INK)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 610)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.grid(visible=False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.45, 1.16 if name == "sure_slide" else 1.24), fontsize=fo if name == "sure" else 10.5, handlelength=1)
+    save(fig, name)
 S0 = [x["val_loss"] for x in log("sft_zor") if "val_loss" in x]
 num |= {"lossStart": tex(S0[0], 3), "lossEnd": tex(S0[-1], 3)}
 for m in M:

@@ -47,15 +47,18 @@
 \begin{frame}{Tek model mi, birleştirilmiş uzmanlar mı?}
 \centering
 \begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
-\node[b=cBase] (q) at (0,-1.02) {Aynı\\SFT verisi};
-\node[b=cBase] (h) at (0,1.7) {\textbf{Öğretmen model}\\Qwen3.5-9B};
+\node[b=cBase,minimum width=32mm] (h) at (0,1.7) {\textbf{Öğretmen model}\\Qwen3.5-9B};
+\node[b=cBase,minimum width=32mm] (q) at (0,-0.1) {Aynı\\SFT verisi};
+\node[b=cBase,minimum width=32mm] (m) at (0,-1.94) {\textbf{Temel model}\\Qwen3.5-4B};
+\node[draw=black!60,circle,line width=1pt,inner sep=2pt,minimum size=10mm] (s) at (2.55,-1.02) {SFT};
 \draw[a] (h.south) -- (q.north);
-\node[b=cTam,minimum width=36mm] (f) at (5,1.7) {\textbf{Tam model}\\tüm konular};
+\draw[a] (q.east) -- (s);\draw[a] (m.east) -- (s);
+\node[b=cTam,minimum width=36mm] (f) at (5.7,1.7) {\textbf{Tam model}\\tüm konular};
 \foreach \n/\y in {Türkçe/0.1,Sosyal/-0.65,Matematik/-1.4,Fen/-2.15}
-  \node[draw=cUz,line width=1pt,rounded corners=2pt,minimum width=36mm,minimum height=6mm] (e\n) at (5,\y) {\n{} uzmanı};
-\node[b=cOpd,minimum width=36mm,minimum height=20mm] (o) at (10.4,-1.02) {\textbf{OPD modeli}\\tek birleşik model};
-\draw[a] (q.east) -- (f.west);
-\foreach \n/\d in {Türkçe/0.69,Sosyal/0.23,Matematik/-0.23,Fen/-0.69}{\draw[a] (q.east) -- (e\n.west);\draw[a] (e\n.east) -- ([yshift=\d cm]o.west);}
+  \node[draw=cUz,line width=1pt,rounded corners=2pt,minimum width=36mm,minimum height=6mm] (e\n) at (5.7,\y) {\n{} uzmanı};
+\node[b=cOpd,minimum width=36mm,minimum height=20mm] (o) at (10.3,-1.02) {\textbf{OPD modeli}\\tek birleşik model};
+\draw[a] (s) -- (f.west);
+\foreach \n/\d in {Türkçe/0.69,Sosyal/0.23,Matematik/-0.23,Fen/-0.69}{\draw[a] (s) -- (e\n.west);\draw[a] (e\n.east) -- ([yshift=\d cm]o.west);}
 \end{tikzpicture}
 \end{frame}
 
@@ -130,7 +133,7 @@ Uzaklık $= 200 \cdot 4 = 800$ metre.\\
 \draw[a] (b.east) -- node[yazi,below,sloped]{LoRA} (u.west);
 \draw[a] (t) -- node[yazi,above]{öğretmen} (k);\draw[a] (u) -- node[yazi,above]{öğretmen} (o);
 \end{tikzpicture}}\\[16pt]
-{\scriptsize\color{ink2} Bütün modeller düşünme modunda değerlendirildi · LoRA rank 16 · tek RTX 4090}
+{\scriptsize\color{ink2} Bütün modeller düşünme modunda değerlendirildi}
 \end{frame}
 
 \begin{frame}{OPD nasıl çalışıyor?}
@@ -216,8 +219,7 @@ Temel model & \valNoneBase\\
 
 \begin{frame}{Eğitim süreleri}
 \centering
-\includegraphics[width=0.88\textwidth]{sure_slide}\\[10pt]
-{\small\color{ink2} OPD süresine öğretmenlerin SFT eğitimi de dahil · tek RTX 4090}
+\includegraphics[width=0.88\textwidth]{sure_slide}
 \end{frame}
 
 \begin{frame}{Çıkarımlar}

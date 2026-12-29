@@ -1,72 +1,115 @@
-\subsection{Ana karşılaştırma}
-Tablo~\ref{tab:main} beş modelin sonuçlarını, Şekil~\ref{fig:diffs} aralarındaki farkları verir. SFT, temel modelin
-doğruluğunu \%\accBase{}'dan \%\accTam{}'e çıkardı. Uzmanlar \%\accUzman{} ile tam modelle aynı düzeyde kaldı.
-Uzmanların OPD ile birleştirilmesi ise \%\accOpd{} doğruluk verdi.
+\subsection{İlk deneme: SFT başarıyı artırmadı}
+İlk eğitim verisiyle bir tam model ve dört uzman eğittik ve test kümesinde her soruya bir cevap aldık. Temel model
+\%\ilkBase{}, tam model \%\ilkTam{}, uzmanlar \%\ilkUzman{} doğruluk elde etti. Eğitim beklenen artışı sağlamadı.
+
+Nedenini anlamak için temel modelin eğitim sorularındaki başarısına baktık. Dersin önceki ödevinde 4B model, SFT verisindeki soruların
+\nBilinen{}'ünü dörder kez çözmüştü. Bunların \nKolay{}'unu (\%\pKolay{}) dört denemede de doğru çözdüğünü gördük. İlk
+verinin önemli bir kısmı, modelin zaten çözebildiği sorulardan oluşuyordu.
+
+\subsection{Eğitim verisini ve ölçümü değiştirdik}\label{sec:yeniveri}
+\textbf{Yeni eğitim verisi.} Çözüm sayısını artık 9B modelin değil, eğittiğimiz 4B modelin başarısına göre belirledik.
+4B modelin dört denemede de doğru çözdüğü sorulardan yine tek çözüm aldık. En az bir kez yanıldığı sorulardan ise 9B
+modelin uygun çözümlerinin hepsini aldık. 4B modelle denenmemiş olan ÖSS sorularında ilk kuralı koruduk. Kullanılan soru
+sayısı 2153 olarak kaldı, örnek sayısı \nEski{}'ten \nYeni{}'a çıktı. Artış, temel modelin zorlandığı sorulardan geldi.
+Bu soruların örnek sayısı \nZorEski{}'ten \nZorYeni{}'ya yükseldi.
+
+\textbf{Soru başına dört cevap.} Cevaplar rastgele örneklendiği için bir model aynı soruyu bir denemede doğru, başka bir
+denemede yanlış çözebilir. Bu yüzden tek cevaplı ölçüm gürültülüdür. Örneğin temel model testte tek cevapla
+\%\ilkBase{}, dört cevapla \%\accBase{} doğruluk aldı. Dört cevap almak modelin başarısını artırmaz, yalnızca ölçümü
+daha kararlı hale getirir.
+
+\textbf{Hangi veriyle devam ettik?} Bu karara test kümesine bakmadan, doğrulama sorularında vardık
+(Tablo~\ref{tab:deneme}). İki veriyle eğitilen model de temel modeli geçti. Aralarındaki fark ise
+\mbox{\dValYeniVsIlk{} $\pm$ \dciValYeniVsIlk{}} puandır ve anlamlı değildir. Yeni veride cevapsız kalan çıktılar daha az olduğu
+için (\valNoneIlk{} yerine \valNoneTam{}) onunla devam ettik.
 
 \begin{table}[t]
 \centering
-\caption{Test sonuçları (500 soru). Doğruluk: 2000 cevabın ortalaması (\%) ve \%95 güven aralığı. İlk cevap ve
-çoğunluk: \%. Net: 480 soru, çoğunluk oyu. Cevapsız: 2000 cevap içinde.}
-\label{tab:main}
-\resizebox{\columnwidth}{!}{\input{tables/main}}
+\caption{İlk ve yeni eğitim verisiyle doğruluk (\%)}
+\label{tab:deneme}
+\resizebox{0.95\columnwidth}{!}{\input{tables/deneme}}\\[3pt]
+\parbox{\columnwidth}{\footnotesize Sütun başlıkları soru ve soru başına cevap sayısını verir. Cevapsız: 472 doğrulama cevabı
+içinde. Çizgi (--): bu ölçüm yapılmadı.}
 \end{table}
 
-\textbf{OPD tam modeli geçti mi?} OPD modeli tam modelden \dOpdVsTam{} puan daha başarılıdır (güven aralığı
-$\pm$\dciOpdVsTam{}, $p=\pOpdVsTam$). Bu fark anlamlılık sınırındadır. OPD modeli \wOpdVsTam{} soruda daha çok,
-\lOpdVsTam{} soruda daha az doğru cevap verdi. Temel modele göre kazanç ise \dOpdVsBase{} puandır ($p\pOpdVsBase$).
-Çoğunluk oyu ve net sıralaması da aynı yöndedir.
+İlk verinin de doğrulamada temel modeli geçmesi (\mbox{\dValIlkVsBase{} $\pm$ \dciValIlkVsBase{}} puan), ilk testte artış
+görülmemesinde tek cevaplı ölçümün de payı olabileceğini düşündürüyor. İlk modeli testte dört cevapla ölçmedik. Bu
+nedenle yeni verinin etkisini yeni ölçümün etkisinden ayıramıyoruz.
+
+\subsection{Yeni veriyle SFT başarıyı artırdı}
+Şekil~\ref{fig:hepsi} bütün modellerin test doğruluğunu, Tablo~\ref{tab:farklar} aralarındaki farkları verir. Yeni
+veriyle eğitilen tam model \%\accTam{} doğrulukla temel modeli \uTamVsBase{} puan geçti ($p\pTamVsBase$). Uzmanlar
+\%\accUzman{} ile benzer bir artış sağladı (\dUzmanVsBase{} puan, $p=\pUzmanVsBase$). Tam model ile uzmanlar arasında
+anlamlı bir fark yoktur ($p=\pUzmanVsTam$). Veriyi konulara bölmek tek başına bir kazanç getirmedi.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{diffs}
-\caption{Modeller arasındaki eşleştirilmiş farklar. Mavi: güven aralığı sıfırı içermiyor. Gri: içeriyor.}
-\label{fig:diffs}
+\includegraphics[width=\columnwidth]{hepsi}
+\caption{Bütün modellerin test doğruluğu. Tek bir modelin doğruluğundaki belirsizlik yaklaşık $\pm$3 puandır. Aynı
+sorular üzerinde eşleştirilmiş farklar Tablo~\ref{tab:farklar}'tedir.}
+\label{fig:hepsi}
 \end{figure}
 
-\textbf{Kazanç uzmanlardan mı geliyor?} Kontrol deneyi bunu desteklemiyor. Tek öğretmenli OPD \%\accTek{} doğruluk
-verdi. Dört uzmanlı OPD ile arasındaki fark \dOpdVsTek{} puandır ($\pm$\dciOpdVsTek{}, $p=\pOpdVsTek$). Buna
-karşılık tek öğretmenli OPD, kendi öğretmeni olan tam modeli \dTekVsTam{} puan geçti ($\pm$\dciTekVsTam{},
-$p=\pTekVsTam$). Yani kazanç, öğretmen uzman olmadığında da ortaya çıkıyor.
-
-\subsection{Konulara göre sonuçlar}
-Tablo~\ref{tab:topics} doğruluğu konulara ayırır. SFT en çok Sosyal (\dTamVsBaseSosyal{} puan) ve Türkçe'de
-(\dTamVsBaseTurkce{} puan) kazandırdı. Uzmanlar hiçbir konuda tam modeli anlamlı biçimde geçemedi. Fen uzmanı tam
-modelin \ensuremath{3{,}8} puan gerisinde kaldı ($p=\pUzmanVsTamFen$). Fen, hem en az eğitim örneğine sahip konudur
-hem de temel modelin zaten en başarılı olduğu konudur.
-
-İki OPD modeli konulara göre farklı görünmektedir. Uzmanlı OPD Türkçe ve Sosyal'de ikişer puan önde, Matematik'te
-\ensuremath{3{,}3} puan geridedir. Ancak bu farkların hiçbiri anlamlı değildir (en düşük $p$ değeri Matematik'te,
-$p=\pOpdVsTekMatematik$).
-
 \begin{table}[t]
 \centering
-\caption{Konulara göre test doğruluğu (\%). Parantez içi: soru sayısı. Kalın: sütundaki en yüksek değer.}
-\label{tab:topics}
-\resizebox{\columnwidth}{!}{\input{tables/topics}}
+\caption{Modeller arasındaki eşleştirilmiş farklar}
+\label{tab:farklar}
+\resizebox{\columnwidth}{!}{\input{tables/farklar}}\\[3pt]
+\parbox{\columnwidth}{\footnotesize 500 test sorusu, \%95 güven aralığı. Son sütun, ilk yazılan modelin kaç soruda daha çok, kaç
+soruda daha az doğru cevap verdiğini gösterir.}
 \end{table}
 
-\subsection{Kazanç nasıl bir kazanç?}
-OPD'nin daha az cevapsız çıktı ürettiği için kazandığı düşünülebilir. Tablo~\ref{tab:main} bunu göstermiyor. Tam model
-ve uzmanlı OPD'nin cevapsız sayısı aynıdır (\noneTam{}). Değişen, yanlış cevapların oranıdır: \%\wrongTam{}'den
-\%\wrongOpd{}'a indi. Tek öğretmenli OPD'de hem yanlış cevaplar (\%\wrongTek{}) hem cevapsızlar (\noneTek{})
-azaldı. Cevap uzunlukları birbirine yakındır. Medyan, tam modelde \medTam{}, uzmanlı OPD'de \medOpd{} token'dır.
+\subsection{Uzmanları OPD ile birleştirdik}
+Dört uzmanın birleştirildiği OPD modeli \%\accOpd{} doğruluk elde etti. Bu sonuç temel modele göre \uOpdVsBase{}
+puan ($p\pOpdVsBase$), tam modele göre \uOpdVsTam{} puan ($p=\pOpdVsTam$) daha yüksektir. Tam modele göre fark anlamlılık
+sınırındadır. İki modelin cevapsız sayısı aynıdır (2000 cevapta \noneTam{}). Azalan, yanlış cevapların oranıdır
+(\%\wrongTam{}'den \%\wrongOpd{}'a). Artış, modelin daha çok soruyu yanıtlamasından kaynaklanmıyor.
 
-\subsection{OPD eğitiminin seyri}
-Şekil~\ref{fig:kl}, 40 doğrulama sorusunda öğrenci ile öğretmen arasındaki KL değerini gösterir. Uzmanlı OPD'de değer
-\klOpdStart{}'dan \klOpdEnd{}'e, tek öğretmenli OPD'de \klTekStart{}'den \klTekEnd{}'ye düştü. Düşüşün çoğu ilk
-dört turda gerçekleşti. Uzmanlı OPD'de öğrenci ile uzmanın en olası gördüğü token, konumların \%\topStart{}'ünde
-aynıyken eğitim sonunda \%\topEnd{}'unda aynı oldu. Yani öğrenci öğretmenlerine belirgin biçimde yaklaştı.
+Şekil~\ref{fig:kl}, 40 doğrulama sorusunda öğrencinin öğretmenine ne kadar yaklaştığını gösterir. KL değeri uzmanlı
+OPD'de \klOpdStart{}'dan \klOpdEnd{}'e düştü ve düşüşün çoğu ilk dört turda gerçekleşti. Öğrenci ile uzmanın en olası
+gördüğü token başlangıçta konumların \%\topStart{}'ünde, eğitim sonunda \%\topEnd{}'unda aynıydı.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.7\columnwidth]{kl}
-\caption{OPD sırasında öğrenci ile öğretmen arasındaki KL (40 doğrulama sorusu). Düşük değer, öğretmene daha
-yakın öğrenci demektir.}
+\includegraphics[width=0.85\columnwidth]{kl}
+\caption{OPD sırasında öğrenci ile öğretmen arasındaki KL (40 doğrulama sorusu). Düşük değer, öğretmenine daha yakın
+öğrenci demektir.}
 \label{fig:kl}
 \end{figure}
 
-\subsection{Eğitim maliyeti}
-Tam modelin eğitimi \hTam{}, dört uzmanın eğitimi toplam \hUzman{} saat sürdü. OPD adımı, cevap üretimi dahil,
-uzmanlarla \hOpd{} ve tek öğretmenle \hTek{} saat aldı. Öğretmenlerin eğitimi de sayılınca toplam sırasıyla
-\hOpdSum{} ve \hTekSum{} saattir. Yani OPD yaklaşık iki puanlık kazancı, tam modelin iki katından biraz fazla
-eğitim süresiyle sağladı.
+\subsection{Kontrol deneyi: kazanç uzmanlardan mı geliyor?}
+OPD modeli tam modelden iki bakımdan ayrılır. Hem konu uzmanlarından öğrenir hem de OPD ile eğitilir. Kontrol deneyi bu
+iki etkiyi ayırır. Yalnızca tam modelden öğrenen OPD modeli \%\accTek{} doğruluk elde etti. Dört uzmanlı OPD ile
+arasındaki fark \mbox{\dOpdVsTek{} $\pm$ \dciOpdVsTek{}} puandır ($p=\pOpdVsTek$). Tek öğretmenli OPD ayrıca kendi öğretmeni
+olan tam modeli \uTekVsTam{} puan geçti ($p=\pTekVsTam$). Kazanç uzmanlar olmadan da ortaya çıktığı için uzmanların ek
+bir katkısını görmedik.
+
+\subsection{Konulara göre sonuçlar}
+Tablo~\ref{tab:topics} doğruluğu konulara ayırır. SFT en çok Sosyal'de (\dTamVsBaseSosyal{} puan) ve Türkçe'de
+(\dTamVsBaseTurkce{} puan) kazandırdı. Hiçbir uzman kendi konusunda tam modeli anlamlı biçimde geçemedi. Fen uzmanı tam
+modelin \ensuremath{3{,}8} puan gerisinde kaldı ($p=\pUzmanVsTamFen$). Fen, en az eğitim örneği bulunan ve temel modelin
+zaten en başarılı olduğu konudur.
+
+İki OPD modelinden uzmanlı olan Türkçe ve Sosyal'de ikişer puan önde, Matematik'te \ensuremath{3{,}3} puan geridedir. Bu
+farkların hiçbiri anlamlı değildir (en düşük $p$ değeri Matematik'te, $p=\pOpdVsTekMatematik$).
+
+\begin{table}[t]
+\centering
+\caption{Konulara göre test doğruluğu (\%)}
+\label{tab:topics}
+\resizebox{\columnwidth}{!}{\input{tables/topics}}\\[3pt]
+\parbox{\columnwidth}{\footnotesize Parantez içi: soru sayısı. Kalın: sütundaki en yüksek değer.}
+\end{table}
+
+\subsection{Eğitim süreleri}
+Şekil~\ref{fig:sure} eğitim sürelerini karşılaştırır. Tam modelin eğitimi \sTam{}, dört uzmanın eğitimi toplam
+\sUzman{} sürdü. OPD adımı, öğrencinin cevap yazma süresi dahil, uzmanlarla \sOpd{} ve tek öğretmenle \sTek{} aldı. Önce
+öğretmenlerin eğitilmesi gerektiği için toplam süre \sOpdSum{} ve \sTekSum{} oldu. OPD, tam modele göre yaklaşık
+iki puanlık kazancı yaklaşık iki katı eğitim süresiyle sağladı. 9B modelin çözümleri yazması bu sürelere dahil değildir.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sure}
+\caption{Eğitim süreleri. OPD modellerinde mavi bölüm öğretmenlerin SFT eğitimidir.}
+\label{fig:sure}
+\end{figure}

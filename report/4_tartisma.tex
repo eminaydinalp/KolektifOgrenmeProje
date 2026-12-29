@@ -1,32 +1,27 @@
-\textbf{Uzmanlara bölmek neden fayda sağlamadı?} Uzmanlar kendi konularında tam modelden daha iyi öğretmenler
+\textbf{Uzmanlara bölmek neden ek fayda sağlamadı?} Uzmanlarımız kendi konularında tam modelden daha iyi öğretmenler
 değildi. Bu durumda öğrencinin onlardan fazladan bir şey öğrenmesi de beklenmez. VISTA'da~\cite{vista} uzmanlar kendi
-alanlarında tek öğretmenden iyiydi ve OPD'de de daha faydalı oldular. İki sonuç birlikte, uzmanlara bölmenin
-ancak uzmanlar gerçekten daha iyi olduğunda işe yaradığı görüşüyle uyumludur. Bizim durumumuzda bölme her uzmanın
-veri miktarını azalttı. Fen uzmanı yalnızca 687 örnek gördü. Ayrıca TYT konuları birbirinden tamamen kopuk
-değildir. Okuduğunu anlama gibi beceriler birçok testte gerekir ve tam model bunları bütün konulardan öğrenmiş olabilir.
-Bu açıklamaları ayrıca sınamadık.
+alanlarında tek öğretmenden iyiydi ve OPD'de de daha çok fayda sağladılar. İki sonuç birlikte, bölmenin ancak uzmanlar
+gerçekten daha iyi olduğunda işe yaradığı görüşüyle uyumludur. Bizim deneyimizde bölmek, her uzmanın gördüğü veriyi
+azalttı. Fen uzmanı yalnızca 687 örnekle eğitildi. Ayrıca okuduğunu anlama gibi beceriler birçok testte gerekir ve tam
+model bunları bütün konulardan öğrenmiş olabilir. Bu açıklamaları ayrıca sınamadık.
 
 \textbf{Öğrenci öğretmenini nasıl geçebilir?} Tek öğretmenli OPD'nin kendi öğretmenini geçmesi ilk bakışta şaşırtıcıdır.
-Benzer bir durum MiMo-V2-Flash raporunda da görülür. Orada öğrenci bazı ölçütlerde en iyi öğretmenini
-geçmiştir~\cite{mimo}. İki olası açıklama görüyoruz. Birincisi, SFT modeli başka bir modelin yazdığı
-metinlerle eğitilir, OPD öğrencisi ise kendi cevapları üzerinde düzeltilir. İkincisi, SFT her adımda tek bir doğru
-token gösterirken OPD öğretmenin bütün olasılık dağılımını aktarır. Deneylerimiz bu açıklamaları birbirinden ayırmıyor.
+MiMo-V2-Flash raporunda da öğrenci bazı ölçütlerde en iyi öğretmenini geçmiştir~\cite{mimo}. İki olası açıklama
+görüyoruz. Birincisi, SFT modeli başka bir modelin yazdığı metinlerle eğitilir, OPD öğrencisi ise kendi cevapları
+üzerinde düzeltilir. İkincisi, SFT her adımda tek bir doğru token gösterirken OPD öğretmenin bütün olasılık dağılımını
+aktarır. Deneylerimiz bu açıklamaları birbirinden ayırmıyor.
 
-\textbf{Sınırlılıklar.}
+\textbf{Sınırlılıklar.} Sonuçları yorumlarken şu noktalar göz önünde tutulmalıdır:
 \begin{itemize}
-\item \emph{Tek eğitim.} Her model bir kez eğitildi. Güven aralıkları soru ve cevap değişkenliğini kapsar, farklı
-rastgele başlangıçların etkisini kapsamaz. İki puanın altındaki farklar tekrar deneylerinde değişebilir.
-\item \emph{Sınırda kanıt.} OPD'nin tam modele üstünlüğü $p=\pOpdVsTam$ düzeyindedir ve birden çok karşılaştırma için
-düzeltme yapılmamıştır. Doğrulama kümesinde de fark aynı yöndedir ama anlamlı değildir (\dValOpdVsTam{}
-$\pm$\dciValOpdVsTam{}).
-\item \emph{Eşitlik kanıtlanmadı.} İki OPD modeli arasında fark görmedik, ancak güven aralığı yaklaşık iki puana
-kadar bir farkı dışlamıyor.
-\item \emph{Test kümesinin tekrar kullanımı.} Zor sorulara ağırlık vermeyen ilk SFT verimiz, tek cevaplı test
-ölçümünde artış sağlamadı (\%78,0'dan \%76,6'ya). Bunun üzerine veriyi Bölüm~\ref{sec:sftdata}'teki biçimde
-değiştirdik ve dört cevaplı ölçüme geçtik. Yeni veri ve ölçüm yöntemi doğrulama kümesiyle seçildi, ama değişikliği
-başlatan bir test sonucuydu. Bu durum SFT kazancını bir miktar iyimser gösterebilir.
-\item \emph{Token ağırlığı.} Kayıp token ortalamasıdır. Bu yüzden uzun cevaplı sorular eğitimde daha ağır basar.
-Open-MOPD~\cite{openmopd} bunun konular arasında dengesizlik yaratabildiğini göstermiştir.
-\item \emph{Ön eğitim.} Qwen3.5'in ön eğitim verisinde eski sınav soruları bulunabilir. Bu bütün modelleri
-etkiler.
+\item Her model bir kez eğitildi. Güven aralıkları soru ve cevap değişkenliğini kapsar, eğitimin rastgeleliğini
+kapsamaz. İki puanın altındaki farklar tekrar deneylerinde değişebilir.
+\item OPD'nin tam modele üstünlüğü sınırdadır ($p=\pOpdVsTam$) ve birden çok karşılaştırma için düzeltme yapmadık.
+Doğrulama kümesinde fark aynı yöndedir ama anlamlı değildir (\mbox{\dValOpdVsTam{} $\pm$ \dciValOpdVsTam{}} puan).
+\item İki OPD modeli arasında fark görmedik, ancak bu ikisinin eşit olduğunu kanıtlamaz. Güven aralığı yaklaşık iki
+puana kadar bir farkı dışlamıyor.
+\item Eğitim verisini değiştirme kararını bir test sonucu başlattı. Yeni veriyi doğrulama kümesiyle seçmiş olsak da bu
+durum SFT kazancını bir miktar iyimser gösterebilir.
+\item OPD kaybı token ortalamasıdır ve uzun cevaplı sorular daha ağır basar. Open-MOPD~\cite{openmopd} bunun konular
+arasında dengesizlik yaratabildiğini göstermiştir.
+\item Qwen3.5'in ön eğitim verisinde eski sınav soruları bulunabilir. Bunu denetleme imkânımız yoktur.
 \end{itemize}

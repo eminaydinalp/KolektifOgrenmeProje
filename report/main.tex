@@ -15,7 +15,12 @@
 \renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
 \graphicspath{{figures/}{img/}}
 \input{numbers}
+\definecolor{boxbg}{HTML}{F5F5F7}\definecolor{cGreen}{HTML}{008A17}\definecolor{cGray}{HTML}{666666}
+\newcommand{\kutu}[3]{% başlık, renk, içerik
+  {\color{#2}\footnotesize\bfseries #1}\par\vspace{1pt}\noindent
+  \fcolorbox{#2}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\raggedright #3}}}
 
+\relpenalty=10000 \binoppenalty=10000
 \begin{document}
 \title{Konu Uzmanlarını On-Policy Distillation ile\\Birleştirmek: TYT Sorularında SFT Ensemble}
 \author{\IEEEauthorblockN{Muhammet Emin Aydınalp}
@@ -34,7 +39,7 @@ büyük dil modelleri, denetimli ince ayar, on-policy distillation, uzman modell
 \input{1_giris}
 \section{Yöntem}
 \input{2_yontem}
-\section{Bulgular}
+\section{Bulgular}\label{sec:bulgular}
 \input{3_bulgular}
 \section{Tartışma}
 \input{4_tartisma}
@@ -42,7 +47,9 @@ büyük dil modelleri, denetimli ince ayar, on-policy distillation, uzman modell
 \input{5_sonuc}
 
 \section*{Kod ve Yapay Zekâ Kullanımı}
-Kod ve sonuçlar: \url{https://github.com/eminaydinalp/KolektifOgrenmeProje}.
+Kodlar ve sonuç dosyaları şu adrestedir:\\
+\url{https://github.com/eminaydinalp/KolektifOgrenmeProje}
+
 Kodlama, deneylerin yürütülmesi ve metnin hazırlanmasında Claude Code kullanıldı. Ayrıntılar yapay zekâ
 kullanım raporundadır.
 
@@ -70,13 +77,14 @@ multi-domain LLMs,'' \emph{arXiv:2609.02548}, 2026.
 \emph{arXiv:2610.04272}, 2026.
 \bibitem{turkishmmlu} A. Yüksel, A. Köksal, L. K. Şenel, A. Korhonen, and H. Schütze, ``TurkishMMLU: Measuring massive
 multitask language understanding in Turkish,'' in \emph{Findings of EMNLP}, 2024, pp. 7035--7055.
-\bibitem{yksbench} ``YKSBench: Stress-testing multimodal models with exam-style questions,'' NeurIPS, 2025. [Çevrimiçi].
+\bibitem{yksbench} E. Sert and S. Ertekin, ``YKSBench: Stress-testing multimodal models with exam-style questions,''
+in \emph{NeurIPS Workshop on Evaluating the Evolving LLM Lifecycle}, 2025. [Çevrimiçi].
 \url{https://neurips.cc/virtual/2025/122351}
 \bibitem{qwen35} Qwen Team, ``Qwen3.5-4B,'' Hugging Face model kartı, 2026. [Çevrimiçi].
 \url{https://huggingface.co/Qwen/Qwen3.5-4B}
 \bibitem{lora} E. J. Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
 \bibitem{vllm} W. Kwon \emph{et al.}, ``Efficient memory management for large language model serving with PagedAttention,''
 in \emph{Proc. SOSP}, 2023.
-\bibitem{mimo} LLM-Core Xiaomi, ``MiMo-V2-Flash technical report,'' \emph{arXiv:2601.02780}, 2026.
+\bibitem{mimo} B. Xiao \emph{et al.}, ``MiMo-V2-Flash technical report,'' \emph{arXiv:2601.02780}, 2026.
 \end{thebibliography}
 \end{document}

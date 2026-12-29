@@ -1,92 +1,127 @@
-Şekil~\ref{fig:pipeline} çalışmanın akışını özetler. Aynı SFT verisinden önce bir \emph{tam model} ve dört
-\emph{uzman} eğitilir. Ardından uzmanlar OPD ile tek bir öğrencide birleştirilir.
-
 \begin{figure*}[t]
 \centering
 \input{pipeline}
-\caption{Deney düzeni. Bütün modeller aynı temel modelden (Qwen3.5-4B) başlar ve aynı 2153 soruyu kullanır.
-İki OPD eğitimi arasındaki tek fark öğretmendir.}
+\caption{Deney düzeni. Qwen3.5-9B yalnızca eğitim verisindeki çözümleri yazar. Eğitilen bütün modeller, iki OPD
+modeli dahil, aynı temel modelden (Qwen3.5-4B) başlar.}
 \label{fig:pipeline}
 \end{figure*}
 
 \subsection{Veri kümesi}
-Soruları ÖSYM'nin yayımladığı kitapçıklardan otomatik çıkardık. Her soru için sorunun görüntüsü kırpıldı, metni
-PDF'ten alındı ve doğru şık cevap anahtarından eşlendi. Eğitim soruları 2006--2009 ÖSS, 2010--2017 YGS
-(cevap anahtarı yayımlanmayan 2015 hariç), 2018 TYT örnek kitapçığı ve 2018--2022 TYT'den gelir. Test kümesi
-2023--2026 TYT'nin 500 sorusudur. Test sorularını eğitimde kullanmadık ve eğitim sorularını metin benzerliğiyle
-teste karşı tarayarak ortak soru bulunmadığını doğruladık. Eğitim sorularının \%5'ini (118 soru) doğrulama
-kümesi olarak ayırdık. Tablo~\ref{tab:data} dağılımı, Şekil~\ref{fig:soru} örnek bir soruyu verir.
+Soruları Ölçme, Seçme ve Yerleştirme Merkezi'nin (ÖSYM) yayımladığı kitapçıklardan otomatik çıkardık. Her sorunun görüntüsünü kırptık, metnini PDF'ten aldık
+ve doğru şıkkını cevap anahtarından eşledik. Eğitim kümesi 2006--2022 arasındaki TYT ile ondan önceki
+sınavlar olan ÖSS ve YGS'den gelen 2367 sorudan, test kümesi 2023--2026 TYT'nin 500 sorusundan oluşur
+(Şekil~\ref{fig:yil}). 2015 YGS'nin cevap anahtarı yayımlanmadığı için bu yılın sorularını kullanmadık. Test soruları
+hiçbir eğitimde yer almadı. Eğitim sorularını metin benzerliğiyle teste karşı da taradık ve ortak soru bulmadık.
 
-\begin{figure}[t]
+Eğitim sorularının \%5'ini (118 soru) doğrulama kümesi olarak ayırdık. Bu sorular hiçbir eğitime girmedi. Onları eğitim
+sırasında kaybı izlemek ve test kümesine bakmadan karar vermek için kullandık. Tablo~\ref{tab:data} soruların konulara
+dağılımını gösterir.
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.5\columnwidth]{ornek_soru}
-\caption{Eğitim kümesinden bir soru (TYT 2022, Matematik). Grafik yalnızca görüntüde bulunur, bu yüzden modele
-metnin yanında görüntü de verilir.}
-\label{fig:soru}
-\end{figure}
+\includegraphics[width=\textwidth]{yil}
+\caption{Kaynak sınavlara göre soru sayıları}
+\label{fig:yil}
+\end{figure*}
 
 \begin{table}[t]
 \centering
-\caption{Konulara göre soru sayıları ve SFT örnekleri}
+\caption{Konulara göre soru ve SFT örneği sayıları}
 \label{tab:data}
-\input{tables/data}
+\resizebox{\columnwidth}{!}{\input{tables/data}}
 \end{table}
 
-\subsection{SFT verisi}\label{sec:sftdata}
-ÖSYM çözüm yayımlamadığı için çözümleri daha büyük bir modele, Qwen3.5-9B'ye ürettirdik. Model her soruyu dört
-kez çözdü. Hiç doğru çözülemeyen 154 soruyu daha yüksek bir uzunluk sınırıyla yeniden çözdürdük. Doğru şıkka ulaşan, cevabı istenen biçimde yazan ve yabancı alfabeden harf içermeyen çözümleri aldık. Ekran kartı
-belleğine sığmayan en uzun birkaç çözümü (24576 token üstü) dışarıda bıraktık. Token, modelin ürettiği kelime
-parçasıdır.
-Eğitim sorularının 2153'ünde en az bir uygun çözüm bulundu.
+\subsection{Modele soru sorma biçimi}
+Modele her soruda sorunun görüntüsü ve metni birlikte verilir (Şekil~\ref{fig:ornek}a--c). Görüntü gereklidir, çünkü
+grafik ve şekiller metinde yer almaz ve formüller PDF'ten aktarılırken bozulabilir. Model önce düşünür, sonra seçtiği
+şıkkı belirli bir biçimde yazar. Eğitimde ve değerlendirmede aynı biçimi kullandık.
 
-Bu soruların önemli bir kısmını temel model zaten çözebiliyordu. Bu yüzden zor sorulara ağırlık verdik. Temel
-modelin dört denemede de doğru çözdüğü sorulardan yalnızca en kısa çözümü, diğerlerinden uygun çözümlerin hepsini
-(en fazla dört) aldık. Temel modelle denenmemiş olan ÖSS sorularında bu ayrımı 9B modelin başarısına göre yaptık
-ve en fazla iki çözüm aldık. Sonuçta 3440 örnek oluştu.
+\begin{figure*}[t]
+\centering
+\input{ornek}
+\caption{Modele verilen girdi (a--c) ve aynı soruya ait SFT hedefi (d). Gri yazı düşünme bölümüdür. Model, girdi
+verildiğinde (d) çıktısının tamamını üretmeyi öğrenir.}
+\label{fig:ornek}
+\end{figure*}
 
-\subsection{Tam model ve uzmanlar}
-Tam model 3440 örneğin tamamıyla, her uzman ise yalnızca kendi konusunun örnekleriyle eğitildi. Eğitimde,
-modelin tüm ağırlıkları yerine katmanlara eklenen küçük matrisleri güncelleyen düşük ranklı uyarlama (low-rank
-adaptation, LoRA)~\cite{lora} kullanıldı. Ayarlar beş eğitimde de aynıdır: rank 16, $\alpha=32$, öğrenme hızı
-$10^{-4}$, her 16 örnekte bir güncelleme ve veri üzerinden iki geçiş. Her zaman eğitimin son kaydını kullandık.
-Uzmanları test ederken her soruyu kendi konusunun uzmanına yönlendirdik.
+\subsection{İlk eğitim verisi}\label{sec:ilkveri}
+ÖSYM cevap anahtarlarını yayımlar, ancak çözümleri yayımlamaz. Bu nedenle çözümleri daha büyük bir modele,
+Qwen3.5-9B'ye yazdırdık. 50 soruluk bir ön denemede 9B modelin çözümlerinin \%82'si, eğiteceğimiz 4B modelin
+çözümlerinin ise \%69'u doğru şıkka ulaşmıştı.
 
-\subsection{Uzmanların OPD ile birleştirilmesi}
-Öğrenci, uzmanlar gibi temel modelden başlar. Eğitim turlar halinde ilerler. Her turda:
+9B model her eğitim sorusunu dört kez çözdü. Hiçbir denemede doğru çözemediği 154 soruyu daha yüksek bir uzunluk
+sınırıyla yeniden çözdürdük. Doğru şıkka ulaşan çözümlerden cevabı istenen biçimde yazan ve yabancı alfabeden harf
+içermeyenleri aldık. 24576 token'dan uzun çözümler eğitimde ekran kartının belleğine sığmadığı için dışarıda kaldı.
+Sonuçta 2153 soruda en az bir uygun çözüm bulundu.
+
+Bir sorudan kaç çözüm alınacağını önce 9B modelin başarısına göre belirledik. Dört denemede de doğru çözdüğü
+sorulardan en kısa çözümü, diğerlerinden en fazla iki çözümü aldık. Böylece \nEski{} SFT örneği oluştu. Her örnek, bir
+sorunun girdisi ile o soruya yazılmış doğru bir çözümden oluşur (Şekil~\ref{fig:ornek}d).
+
+\subsection{Karşılaştırılan modeller}
+Temel model, hiç eğitmediğimiz Qwen3.5-4B'dir. Onu şu modellerle karşılaştırdık:
+\begin{itemize}
+\item \textbf{Tam model:} Bütün konuların SFT örnekleriyle eğitilen tek model.
+\item \textbf{Uzmanlar:} Her biri yalnızca kendi konusunun örnekleriyle eğitilen dört ayrı model. Testte her soru kendi
+konusunun uzmanına sorulur.
+\item \textbf{OPD (4 uzman):} Dört uzmanın tek modelde birleştirilmiş hali.
+\item \textbf{OPD (tek öğretmen):} Kontrol deneyi. Aynı OPD eğitiminde dört uzmanın yerini tam model alır.
+\end{itemize}
+
+\subsection{Uzmanların OPD ile birleştirilmesi}\label{sec:opd}
+Öğrenci, uzmanlar gibi temel modelden başlar. Eğitim turlar halinde ilerler ve her turda üç adım vardır:
 \begin{enumerate}
-\item Öğrenci yaklaşık 272 soruya kendi cevabını üretir.
-\item Sorunun konusuna ait uzman, bu cevabın her token'ı için olasılık
-dağılımını hesaplar.
-\item Öğrenci, uzmanın dağılımına yaklaşacak biçimde güncellenir.
+\item Öğrenci bir grup soruyu kendisi çözer.
+\item Sorunun konusuna ait uzman bu cevabı baştan sona okur. Her adımda şu soruya yanıt verir: ``Buraya kadar yazılanı
+görseydim, sıradaki token için ne düşünürdüm?'' Yanıtı, bütün olası token'lar üzerinde bir olasılık dağılımıdır.
+\item Öğrencinin ağırlıkları, kendi dağılımı uzmanınkine yaklaşacak biçimde güncellenir.
 \end{enumerate}
-İki dağılım arasındaki uzaklığı ters Kullback-Leibler (KL) ıraksaması ile ölçeriz:
+
+İki dağılım arasındaki uzaklığı Kullback-Leibler (KL) ıraksaması ile ölçtük. KL değeri, iki dağılım aynıysa sıfırdır ve
+dağılımlar uzaklaştıkça büyür. Öğrenci şu kaybı en aza indirir:
 \begin{equation}
 \mathcal{L}=\frac{1}{N}\sum_{x}\sum_{t=1}^{|y_x|}
 \mathrm{KL}\big(p_\theta(\cdot\,|\,x,y_{<t})\,\big\|\,p_{k(x)}(\cdot\,|\,x,y_{<t})\big)
 \label{eq:opd}
 \end{equation}
-Burada $x$ soru, $y_x$ öğrencinin kendi ürettiği cevap, $p_\theta$ öğrenci, $p_{k(x)}$ sorunun konusuna ait
-uzman, $N$ ise gruptaki toplam token sayısıdır. KL her konumda bütün kelime dağarcığı üzerinden hesaplanır. Kayıpta
-doğru şık bilgisi yoktur. Öğrenci yalnızca uzmanı taklit eder.
+Burada $x$ soru, $y_x$ öğrencinin bu soruya yazdığı cevap, $p_\theta$ öğrenci, $p_{k(x)}$ sorunun konusuna ait uzman, $N$
+ise gruptaki toplam token sayısıdır. Öğrencinin dağılımı ilk sırada olduğu için bu biçime ters KL denir. Kayıpta doğru
+şık bilgisi yoktur, öğrenci yalnızca öğretmenini taklit eder.
 
-Öğrenci 2153 sorunun her birini bir kez görür. Bu, sekiz tur ve 135 güncelleme eder. LoRA rankı, $\alpha$, öğrenme
-hızı ve grup büyüklüğü SFT ile aynıdır. Üretilen cevaplar en fazla 16384 token uzunluğundadır.
+Öğrenci her turda 272 soruya, son turda ise kalan 249 soruya cevap yazar. Bu cevaplar 16'şarlı gruplara ayrılır ve her gruptan sonra ağırlıklar bir kez
+güncellenir. Böylece 272 soruluk bir turda 17 güncelleme yapılır. Sonraki turun cevaplarını güncellenmiş öğrenci yazar. 2153
+sorunun her biri bir kez kullanılınca eğitim sekiz turda ve 135 güncellemede tamamlanır.
 
-\subsection{Kontrol deneyi: tek öğretmenli OPD}
-OPD modeli tam modelden iki bakımdan ayrılır: konu uzmanlarından öğrenir ve OPD ile eğitilir. Bu iki etkiyi
-ayırmak için aynı eğitimi, dört konuda da öğretmen olarak tam modeli kullanarak tekrarladık. Sorular, sıraları ve
-bütün ayarlar aynı kaldı.
+Kontrol deneyinde soruları, sıralarını ve bütün ayarları aynı tuttuk, yalnızca öğretmeni değiştirdik. Böylece OPD'nin
+etkisini uzmanların etkisinden ayırmayı amaçladık.
+
+\subsection{Eğitim ayarları}
+Modelin bütün ağırlıklarını güncellemek yerine katmanlara eklenen küçük matrisleri eğiten düşük ranklı uyarlamayı
+(low-rank adaptation, LoRA)~\cite{lora} kullandık. LoRA'yı yalnızca dil modelinin dikkat (attention) ve ileri beslemeli (MLP) katmanlarına
+ekledik,
+görüntü kodlayıcısını dondurduk. Eğitilen parametreler toplamın \%0,67'sidir. SFT'de kayıp yalnızca çözüm kısmında
+hesaplanır.
+
+Tablo~\ref{tab:ayarlar} ayarları özetler. Epoch veri üzerinden kaç kez geçildiğini, batch size kaç örnekte bir
+güncelleme yapıldığını gösterir. Bu değerleri dersin aynı modelle yapılan önceki ödevinden aldık ve ayrıca
+hiperparametre araması yapmadık. Bütün eğitimlerde son kaydı kullandık.
+
+\begin{table}[t]
+\centering
+\caption{Eğitim ayarları}
+\label{tab:ayarlar}
+\resizebox{\columnwidth}{!}{\input{tables/ayarlar}}\\[3pt]
+\parbox{\columnwidth}{\footnotesize Eğitim verisi ve güncelleme sayıları Bölüm~\ref{sec:yeniveri}'deki yeni veriye aittir. İlk
+veride tam model 2495 çözüm ve 312 güncellemeyle eğitildi. Diğer ayarlar aynıydı.}
+\end{table}
 
 \subsection{Değerlendirme}\label{sec:eval}
-Modele her soruda görüntü ve metin birlikte verilir. Model önce düşünür, sonra şıkkını belirli bir biçimde yazar.
-Üretim vLLM~\cite{vllm} ile, model kartının önerdiği ayarlarla (sıcaklık 1,0, top-p 0,95, top-k 20) ve en fazla
-32768 token ile yapıldı. Bu sınırda biten ya da şık belirtmeyen çıktılar yanlış sayılır.
+Cevapları vLLM~\cite{vllm} kütüphanesiyle ürettik. Örnekleme ayarlarını model kartından aldık (sıcaklık 1,0, top-p 0,95, top-k 20,
+varlık cezası (presence penalty) 1,5). Bir cevap en fazla 32768 token olabilir. Bu sınırda kesilen ya da şık belirtmeyen çıktıları
+cevapsız, dolayısıyla yanlış saydık.
 
-Örnekleme rastgele olduğu için tek cevap gürültülü bir ölçüm verir. Bu yüzden her soruya dört cevap aldık. Ana
-ölçütümüz \emph{doğruluk}, yani 2000 cevabın doğru olanlarının oranıdır. Bu ölçüt, modelin tek denemedeki beklenen
-başarısını gösterir ve cevapları birleştirmez. Ek olarak dört cevabın çoğunluk oyunu ve bu oyla hesaplanan
-ÖSYM netini (doğru $-$ yanlış/4, seçmeli sorular hariç 480 soru) veriyoruz.
-
-Modelleri soru bazında eşleştirerek karşılaştırdık. Farkların ortalamasını, \%95 güven aralığını ve normal
-yaklaşımla $p$ değerini hesapladık. OPD için ana ölçütü ve karşılaştırılacak modeli, sonuçları görmeden belirledik.
-Bütün deneyler 24~GB bellekli tek bir RTX 4090 üzerinde yapıldı.
+Ölçütümüz doğruluktur, yani doğru cevapların bütün cevaplara oranıdır. İlk ölçümde her soruya bir, sonraki ölçümlerde
+dört cevap aldık. Dört cevabı oylamayla birleştirmedik, her birini ayrı saydık. Modelleri aynı sorular üzerinde
+eşleştirerek karşılaştırdık. Farklar için \%95 güven aralığını ve normal yaklaşımla iki yönlü $p$ değerini hesapladık.
+Aralığı sıfırı içermeyen farklara anlamlı diyoruz. OPD deneylerinde ölçütü ve ana karşılaştırmayı sonuçları görmeden
+belirledik.

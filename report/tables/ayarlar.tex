@@ -1,0 +1,22 @@
+\begin{tabular}{lccc}
+\toprule
+ & Tam model & Uzmanlar & OPD \\
+\midrule
+Başlangıç modeli & \multicolumn{3}{c}{Qwen3.5-4B} \\
+Eğitim verisi & 3440 çözüm & 687--1037 çözüm & 2153 soru \\
+Öğretmen & -- & -- & 4 uzman / tam model \\
+Kayıp & çapraz entropi & çapraz entropi & ters KL \\
+Epoch & 2 & 2 & 1 \\
+Batch size & 16 & 16 & 16 \\
+Güncelleme sayısı & 430 & 86--130 & 135 \\
+Öğrenme hızı & $10^{-4}$ & $10^{-4}$ & $10^{-4}$ \\
+Isınma & \multicolumn{3}{c}{10 güncelleme, ardından kosinüs azalma} \\
+Optimizasyon & \multicolumn{3}{c}{AdamW, gradyan kırpma 1,0} \\
+LoRA rank / $\alpha$ & 16 / 32 & 16 / 32 & 16 / 32 \\
+LoRA dropout & 0,05 & 0,05 & 0 \\
+En uzun cevap & 24576 token & 24576 token & 16384 token \\
+\midrule
+Ekran kartı & \multicolumn{3}{c}{NVIDIA RTX 4090, 24 GB} \\
+İşletim sistemi & \multicolumn{3}{c}{Ubuntu 24.04} \\
+\bottomrule
+\end{tabular}
