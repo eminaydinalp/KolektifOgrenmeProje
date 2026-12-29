@@ -1,39 +1,40 @@
-Büyük dil modelleri birçok alanda soru çözebiliyor, ancak en başarılı modeller tek bir ekran kartına sığmayacak kadar
-büyüktür. Bu nedenle küçük modelleri belirli bir göreve uyarlamak pratik açıdan önemlidir. Bunun yaygın yolu, modeli
-örnek çözümlerle eğitmektir. Bu işleme denetimli ince ayar (supervised fine-tuning, SFT) denir.
+Büyük dil modelleri birçok alanda soru çözebilmektedir. Ancak en başarılı modeller tek bir ekran kartına sığmayacak
+kadar büyük olduğundan, küçük modellerin belirli bir göreve uyarlanması pratik açıdan önem taşımaktadır. Bunun yaygın
+yollarından biri, modelin örnek çözümlerle eğitildiği denetimli ince ayardır (supervised fine-tuning, SFT).
 
-Eğitim verisi birden çok dersin sorularını içeriyorsa iki seçenek vardır. Birincisi, bütün veriyle tek bir model eğitmektir.
-İkincisi, veriyi derslere bölüp her ders için ayrı bir uzman model eğitmektir. Uzmanlar kendi derslerine odaklanır,
-ancak kullanım sırasında birden çok modeli saklamak ve her soruyu doğru uzmana yönlendirmek gerekir. Uzmanların
-bilgisi tek bir modelde toplanabilirse bu yük ortadan kalkar.
+Eğitim verisi birden çok dersin sorularını içerdiğinde iki seçenek ortaya çıkar. Birinci seçenekte bütün veriyle tek bir
+model eğitilir. İkinci seçenekte ise veri derslere bölünür ve her ders için ayrı bir uzman model eğitilir. Uzmanlar kendi
+derslerine odaklanabilir, buna karşılık kullanım sırasında birden çok modelin saklanması ve her sorunun doğru uzmana
+yönlendirilmesi gerekir. Uzmanların bilgisi tek bir modelde toplanabilirse bu yük ortadan kalkar.
 
-Bu çalışmada uzmanları on-policy distillation (OPD) yöntemiyle birleştirdik. Bilgi damıtma (knowledge distillation),
-öğrenci adı verilen bir modelin, öğretmen adı verilen başka bir modelin olasılık tahminlerini taklit ederek
-öğrenmesidir~\cite{hinton}. OPD'de öğrenci, hazır metinler yerine kendi yazdığı cevaplar üzerinde eğitilir. Öğretmen
-bu cevabın her adımında sıradaki kelime parçası (token) için kendi olasılıklarını verir ve öğrenci bu olasılıklara
-yaklaşır~\cite{gkd,minillm,tml}. Böylece öğrenci, kullanım sırasında gerçekten karşılaşacağı durumlarda düzeltilmiş
-olur.
+Bu çalışmada uzmanlar, bir bilgi damıtma (knowledge distillation) yöntemi olan on-policy distillation (OPD) ile
+birleştirilmiştir. Bilgi damıtmada öğrenci adı verilen bir model, öğretmen adı verilen başka bir modelin olasılık
+tahminlerini taklit ederek öğrenir~\cite{hinton}. OPD'de öğrenci, hazır metinler yerine kendi yazdığı cevaplar üzerinde
+eğitilir. Öğretmen bu cevabın her adımında sıradaki kelime parçası (token) için kendi olasılıklarını verir ve öğrenci bu
+olasılıklara yaklaştırılır~\cite{gkd,minillm,tml}. Böylece öğrenci, kullanım sırasında gerçekten karşılaşacağı durumlar
+üzerinde düzeltilmiş olur.
 
-Birden çok uzmanı OPD ile birleştirme fikri 2026'da yoğun biçimde çalışıldı. MOPD~\cite{mopd}, pekiştirmeli öğrenmeyle
-eğitilen uzmanları tek modelde birleştirdi ve bütün alanlarda birlikte eğitilen modeli geçti (normalize skor 0,937 ve
-0,882). Uni-MOPD~\cite{unimopd} benzer bir sonucu görsel-dil modellerinde gösterdi. VISTA~\cite{vista} çalışmasında,
-bütün veriyle eğitilmiş tek bir öğretmen alan uzmanlarından daha az fayda sağladı. Bazı sonuçlar ise ters yöndedir.
-He vd.~\cite{mtsdpo}, 4 milyar parametreli bir modelde soruları alanına göre öğretmene yönlendirmenin tek modelin
-gerisinde kaldığını bildirdi. Xie vd.~\cite{xie} ise iyi ayarlanmış SFT'nin çok öğretmenli OPD ile neredeyse aynı
-doğruluğa çok daha ucuza ulaştığını gösterdi. Dolayısıyla uzmanlara bölmenin ne zaman işe yaradığı hâlâ açık bir
-sorudur.
+Birden çok uzmanın OPD ile birleştirilmesi 2026 yılında yoğun biçimde çalışılmıştır. MOPD~\cite{mopd} çalışmasında
+pekiştirmeli öğrenmeyle eğitilen uzmanlar tek modelde birleştirilmiş ve bu model, bütün alanlarda birlikte eğitilen
+modeli geçmiştir (normalize skor sırasıyla 0,937 ve 0,882). Uni-MOPD~\cite{unimopd} benzer bir sonucu görsel-dil
+modellerinde göstermiş, VISTA'da~\cite{vista} ise bütün veriyle eğitilmiş tek bir öğretmen alan uzmanlarından daha az
+fayda sağlamıştır. Öte yandan ters yönde bulgular da vardır. He vd.~\cite{mtsdpo}, 4 milyar parametreli bir modelde
+soruları alanına göre öğretmene yönlendirmenin tek modelin gerisinde kaldığını bildirmiş, Xie vd.~\cite{xie} iyi
+ayarlanmış SFT'nin çok öğretmenli OPD ile neredeyse aynı doğruluğa çok daha düşük maliyetle ulaştığını göstermiştir.
+Dolayısıyla uzmanlara bölmenin hangi koşullarda yararlı olduğu hâlâ açık bir sorudur.
 
-Biz bu soruyu Türkçe bir sınavda inceledik. Üniversiteye girişin ilk aşaması olan Temel Yeterlilik Testi (TYT) Türkçe,
-Sosyal Bilimler, Temel Matematik ve Fen Bilimleri testlerinden oluşur. Bu yapı, veriyi derslere bölmek için doğal bir
-ölçüt verir. Sorular küçük modeller için zordur, çünkü dil Türkçedir ve birçok soru grafik, şekil ya da tablo içerir.
-Türkçe için lise müfredatına~\cite{turkishmmlu} ve üniversite sınavına~\cite{yksbench} dayanan ölçüt kümeleri de
-hazırlanmıştır. Bunlardan YKSBench'te en başarılı model bile soruların yalnızca \%39'unu doğru yanıtlamıştır.
+Bu çalışma, söz konusu soruyu Türkçe bir sınav üzerinde ele almaktadır. Üniversiteye girişin ilk aşaması olan Temel
+Yeterlilik Testi (TYT) Türkçe, Sosyal Bilimler, Temel Matematik ve Fen Bilimleri testlerinden oluşur ve bu yapısıyla
+veriyi derslere bölmek için doğal bir ölçüt sunar. Soruların Türkçe olması ve birçoğunun grafik, şekil ya da tablo
+içermesi, sınavı küçük modeller için zorlaştırmaktadır. Türkçe için lise müfredatına~\cite{turkishmmlu} ve üniversite
+sınavına~\cite{yksbench} dayanan ölçüt kümeleri de hazırlanmıştır. Bunlardan YKSBench'te en başarılı model bile soruların
+yalnızca \%39'unu doğru yanıtlayabilmiştir.
 
-Çalışmada Qwen3.5-4B~\cite{qwen35} modelini \mbox{2006--2022} yıllarının sınav sorularıyla eğittik ve 2023--2026
-TYT'nin 500 sorusunda ölçtük. Şu iki soruya yanıt aradık:
+Çalışmada Qwen3.5-4B~\cite{qwen35} modeli \mbox{2006--2022} yıllarının sınav sorularıyla eğitilmiş ve 2023--2026 TYT'nin
+500 sorusu üzerinde değerlendirilmiştir. Bu kapsamda iki araştırma sorusuna yanıt aranmıştır:
 \begin{enumerate}
 \item Ders uzmanlarının OPD ile birleştirilmesi, aynı verinin tamamıyla eğitilen tek modelden daha başarılı mıdır?
 \item Bir kazanç varsa kaynağı uzmanlar mıdır, yoksa OPD adımının kendisi midir?
 \end{enumerate}
-Şekil~\ref{fig:pipeline} deney düzenini özetler. İlk SFT denememiz test başarısını artırmadı ve sonraki adımları bu
-sonuç belirledi. Bu yüzden Bölüm~\ref{sec:bulgular}'te sonuçları deneyleri yaptığımız sırayla veriyoruz.
+Deney düzeni Şekil~\ref{fig:pipeline}'de özetlenmiştir. İlk SFT denemesinin test başarısını artırmaması sonraki adımları
+belirlediğinden, Bölüm~\ref{sec:bulgular}'te sonuçlar deneylerin yapıldığı sırayla sunulmaktadır.

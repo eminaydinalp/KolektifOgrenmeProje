@@ -1,29 +1,31 @@
 \subsection{SFT sonuçları}\label{sec:sft}
-İlk eğitim verisiyle bir tam model ve dört uzman eğittik ve test kümesinde her soruya bir cevap aldık. Temel model
-\%\ilkBase{}, tam model \%\ilkTam{}, uzmanlar \%\ilkUzman{} doğruluk elde etti. Eğitim beklenen artışı sağlamadı.
+İlk eğitim verisiyle bir tam model ve dört uzman eğitilmiş, test kümesinde her soruya bir cevap alınmıştır. Temel model
+\%\ilkBase{}, tam model \%\ilkTam{}, uzmanlar ise \%\ilkUzman{} doğruluk elde etmiş, dolayısıyla eğitimden beklenen artış
+sağlanamamıştır.
 
-Nedenini anlamak için temel modelin eğitim sorularındaki başarısına baktık. Önceki ödevde 4B model, SFT verisindeki
-soruların \nBilinen{}'ünü dörder kez çözmüştü. Bunların \nKolay{}'unu (\%\pKolay{}) dört denemede de doğru çözdüğünü
-gördük. İlk verinin önemli bir kısmı, modelin zaten çözebildiği sorulardan oluşuyordu.
+Bu sonucun nedenini anlamak için temel modelin eğitim sorularındaki başarısı incelenmiştir. SFT verisindeki soruların
+\nBilinen{}'ü önceki ödevde 4B modele dörder kez çözdürülmüştü. Modelin bu soruların \nKolay{}'unu (\%\pKolay{}) dört
+denemede de doğru çözdüğü, yani ilk verinin önemli bir kısmının modelin zaten çözebildiği sorulardan oluştuğu
+görülmüştür.
 
-Bunun üzerine çözüm sayısını 9B modelin değil, eğittiğimiz 4B modelin başarısına göre belirledik. 4B modelin dört
-denemede de doğru çözdüğü sorulardan yine tek çözüm aldık. En az bir kez yanıldığı sorulardan ise 9B modelin uygun
-çözümlerinin hepsini aldık. 4B modelle denenmemiş olan ÖSS sorularında ilk kuralı koruduk. Kullanılan soru sayısı 2153
-olarak kaldı, örnek sayısı \nEski{}'ten \nYeni{}'a çıktı. Artış, temel modelin zorlandığı sorulardan geldi. Bu soruların
-örnek sayısı \nZorEski{}'ten \nZorYeni{}'ya yükseldi.
+Bunun üzerine bir sorudan alınacak çözüm sayısı, 9B model yerine eğitilen 4B modelin başarısına göre belirlenmiştir. 4B
+modelin dört denemede de doğru çözdüğü sorulardan yine tek çözüm, en az bir kez yanıldığı sorulardan ise 9B modelin uygun
+çözümlerinin tamamı alınmıştır. 4B modelle denenmemiş olan ÖSS sorularında ilk kural korunmuştur. Kullanılan soru sayısı
+2153 olarak kalırken örnek sayısı \nEski{}'ten \nYeni{}'a çıkmıştır. Bu artış, temel modelin
+zorlandığı sorulardan kaynaklanmaktadır. Bu soruların örnek sayısı \nZorEski{}'ten \nZorYeni{}'ya yükselmiştir.
 
-Aynı aşamada ölçümü de değiştirdik ve her soruya dört cevap almaya başladık. Cevaplar rastgele örneklendiği için bir
-model aynı soruyu bir denemede doğru, başka bir denemede yanlış çözebilir. Bu yüzden tek cevaplı ölçüm gürültülüdür.
-Örneğin temel model testte tek cevapla \%\ilkBase{}, dört cevapla \%\accBase{} doğruluk aldı. Dört cevap almak modelin
-başarısını artırmaz, yalnızca ölçümü daha kararlı hale getirir.
+Aynı aşamada ölçüm yöntemi de değiştirilmiş ve her soruya dört cevap alınmaya başlanmıştır. Cevaplar rastgele
+örneklendiğinden bir model aynı soruyu bir denemede doğru, başka bir denemede yanlış çözebilmekte, bu da tek cevaplı
+ölçümü gürültülü kılmaktadır. Nitekim temel modelin test doğruluğu tek cevapla \%\ilkBase{}, dört cevapla \%\accBase{}
+olarak ölçülmüştür. Dört cevap almak modelin başarısını artırmaz, yalnızca ölçümü daha kararlı hale getirir.
 
-Hangi veriyle devam edeceğimize test kümesine bakmadan, doğrulama sorularında karar verdik (Tablo~\ref{tab:deneme}). İki
-veriyle eğitilen model de temel modeli geçti. Aralarındaki fark ise \mbox{\dValYeniVsIlk{} $\pm$ \dciValYeniVsIlk{}}
-puandır ve anlamlı değildir. Yeni veride cevapsız kalan çıktılar daha az olduğu için (\valNoneIlk{} yerine
-\valNoneTam{}) onunla devam ettik. İlk verinin de doğrulamada temel modeli geçmesi
-(\mbox{\dValIlkVsBase{} $\pm$ \dciValIlkVsBase{}} puan), ilk testte artış görülmemesinde tek cevaplı ölçümün de payı
-olabileceğini düşündürüyor. İlk modeli testte dört cevapla ölçmediğimiz için yeni verinin etkisini yeni ölçümün
-etkisinden ayıramıyoruz.
+Hangi veriyle devam edileceğine, test kümesine bakılmadan doğrulama soruları üzerinde karar verilmiştir
+(Tablo~\ref{tab:deneme}). Her iki veriyle eğitilen model de temel modeli geçmiştir. Aralarındaki
+\mbox{\dValYeniVsIlk{} $\pm$ \dciValYeniVsIlk{}} puanlık fark ise anlamlı değildir. Yeni veride cevapsız kalan çıktıların
+sayısı daha az olduğundan (\valNoneIlk{} yerine \valNoneTam{}) çalışmaya bu veriyle devam edilmiştir. İlk verinin de
+doğrulamada temel modeli geçmesi (\mbox{\dValIlkVsBase{} $\pm$ \dciValIlkVsBase{}} puan), ilk testte artış
+görülmemesinde tek cevaplı ölçümün de payı olabileceğini düşündürmektedir. İlk model testte dört cevapla ölçülmediği için
+yeni verinin etkisi ile yeni ölçümün etkisi birbirinden ayrılamamaktadır.
 
 \begin{table}[t]
 \centering
@@ -31,7 +33,7 @@ etkisinden ayıramıyoruz.
 \label{tab:deneme}
 \resizebox{0.95\columnwidth}{!}{\input{tables/deneme}}\\[3pt]
 \parbox{\columnwidth}{\footnotesize Sütun başlıkları soru ve soru başına cevap sayısını verir. Cevapsız: 472 doğrulama cevabı
-içinde. Çizgi (--): bu ölçüm yapılmadı.}
+içinde. Çizgi (--): bu ölçüm yapılmamıştır.}
 \end{table}
 
 \begin{figure}[t]
@@ -51,15 +53,16 @@ sorular üzerinde eşleştirilmiş farklar Tablo~\ref{tab:farklar}'tedir.}
 soruda daha az doğru cevap verdiğini gösterir.}
 \end{table}
 
-Şekil~\ref{fig:hepsi} bütün modellerin test doğruluğunu, Tablo~\ref{tab:farklar} aralarındaki farkları verir. Yeni
-veriyle eğitilen tam model \%\accTam{} doğrulukla temel modeli \uTamVsBase{} puan geçti ($p\pTamVsBase$). Uzmanlar
-\%\accUzman{} ile benzer bir artış sağladı (\dUzmanVsBase{} puan, $p=\pUzmanVsBase$). Tam model ile uzmanlar arasında
-anlamlı bir fark yoktur ($p=\pUzmanVsTam$). Veriyi derslere bölmek tek başına bir kazanç getirmedi.
+Bütün modellerin test doğruluğu Şekil~\ref{fig:hepsi}'te, aralarındaki farklar Tablo~\ref{tab:farklar}'te verilmiştir.
+Yeni veriyle eğitilen tam model, \%\accTam{} doğrulukla temel modeli \uTamVsBase{} puan geçmiştir ($p\pTamVsBase$).
+Uzmanlar da \%\accUzman{} doğrulukla benzer bir artış sağlamıştır (\dUzmanVsBase{} puan, $p=\pUzmanVsBase$). Tam model ile
+uzmanlar arasında anlamlı bir fark bulunmaması ($p=\pUzmanVsTam$), veriyi derslere bölmenin tek başına belirgin bir
+kazanç getirmediğine işaret etmektedir.
 
-Tablo~\ref{tab:topics} doğruluğu derslere ayırır. SFT en çok Sosyal'de (\dTamVsBaseSosyal{} puan) ve Türkçe'de
-(\dTamVsBaseTurkce{} puan) kazandırdı. Hiçbir uzman kendi dersinde tam modeli anlamlı biçimde geçemedi. Fen uzmanı tam
-modelin \ensuremath{3{,}8} puan gerisinde kaldı ($p=\pUzmanVsTamFen$). Fen, en az eğitim örneği bulunan ve temel modelin
-zaten en başarılı olduğu derstir.
+Tablo~\ref{tab:topics} doğruluğun derslere göre dağılımını vermektedir. SFT'nin en çok Sosyal'de (\dTamVsBaseSosyal{} puan)
+ve Türkçe'de (\dTamVsBaseTurkce{} puan) kazandırdığı görülmektedir. Hiçbir uzman kendi dersinde tam modeli anlamlı biçimde
+geçememiş, Fen uzmanı ise tam modelin \ensuremath{3{,}8} puan gerisinde kalmıştır ($p=\pUzmanVsTamFen$). Fen, hem en az
+eğitim örneği bulunan hem de temel modelin zaten en başarılı olduğu derstir.
 
 \begin{table}[t]
 \centering
@@ -70,14 +73,14 @@ zaten en başarılı olduğu derstir.
 \end{table}
 
 \subsection{OPD sonuçları}
-Dört uzmanın birleştirildiği OPD modeli \%\accOpd{} doğruluk elde etti. Bu sonuç temel modele göre \uOpdVsBase{}
-puan ($p\pOpdVsBase$), tam modele göre \uOpdVsTam{} puan ($p=\pOpdVsTam$) daha yüksektir. Tam modele göre fark anlamlılık
-sınırındadır. İki modelin cevapsız sayısı aynıdır (2000 cevapta \noneTam{}). Azalan, yanlış cevapların oranıdır
-(\%\wrongTam{}'den \%\wrongOpd{}'a). Artış, modelin daha çok soruyu yanıtlamasından kaynaklanmıyor.
+Dört uzmanın birleştirildiği OPD modeli \%\accOpd{} doğruluk elde etmiştir. Bu değer temel modelden \uOpdVsBase{} puan
+($p\pOpdVsBase$), tam modelden ise \uOpdVsTam{} puan ($p=\pOpdVsTam$) daha yüksektir. Tam modele göre fark anlamlılık
+sınırındadır. İki modelin cevapsız sayısı aynı olduğundan (2000 cevapta \noneTam{}) bu artış, daha çok sorunun
+yanıtlanmasından değil, yanlış cevap oranının \%\wrongTam{}'den \%\wrongOpd{}'a inmesinden kaynaklanmaktadır.
 
-Şekil~\ref{fig:kl}, 40 doğrulama sorusunda öğrencinin öğretmenine ne kadar yaklaştığını gösterir. KL değeri uzmanlı
-OPD'de \klOpdStart{}'dan \klOpdEnd{}'e düştü ve düşüşün çoğu ilk dört turda gerçekleşti. Öğrenci ile uzmanın en olası
-gördüğü token başlangıçta konumların \%\topStart{}'ünde, eğitim sonunda \%\topEnd{}'unda aynıydı.
+Şekil~\ref{fig:kl}, öğrencinin öğretmenine ne kadar yaklaştığını 40 doğrulama sorusu üzerinde göstermektedir. Uzmanlı
+OPD'de KL değeri \klOpdStart{}'dan \klOpdEnd{}'e düşmüş, düşüşün çoğu ilk dört turda gerçekleşmiştir. Öğrenci ile uzmanın
+en olası gördüğü token'ın aynı olduğu konumların oranı da \%\topStart{}'ten \%\topEnd{}'a yükselmiştir.
 
 \begin{figure}[t]
 \centering
@@ -87,18 +90,19 @@ gördüğü token başlangıçta konumların \%\topStart{}'ünde, eğitim sonund
 \label{fig:kl}
 \end{figure}
 
-OPD modeli tam modelden iki bakımdan ayrılır. Hem ders uzmanlarından öğrenir hem de OPD ile eğitilir. Kontrol deneyi bu
-iki etkiyi ayırır. Yalnızca tam modelden öğrenen OPD modeli \%\accTek{} doğruluk elde etti. Dört uzmanlı OPD ile
-arasındaki fark \mbox{\dOpdVsTek{} $\pm$ \dciOpdVsTek{}} puandır ($p=\pOpdVsTek$). Tek öğretmenli OPD ayrıca kendi
-öğretmeni olan tam modeli \uTekVsTam{} puan geçti ($p=\pTekVsTam$). Kazanç uzmanlar olmadan da ortaya çıktığı için
-uzmanların ek bir katkısını görmedik. Derslere bakıldığında uzmanlı OPD Türkçe ve Sosyal'de ikişer puan önde,
-Matematik'te \ensuremath{3{,}3} puan geridedir. Bu farkların hiçbiri anlamlı değildir (en düşük $p$ değeri Matematik'te,
-$p=\pOpdVsTekMatematik$).
+OPD modeli, hem ders uzmanlarından öğrenmesi hem de OPD ile eğitilmesi bakımından tam modelden ayrılmaktadır. Kontrol
+deneyi bu iki etkinin ayrılmasını sağlamıştır. Yalnızca tam modelden öğrenen OPD modeli \%\accTek{} doğruluk elde etmiş,
+dört uzmanlı OPD ile arasındaki fark \mbox{\dOpdVsTek{} $\pm$ \dciOpdVsTek{}} puanda kalmıştır ($p=\pOpdVsTek$). Bu model,
+kendi öğretmeni olan tam modeli de \uTekVsTam{} puan geçmiştir ($p=\pTekVsTam$). Kazanç uzmanlar olmadan da ortaya
+çıktığından, uzmanların ek bir katkısı gözlenmemiştir. Dersler ayrı ayrı incelendiğinde uzmanlı OPD Türkçe ve Sosyal'de
+ikişer puan önde, Matematik'te \ensuremath{3{,}3} puan geridedir. Ancak bu farkların hiçbiri anlamlı değildir (en düşük $p$
+değeri Matematik'te, $p=\pOpdVsTekMatematik$).
 
-Şekil~\ref{fig:sure} eğitim sürelerini karşılaştırır. Tam modelin eğitimi \sTam{}, dört uzmanın eğitimi toplam
-\sUzman{} sürdü. OPD adımı, öğrencinin cevap yazma süresi dahil, uzmanlarla \sOpd{} ve tek öğretmenle \sTek{} aldı. Önce
-öğretmenlerin eğitilmesi gerektiği için toplam süre \sOpdSum{} ve \sTekSum{} oldu. OPD, tam modele göre yaklaşık
-iki puanlık kazancı yaklaşık iki katı eğitim süresiyle sağladı. 9B modelin çözümleri yazması bu sürelere dahil değildir.
+Eğitim süreleri Şekil~\ref{fig:sure}'da karşılaştırılmıştır. Tam modelin eğitimi \sTam{}, dört uzmanın eğitimi toplam
+\sUzman{} sürmüştür. Öğrencinin cevap yazma süresini de içeren OPD adımı, uzmanlarla \sOpd{}, tek öğretmenle \sTek{}
+almıştır. Öğretmenlerin önceden eğitilmesi gerektiğinden toplam süre sırasıyla \sOpdSum{} ve \sTekSum{} olmuştur.
+Dolayısıyla OPD, tam modele göre yaklaşık iki puanlık kazancı yaklaşık iki katı eğitim süresiyle sağlamıştır. 9B modelin
+çözümleri yazması için geçen süre bu değerlere dahil değildir.
 
 \begin{figure}[t]
 \centering

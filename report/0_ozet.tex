@@ -1,10 +1,9 @@
-Birden çok dersin sorularını içeren bir veri kümesiyle tek bir model mi eğitilmeli, yoksa her ders için ayrı bir uzman
-model eğitilip bu uzmanlar mı birleştirilmeli? Bu soruyu Qwen3.5-4B modeli ve üniversite giriş sınavı soruları üzerinde
-inceledik. Eğitim verisini, daha büyük bir model olan Qwen3.5-9B'nin yazdığı doğru çözümlerden oluşturduk. Aynı veriyle
-bir tam model ile Türkçe, Sosyal, Matematik ve Fen dersleri için birer uzman eğittik. İlk denemede eğitim, test
-başarısını artırmadı. Bunun üzerine eğitim verisinde temel modelin zorlandığı sorulara ağırlık verdik ve testte her
-soruya dört cevap almaya başladık. Bu düzenle 2023--2026 TYT'nin 500 sorusunda temel model \%\accBase{}, tam model
-\%\accTam{}, uzmanlar ise \%\accUzman{} doğruluk elde etti. Uzmanları on-policy distillation yöntemiyle tek modelde
-birleştirdiğimizde doğruluk \%\accOpd{} oldu. Bu sonuç tam modelden \uOpdVsTam{} puan yüksektir ve fark istatistiksel
-olarak anlamlılık sınırındadır. Öğretmen olarak yalnızca tam modeli kullandığımız kontrol deneyi de \%\accTek{}
-doğruluk verdi. Buna göre kazanç, derslere bölmekten çok on-policy distillation adımından geliyor görünmektedir.
+Bu çalışmada, her ders için ayrı eğitilen uzman modellerin tek modelde birleştirilmesinin, aynı verinin tamamıyla tek bir
+model eğitmeye göre üstünlük sağlayıp sağlamadığı incelenmiştir. Temel model olarak Qwen3.5-4B kullanılmış, eğitim
+verisi üniversite giriş sınavı sorularına daha büyük bir model olan Qwen3.5-9B'nin yazdığı doğru çözümlerden
+oluşturulmuştur. Bu veriyle bütün dersleri kapsayan bir tam model ile Türkçe, Sosyal, Matematik ve Fen dersleri için
+birer uzman eğitilmiş, uzmanlar daha sonra on-policy distillation yöntemiyle birleştirilmiştir. 2023--2026 TYT'nin 500
+sorusunda temel model \%\accBase{}, tam model \%\accTam{}, uzmanlar \%\accUzman{}, birleştirilmiş model ise \%\accOpd{}
+doğruluk elde etmiştir. Birleştirilmiş modelin tam modele göre \uOpdVsTam{} puanlık üstünlüğü istatistiksel anlamlılık
+sınırındadır. Öğretmen olarak yalnızca tam modelin kullanıldığı kontrol deneyinde de \%\accTek{} doğruluğa ulaşılmıştır.
+Bulgular, kazancın derslere bölmekten çok on-policy distillation adımından kaynaklandığına işaret etmektedir.

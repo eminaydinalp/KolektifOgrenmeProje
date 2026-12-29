@@ -1,23 +1,25 @@
-Derslere bölmenin ek fayda sağlamamasının olası bir nedeni, uzmanlarımızın kendi derslerinde tam modelden daha iyi
-öğretmenler olmamasıdır. Bu durumda öğrencinin onlardan fazladan bir şey öğrenmesi de beklenmez. VISTA'da~\cite{vista}
-uzmanlar kendi alanlarında tek öğretmenden iyiydi ve OPD'de de daha çok fayda sağladılar. İki sonuç birlikte, bölmenin
-ancak uzmanlar gerçekten daha iyi olduğunda işe yaradığı görüşüyle uyumludur. Bizim deneyimizde bölmek, her uzmanın
-gördüğü veriyi azalttı. Fen uzmanı yalnızca 687 örnekle eğitildi. Ayrıca okuduğunu anlama gibi beceriler birçok derste
-gerekir ve tam model bunları bütün derslerden öğrenmiş olabilir. Bu açıklamaları ayrıca sınamadık.
+Derslere bölmenin ek fayda sağlamamasının olası bir nedeni, uzmanların kendi derslerinde tam modelden daha iyi öğretmenler
+olmamasıdır. Bu durumda öğrencinin onlardan fazladan bir şey öğrenmesi de beklenmez. VISTA'da~\cite{vista} uzmanlar kendi
+alanlarında tek öğretmenden daha iyidir ve OPD'de de daha çok fayda sağlamıştır. İki sonuç birlikte değerlendirildiğinde,
+bölmenin ancak uzmanlar gerçekten daha iyi olduğunda işe yaradığı görüşüyle uyumludur. Bu çalışmada veriyi bölmek her
+uzmanın gördüğü örnek sayısını azaltmış, örneğin Fen uzmanı yalnızca 687 örnekle eğitilmiştir. Ayrıca okuduğunu anlama
+gibi beceriler birçok derste gerekli olduğundan, tam model bu becerileri bütün derslerden öğrenmiş olabilir. Bu
+açıklamalar ayrıca sınanmamıştır.
 
-Tek öğretmenli OPD'nin kendi öğretmenini geçmesi ilk bakışta şaşırtıcıdır. MiMo-V2-Flash raporunda da öğrenci bazı
-ölçütlerde en iyi öğretmenini geçmiştir~\cite{mimo}. İki olası açıklama görüyoruz. Birincisi, SFT modeli başka bir
-modelin yazdığı metinlerle eğitilir, OPD öğrencisi ise kendi cevapları üzerinde düzeltilir. İkincisi, SFT her adımda tek
-bir doğru token gösterirken OPD öğretmenin bütün olasılık dağılımını aktarır. Deneylerimiz bu açıklamaları birbirinden
-ayırmıyor.
+Tek öğretmenli OPD'nin kendi öğretmenini geçmesi ilk bakışta şaşırtıcıdır. Benzer bir durum MiMo-V2-Flash raporunda da
+görülmekte, öğrenci bazı ölçütlerde en iyi öğretmenini geçmektedir~\cite{mimo}. Bunun iki olası açıklaması vardır.
+Birincisi, SFT modeli başka bir modelin yazdığı metinlerle eğitilirken OPD öğrencisi kendi cevapları üzerinde
+düzeltilmektedir. İkincisi, SFT her adımda tek bir doğru token gösterirken OPD öğretmenin bütün olasılık dağılımını
+aktarmaktadır. Yapılan deneyler bu iki açıklamayı birbirinden ayırmaya yetmemektedir.
 
-Çalışmanın bazı sınırlılıkları vardır. Her modeli bir kez eğittik. Güven aralıkları soru ve cevap değişkenliğini kapsar,
-ancak eğitimin rastgeleliğini kapsamaz. Bu nedenle iki puanın altındaki farklar tekrar deneylerinde değişebilir. OPD'nin
-tam modele üstünlüğü anlamlılık sınırındadır ve birden çok karşılaştırma için düzeltme yapmadık. Doğrulama kümesinde fark
-aynı yöndedir ama anlamlı değildir (\mbox{\dValOpdVsTam{} $\pm$ \dciValOpdVsTam{}} puan). İki OPD modeli arasında fark
-görmememiz de bu modellerin eşit olduğunu kanıtlamaz, çünkü güven aralığı yaklaşık iki puana kadar bir farkı dışlamıyor.
+Çalışmanın bazı sınırlılıkları bulunmaktadır. Her model yalnızca bir kez eğitilmiştir. Güven aralıkları soru ve cevap
+değişkenliğini kapsamakta, ancak eğitimin rastgeleliğini kapsamamaktadır. Bu nedenle iki puanın altındaki farklar tekrar
+deneylerinde değişebilir. OPD'nin tam modele üstünlüğü anlamlılık sınırındadır ve birden çok karşılaştırma için düzeltme
+yapılmamıştır. Doğrulama kümesinde fark aynı yönde olmakla birlikte anlamlı değildir
+(\mbox{\dValOpdVsTam{} $\pm$ \dciValOpdVsTam{}} puan). İki OPD modeli arasında fark gözlenmemesi de bu modellerin eşit
+olduğunu kanıtlamaz, çünkü güven aralığı yaklaşık iki puana kadar bir farkı dışlamamaktadır.
 
-Eğitim verisini değiştirme kararını bir test sonucu başlattı. Yeni veriyi doğrulama kümesiyle seçmiş olsak da bu durum
-SFT kazancını bir miktar iyimser gösterebilir. OPD kaybı token ortalaması olduğu için uzun cevaplı sorular eğitimde daha
-ağır basar. Open-MOPD~\cite{openmopd} bunun alanlar arasında dengesizlik yaratabildiğini göstermiştir. Son olarak,
-Qwen3.5'in ön eğitim verisinde eski sınav soruları bulunabilir ve bunu denetleme imkânımız yoktur.
+Eğitim verisini değiştirme kararı bir test sonucuna dayanmaktadır. Yeni veri doğrulama kümesiyle seçilmiş olsa da bu durum
+SFT kazancını bir miktar iyimser gösterebilir. OPD kaybı token ortalaması olduğundan uzun cevaplı sorular eğitimde daha
+ağır basmaktadır. Open-MOPD~\cite{openmopd} çalışması bunun alanlar arasında dengesizlik yaratabildiğini göstermiştir. Son
+olarak, Qwen3.5'in ön eğitim verisinde eski sınav soruları bulunabilir ve bunun denetlenmesi mümkün değildir.
