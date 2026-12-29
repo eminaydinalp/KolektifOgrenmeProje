@@ -5,9 +5,8 @@
 
 ## 1. YZ'yi nerede kullandım?
 
-Projede Claude Code kullandım. Kodların neredeyse tamamını Claude yazdı. Soruların kitapçıklardan çıkarılması, SFT verisinin üretilmesi, eğitimler, OPD ve test ölçümleri bu kodlarla yapıldı. İlgili makaleleri okuyup özetlemesini de istedim. 
+Projede Claude Code kullandım. Önce projeyi gerçekleştirmek için bir plan çıkarmasını istedim ve planın üzerinden geçerek son haline getirdim. Yapay zekadan kodların yazımı, soruların kitapçıklardan çıkarılması, ilgili makaleleri okuyup özetlemesi gibi konularda destek aldım.
 
-Ben daha çok yön verdim, önerileri sorguladım ve kararları onayladım. Uzun eğitimler ben onay vermeden başlamadı. Anlamadığım bir şey olduğunda önce açıklamasını istedim, sonra karar verdim.
 
 ## 2. YZ'nin çıktılarını sorguladığım yerler
 
