@@ -312,3 +312,4 @@ Aynı SFT veri kümesi kullanılarak üç yaklaşım karşılaştırılacak:
 | 2026-12-29 | Düzeltme: değerlendirmede kullanılan varlık cezası (presence penalty 1,5) önceki raporda yazılmamıştı, eklendi. YKSBench kaynağının yazarları ve çalıştay bilgisi eklendi |
 | 2026-12-29 | Kullanıcı kararı: raporda ve sunumda "konu" yerine "ders" kullanılıyor. Raporun alt başlıkları azaltıldı (Yöntem 3, Bulgular 2), koyu puntolu paragraf başlıkları kaldırıldı, sınırlılıklar paragraf halinde yazıldı, özetteki parantezler çıkarıldı |
 | 2026-12-29 | Kullanıcı geri bildirimi: rapor edilgen akademik dile çevrildi, kısa ve kopuk cümleler birleştirildi. Özet soruyla başlamıyor. İlk başarısız deneme özet ve sonuçtan çıkarıldı, Bulgular bölümünde duruyor |
+| 2026-12-29 | Kullanıcı isteğiyle "OPD nasıl çalışıyor?" ve "Çıkarımlar" slaytları sunumdan çıkarıldı (15 slayt) |

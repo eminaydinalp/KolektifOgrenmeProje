@@ -136,19 +136,6 @@ Uzaklık $= 200 \cdot 4 = 800$ metre.\\
 {\scriptsize\color{ink2} Bütün modeller düşünme modunda değerlendirildi}
 \end{frame}
 
-\begin{frame}{OPD nasıl çalışıyor?}
-\centering
-\begin{tikzpicture}[font=\small,>={Stealth[length=2.4mm]},every node/.append style={minimum height=6mm}]
-\node[b=cOpd] (s) at (0,0) {\textbf{1. Öğrenci}\\soruyu kendi çözer};
-\node[b=cUz,text width=50mm] (t) at (5.2,0) {\textbf{2. Dersin uzmanı}\\Her adımda: “Buraya kadar yazılanı görseydim, sıradaki token için ne düşünürdüm?”};
-\node[b=cTam] (l) at (10.2,0) {\textbf{3. Güncelleme}\\uzmana yaklaşır};
-\draw[a] (s) -- (t);\draw[a] (t) -- (l);
-\draw[a,rounded corners=6pt] (l.south) -- ++(0,-1.2) -| node[pos=0.25,below]{8 tur, her soru bir kez} (s.south);
-\end{tikzpicture}\\[18pt]
-{\large$\mathrm{KL}\big(\,\text{öğrenci}\ \|\ \text{uzman}\,\big)$}\\[4pt]
-{\small\color{ink2} Kayıpta doğru şık bilgisi yok, yalnızca öğretmeni taklit var}
-\end{frame}
-
 \begin{frame}{İlk sonuç: SFT başarıyı artırmadı}
 \centering\vspace{10pt}
 \includegraphics[width=0.88\textwidth]{ilk_slide}
@@ -220,28 +207,6 @@ Temel model & \valNoneBase\\
 \begin{frame}{Eğitim süreleri}
 \centering
 \includegraphics[width=0.88\textwidth]{sure_slide}
-\end{frame}
-
-\begin{frame}{Çıkarımlar}
-\begin{columns}[t]
-\column{0.54\textwidth}
-{\bfseries\color{cOpd} Ne öğrendik?}\\[6pt]
-\begin{itemize}\setlength{\itemsep}{9pt}
-\item İlk deneme sonuç vermedi. Veri ve ölçüm değişince SFT'nin artışı görüldü: \%\accBase{} $\rightarrow$ \%\accTam
-\item OPD en yüksek sonucu verdi: \%\accOpd{} ve \%\accTek
-\item Uzmanlar tam modelden iyi değilse bölmek kazandırmıyor
-\end{itemize}
-\column{0.42\textwidth}
-{\bfseries\color{cUz} Sınırlar}\\[6pt]
-\begin{itemize}\setlength{\itemsep}{9pt}
-\item Her model bir kez eğitildi
-\item Artışın ne kadarı yeni veriden, ne kadarı 4 cevaplı ölçümden, ayırmadık
-\item OPD ile tam model farkı sınırda
-\item OPD toplam eğitim süresini yaklaşık iki katına çıkarıyor
-\end{itemize}
-\end{columns}
-\vfill
-{\centering\small\color{ink2} github.com/eminaydinalp/KolektifOgrenmeProje\par}
 \end{frame}
 
 \begin{frame}{Derslere göre bütün modeller}
