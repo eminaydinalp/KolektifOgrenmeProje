@@ -311,6 +311,31 @@ um = sum(v for r, v in sftmin.items() if r)
 OPDMIN = {"opd": 280, "opd_tek": 255}  # logs/zincir_opd.log ve logs/zincir_opd_tek.log başlangıç/bitiş saatleri
 num |= {"hTam": tex(sftmin[""] / 60), "hUzman": tex(um / 60), "hOpd": tex(OPDMIN["opd"] / 60), "hTek": tex(OPDMIN["opd_tek"] / 60),
         "hOpdSum": tex((um + OPDMIN["opd"]) / 60), "hTekSum": tex((sftmin[""] + OPDMIN["opd_tek"]) / 60)}
+
+
+# Sunum: eğitim süreleri (OPD çubuklarında önce öğretmenin SFT süresi)
+def sure(m):
+    return f"{round(m) // 60} sa {round(m) % 60} dk"
+
+
+fig, ax = plt.subplots(figsize=(8.0, 2.9))
+SURE = [("tam", sftmin[""], 0), ("uzman", um, 0), ("opd", um, OPDMIN["opd"]), ("tek", sftmin[""], OPDMIN["opd_tek"])]
+for y, (m, sft_dk, opd_dk) in enumerate(SURE):
+    ax.barh(y, sft_dk, color="#257de0", height=0.6, edgecolor="white", label="SFT" if y == 0 else None)
+    if opd_dk:
+        ax.text(sft_dk / 2, y, sure(sft_dk), ha="center", va="center", fontsize=10.5, color="white")
+        ax.barh(y, opd_dk, left=sft_dk, color="#00856c", height=0.6, edgecolor="white", label="OPD" if m == "opd" else None)
+        ax.text(sft_dk + opd_dk / 2, y, sure(opd_dk), ha="center", va="center", fontsize=10.5, color="white")
+    ax.text(sft_dk + opd_dk + 8, y, sure(round(sft_dk) + opd_dk), va="center", fontsize=12, fontweight="bold", color=INK)
+ax.set_yticks(range(4), ["4 uzman (toplam)" if m == "uzman" else NAME[m] for m, _, _ in SURE], fontsize=11, color=INK)
+ax.invert_yaxis()
+ax.set_xlim(0, 610)
+ax.set_xticks([])
+ax.spines["bottom"].set_visible(False)
+ax.grid(visible=False)
+ax.tick_params(axis="y", length=0)
+ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.45, 1.16), fontsize=10.5, handlelength=1)
+save(fig, "sure_slide")
 S0 = [x["val_loss"] for x in log("sft_zor") if "val_loss" in x]
 num |= {"lossStart": tex(S0[0], 3), "lossEnd": tex(S0[-1], 3)}
 for m in M:
