@@ -48,16 +48,13 @@
 \begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
 \node[b=cBase] (q) at (0,-1.02) {Aynı\\SFT verisi};
 \node[b=cBase] (h) at (0,1.7) {\textbf{Öğretmen model}\\Qwen3.5-9B};
-\draw[a] (h.south) -- node[left,font=\scriptsize,color=ink2,align=right]{çözümleri\\yazdı} (q.north);
+\draw[a] (h.south) -- (q.north);
 \node[b=cTam,minimum width=36mm] (f) at (5,1.7) {\textbf{Tam model}\\tüm konular};
 \foreach \n/\y in {Türkçe/0.1,Sosyal/-0.65,Matematik/-1.4,Fen/-2.15}
   \node[draw=cUz,line width=1pt,rounded corners=2pt,minimum width=36mm,minimum height=6mm] (e\n) at (5,\y) {\n{} uzmanı};
 \node[b=cOpd,minimum width=36mm] (o) at (10.4,-1.02) {\textbf{OPD modeli}\\tek birleşik model};
-\node[align=center] (c) at (10.4,1.7) {\textbf{Hangisi daha başarılı?}};
 \draw[a] (q.east) -- (f.west);
 \foreach \n in {Türkçe,Sosyal,Matematik,Fen}{\draw[a] (q.east) -- (e\n.west);\draw[a] (e\n.east) -- (o.west);}
-\draw[dashed,draw=black!60,line width=0.8pt] (f.east) -- (c.west);
-\draw[dashed,draw=black!60,line width=0.8pt] (o.north) -- (c.south);
 \end{tikzpicture}
 \end{frame}
 
