@@ -136,10 +136,10 @@ Uzaklık $= 200 \cdot 4 = 800$ metre.\\
 \centering
 \begin{tikzpicture}[font=\small,>={Stealth[length=2.4mm]},every node/.append style={minimum height=6mm}]
 \node[b=cOpd] (s) at (0,0) {\textbf{1. Öğrenci}\\soruyu kendi çözer};
-\node[b=cUz] (t) at (4.9,0) {\textbf{2. Konunun uzmanı}\\her token'a olasılık verir};
-\node[b=cTam] (l) at (9.8,0) {\textbf{3. Güncelleme}\\uzmana yaklaşır};
+\node[b=cUz,text width=50mm] (t) at (5.2,0) {\textbf{2. Konunun uzmanı}\\Her adımda: “Buraya kadar yazılanı görseydim, sıradaki token için ne düşünürdüm?”};
+\node[b=cTam] (l) at (10.2,0) {\textbf{3. Güncelleme}\\uzmana yaklaşır};
 \draw[a] (s) -- (t);\draw[a] (t) -- (l);
-\draw[a,rounded corners=6pt] (l.south) -- ++(0,-0.9) -| node[pos=0.25,below]{8 tur, her soru bir kez} (s.south);
+\draw[a,rounded corners=6pt] (l.south) -- ++(0,-1.2) -| node[pos=0.25,below]{8 tur, her soru bir kez} (s.south);
 \end{tikzpicture}\\[18pt]
 {\large$\mathrm{KL}\big(\,\text{öğrenci}\ \|\ \text{uzman}\,\big)$}\\[4pt]
 {\small\color{ink2} Kayıpta doğru şık bilgisi yok, yalnızca öğretmeni taklit var}
