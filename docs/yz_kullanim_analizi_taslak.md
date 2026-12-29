@@ -27,6 +27,6 @@ OPD eğitimine başlamadan önce birkaç saatlik eğitim boşa gitmesin diye tok
 - Bütün doğru çözümleri almayı da ben sordum. Sonraki veride zor sorular için uygun çözümlerin hepsini aldık.
 - En iyi kayıt yerine son kaydı kullanmayı ben önerdim. Kayıtlar arasında fark az olduğu için böyle devam ettik.
 - Bütün eğitimlerin ve test ölçümlerinin başlamasına ben karar verdim. 
-- Deneylerden sonra claude ye sunum ve rapor taslağı oluşturmasını istedim ve sunum ve raporun üzerinden geçerek yanlış, gereksiz, yerleri düzelttirip unuttuğu veya es geçtiği yerleri tamamlayarak sunumu ve raporu son haline getirdim.
+- Deneylerden sonra Claude'dan sunum ve rapor taslağı oluşturmasını istedim ve sunum ve raporun üzerinden geçerek yanlış, gereksiz yerleri düzelttirip unuttuğu veya es geçtiği yerleri tamamlayarak sunumu ve raporu son haline getirdim.
 
 
